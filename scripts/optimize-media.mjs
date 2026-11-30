@@ -65,8 +65,8 @@ const hasFfmpeg = () => spawnSync(FFMPEG, ['-version']).status === 0 && spawnSyn
 // SVT-AV1 es mucho más rápido; algunas compilaciones de ffmpeg (p. ej. ffmpeg-static) solo traen libaom
 function av1Encoder() {
   const encoders = spawnSync(FFMPEG, ['-hide_banner', '-encoders'], { encoding: 'utf8' }).stdout ?? '';
-  if (encoders.includes('libsvtav1')) return ['-c:v', 'libsvtav1', '-preset', '6', '-crf', '36'];
-  if (encoders.includes('libaom-av1')) return ['-c:v', 'libaom-av1', '-crf', '36', '-b:v', '0', '-cpu-used', '6', '-row-mt', '1'];
+  if (encoders.includes('libsvtav1')) return ['-c:v', 'libsvtav1', '-preset', '3', '-crf', '44', '-svtav1-params', 'film-grain=0'];
+  if (encoders.includes('libaom-av1')) return ['-c:v', 'libaom-av1', '-crf', '40', '-b:v', '0', '-cpu-used', '4', '-row-mt', '1'];
   throw new Error('este ffmpeg no tiene codificador AV1 (libsvtav1 ni libaom-av1)');
 }
 const sha = async (file) => createHash('sha1').update(await readFile(file)).digest('hex');

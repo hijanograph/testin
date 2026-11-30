@@ -22,6 +22,8 @@ const format = (path: string) => FORMATS.indexOf(path.split('.').pop()!.toLowerC
 export async function getGallery(project: CollectionEntry<'portfolio'>): Promise<GalleryImage[]> {
   const { heroImg, heroAlt, blocks, title } = project.data;
   const slug = project.id;
+  // proyecto solo con el aviso «en construcción»: sin fotos ni galería
+  if (project.data.wip && blocks.length === 0) return [];
 
   const listed: GalleryImage[] = [
     { src: heroImg ?? '', alt: heroAlt || title, inText: true },
