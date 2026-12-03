@@ -1,0 +1,214 @@
+/* Visor de imágenes (lightbox) */
+
+html:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--cream);
+  color: var(--ink);
+
+  /* alineado con el contenido del nav */
+  --inset: max(var(--margin), calc((100% - var(--max-w)) / 2 + var(--margin)));
+
+  -webkit-tap-highlight-color: transparent;
+
+  /* Los controles van sobre la foto: cream si detrás hay oscuro, ink si hay claro (lo fija el script en data-tone) */
+  [data-lightbox-tone] {
+    --tone: var(--ink);
+    --tone-soft: var(--ink-soft);
+    color: var(--tone);
+    transition: color var(--transition-color);
+
+    &[data-tone="dark"] {
+      --tone: var(--cream);
+      --tone-soft: color-mix(in srgb, var(--cream) 75%, transparent);
+    }
+  }
+
+  /* la foto ocupa todo el visor, ajustada por su lado más largo */
+  .lightbox__stage {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .lightbox__img {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    cursor: zoom-in;
+    -webkit-user-drag: none;
+  }
+
+  .lightbox__stage.is-zoomed .lightbox__img {
+    cursor: grab;
+  }
+
+  .lightbox__stage.is-zoomed.is-dragging .lightbox__img {
+    cursor: grabbing;
+  }
+
+  .lightbox__stage.is-smooth .lightbox__img {
+    transition:
+      scale var(--dur-2) var(--ease),
+      translate var(--dur-2) var(--ease);
+  }
+
+  .lightbox__bar {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--nav-h);
+    padding-inline: var(--inset);
+    pointer-events: none;
+  }
+
+  .lightbox__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
+    pointer-events: auto;
+  }
+
+  .lightbox__counter {
+    line-height: 1;
+    font-weight: var(--fw-medium);
+  }
+
+
+  /* mismo aspecto que el botón del menú móvil cuando está abierto (la X) */
+  .lightbox__close {
+    --toggle-h: 1cap;
+    --toggle-t: 0.15cap;
+    --toggle-w: calc(var(--toggle-h) * 1.15);
+
+    position: relative;
+    flex: none;
+    width: var(--toggle-w);
+    height: var(--toggle-h);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    translate: 0 1px;
+
+    @supports not (height: 1cap) {
+      --toggle-h: 0.7em;
+      --toggle-t: 0.1em;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--tone-soft);
+      }
+    }
+
+    &:focus-visible {
+      color: var(--tone-soft);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -14px -12px;
+    }
+
+    & span {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: var(--toggle-t);
+      margin-top: calc(var(--toggle-t) / -2);
+      background: currentColor;
+
+      &:nth-child(1) {
+        transform: rotate(45deg);
+      }
+
+      &:nth-child(2) {
+        transform: rotate(-45deg);
+      }
+    }
+  }
+
+  /* flechas ← → con la misma animación de hover que los enlaces */
+  .lightbox__nav {
+    --arrow-dir: 1;
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    min-width: 40px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: var(--fs-3);
+    line-height: 1;
+    translate: 0 -50%;
+
+    &.lightbox__nav--prev {
+      --arrow-dir: -1;
+      left: var(--inset);
+    }
+
+    &.lightbox__nav--next {
+      right: var(--inset);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -16px -4px;
+    }
+
+    .lightbox__arrow {
+      display: inline-block;
+      transition: transform var(--transition-move);
+    }
+
+    &:is(:focus-visible, :active) {
+      color: var(--tone-soft);
+
+      .lightbox__arrow {
+        transform: translateX(calc(var(--arrow-dir) * 0.3em));
+      }
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--tone-soft);
+
+        .lightbox__arrow {
+          transform: translateX(calc(var(--arrow-dir) * 0.3em));
+        }
+      }
+    }
+  }
+
+  &.lightbox--single .lightbox__nav {
+    visibility: hidden;
+  }
+}

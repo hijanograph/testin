@@ -1,0 +1,98 @@
+/* Home de proyectos, tarjetas y rejilla */
+
+.home-projects {
+  padding-top: var(--s-6);
+}
+
+.projects-header {
+  margin-bottom: var(--s-3);
+}
+
+.project-card {
+  transition:
+    opacity var(--transition-move),
+    filter var(--transition-move),
+    transform var(--transition-move);
+
+  &[hidden] {
+    display: none;
+  }
+
+  &.is-dimmed {
+    opacity: 0.3;
+    filter: blur(3px);
+  }
+}
+
+:where(:has(:is(.project-card, .project-gallery__item)) > *) {
+  transition: filter var(--transition-move), opacity var(--transition-move);
+}
+
+.nav {
+  transition: filter var(--transition-move), opacity var(--transition-move);
+}
+
+@media (hover: hover) {
+  :has(:is(.project-card, .project-gallery__item):hover) > :not(:has(:is(.project-card, .project-gallery__item):hover), :is(.project-card, .project-gallery__item):hover, .site-nav, .skip-link),
+  body:has(:is(.project-card, .project-gallery__item):hover) .nav {
+    filter: blur(2px);
+    opacity: 0.5;
+  }
+}
+
+.project-grid {
+  --row-gap: var(--s-5);
+
+  .project-card {
+    --gap: var(--s-2);
+    grid-column: span 4;
+
+    .project-card__img-link {
+      position: relative;
+      display: block;
+      transition: box-shadow var(--transition-move);
+    }
+
+    @media (hover: hover) {
+      &:has(.project-card__img-link:hover) .project-card__body a > :is(h2, h3)::after {
+        transform: translateX(calc(var(--arrow-dir, 1) * 0.3em));
+      }
+
+      &:has(.project-card__body a:is(:hover, :focus-visible)) .project-card__img {
+        transform: scale(1.04);
+      }
+
+      .project-card__img-link:hover .project-card__img {
+        transform: scale(1.04);
+      }
+
+      &:hover .project-card__img-link {
+        box-shadow: 0 12px 32px -12px
+        color-mix(in srgb, var(--ink) 12%, transparent);
+      }
+    }
+
+    .project-card__img {
+      aspect-ratio: 4 / 3;
+      transition: transform var(--dur-3) var(--ease);
+
+      @media (min-width: 768px) {
+        aspect-ratio: 1;
+      }
+
+      @media (min-width: 1072px) {
+        aspect-ratio: 5 / 4;
+      }
+    }
+
+    .project-card__body {
+      --gap: var(--s-1);
+    }
+
+    .project-card__wip {
+      position: absolute;
+      right: var(--s-2);
+      bottom: var(--s-2);
+    }
+  }
+}

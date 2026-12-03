@@ -1,0 +1,18 @@
+/* Badge e img-placeholder */
+
+.badge {
+  padding: 0.3em 0.8em;
+  background: var(--ink);
+  color: var(--cream);
+  font-weight: 400;
+}
+
+.img-placeholder {
+  display: block;
+  width: 100%;
+  background: #d8d1c5;
+
+  &.img-placeholder--wide {
+    aspect-ratio: 16 / 9;
+  }
+}

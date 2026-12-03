@@ -1,0 +1,53 @@
+/* Flecha de los enlaces y botón .cta */
+
+a::after,
+a > :is(h1, h2, h3)::after,
+.cta::after,
+.project-nav__back::before {
+  display: inline-block;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  transition: transform var(--transition-move);
+}
+
+:is(a, .cta) {
+  color: var(--ink);
+  text-decoration: none;
+  transition: color var(--transition-color);
+
+  &::after,
+  & > :is(h1, h2, h3)::after {
+    content: "\2060↘";
+  }
+
+  &:has(> :is(h1, h2, h3))::after {
+    content: none;
+  }
+
+  &:is(:hover, :focus-visible, :active) {
+    &::after,
+    &::before,
+    & > :is(h1, h2, h3)::after {
+      transform: translateX(calc(var(--arrow-dir, 1) * 0.3em));
+    }
+  }
+}
+
+.cta {
+  display: inline-block;
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-2);
+  line-height: 1.5;
+  font-weight: var(--fw-medium);
+  text-align: left;
+  white-space: nowrap;
+}
+
+:is(.skip-link, .nav__logo, .nav .nav__link, .project-card__img-link, .project-nav__back)::after {
+  content: none;
+}

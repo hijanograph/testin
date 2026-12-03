@@ -1,0 +1,68 @@
+/* Filtro de proyectos */
+
+.project-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-3);
+  margin-bottom: var(--s-5);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.project-filter__btn {
+  padding: 0.5em 0;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color var(--transition-color);
+
+  &:is(:hover, :focus-visible, [aria-pressed="true"]) {
+    color: var(--ink);
+  }
+}
+
+.project-filter__field {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--s-2);
+}
+
+.project-filter__number {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.project-filter__input {
+  width: 4.5em;
+  padding: 0.5em 0.75em;
+  border: 1px solid var(--ink-muted);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: center;
+  text-transform: inherit;
+  appearance: textfield;
+
+  &::placeholder {
+    color: var(--ink-muted);
+    opacity: 1;
+    text-align: center;
+  }
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+
+  &:focus {
+    outline: 1px solid var(--ink-soft);
+    outline-offset: 2px;
+  }
+}

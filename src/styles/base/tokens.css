@@ -1,0 +1,70 @@
+/* Variables de diseño (:root) y @property */
+
+:root {
+  --cream: #fff5e9;
+  --ink: #3c3a26;
+  --ink-soft: color-mix(in srgb, var(--ink) 75%, transparent);
+  --ink-muted: color-mix(in srgb, var(--ink) 45%, transparent);
+
+  --font: "Overused Grotesk", system-ui, sans-serif;
+  --fw-medium: 500;
+  --tracking-tight: -0.03em;
+
+  --fs-1: calc(14 / 18 * 1rem);
+  --fs-2: 1rem;
+  --fs-3: 1.5rem;
+  --fs-4: 2rem;
+  --fs-5: 4rem;
+  --fs-hero: var(--fs-4);
+
+  --s-0: 4px;
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-5: 48px;
+  --s-6: 64px;
+  --s-7: 128px;
+
+  --flow-text: var(--s-2);
+  --flow-heading-after: var(--s-1);
+  --flow-heading-before: var(--s-3);
+  --flow-action: var(--s-2);
+
+  --nav-h: 86px;
+  --max-w: 1920px;
+  --min-w: 320px;
+  --measure: 68ch;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.32, 0, 0.67, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-0: 250ms;
+  --dur-1: 350ms;
+  --dur-2: 500ms;
+  --dur-3: 600ms;
+  --dur-4: 650ms;
+  --ease-glide: cubic-bezier(0.45, 0, 0.2, 1);
+  --transition-color: var(--dur-1) var(--ease);
+  --transition-move: var(--dur-2) var(--ease);
+
+  --cols: 4;
+  --margin: clamp(24px, 7vw, 36px);
+  --gutter: 24px;
+  --grid: repeat(var(--cols), minmax(0, 1fr));
+
+  @media (min-width: 768px) {
+    --cols: 8;
+    --fs-hero: clamp(var(--fs-4), calc(var(--fs-4) + 0.1184 * (100vw - 768px)), var(--fs-5));
+  }
+
+  @media (min-width: 1072px) {
+    --cols: 12;
+    --margin: 48px;
+  }
+}
+
+@property --gap { syntax: "*"; inherits: false; }
+@property --row-gap { syntax: "*"; inherits: false; }
+@property --col { syntax: "*"; inherits: false; }
+@property --col-md { syntax: "*"; inherits: false; }
+@property --col-lg { syntax: "*"; inherits: false; }

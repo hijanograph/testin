@@ -1,0 +1,75 @@
+/* Escala tipográfica (.t-*) */
+
+:is(
+  .t-hero, .t-section, .t-title, .t-nav, .t-label, .footer__nav-link, .t-lead, .big-email,
+  .footer__email, .error-code, .nav-overlay__link, :where(.split) strong,
+  :where(.cv) :is(h2, h3), :where(.project-prose) h2
+) {
+  font-weight: var(--fw-medium);
+}
+
+:is(
+  .t-hero, .t-section, .t-title, .t-nav, .t-label, .footer__nav-link, .t-lead, .big-email,
+  .footer__email, .error-code, .nav-overlay__link, :where(.cv, .project-prose) h2
+) {
+  letter-spacing: var(--tracking-tight);
+}
+
+:is(.t-nav, .t-label, .footer__nav-link, .nav-overlay__link) {
+  text-transform: uppercase;
+}
+
+.t-hero {
+  font-size: var(--fs-hero);
+  line-height: 0.9;
+  overflow-wrap: anywhere;
+}
+
+:is(.t-section, .t-title) {
+  line-height: 0.95;
+}
+
+.t-section {
+  font-size: var(--fs-4);
+}
+
+:is(.t-title, .t-lead, .footer__email, :where(.cv, .project-prose) h2) {
+  font-size: var(--fs-3);
+}
+
+:is(.t-lead, :where(.project-prose) h2) {
+  line-height: 1.1;
+}
+
+:is(.t-nav, .nav-overlay__link) {
+  font-size: var(--fs-2);
+}
+
+:is(.t-label, .badge) {
+  font-size: var(--fs-1);
+  line-height: 1.25;
+}
+
+.t-body p {
+  margin-block: 0 var(--flow-text);
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+:is(.t-hero, .t-section, .t-title) + :is(.t-label, .t-body, .t-lead, p) {
+  margin-top: var(--flow-heading-after);
+}
+
+:is(.t-body, .t-lead) + :is(.t-hero, .t-section, .t-title) {
+  margin-top: var(--flow-heading-before);
+}
+
+.t-lead + .t-body {
+  margin-top: var(--flow-heading-after);
+}
+
+:is(.t-body, .t-lead) + :is(.cta, .link-list, .big-email) {
+  margin-top: var(--flow-action);
+}

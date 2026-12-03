@@ -1,0 +1,89 @@
+/* Animaciones, view transitions, reveal y reduced-motion */
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.page-transition {
+  view-transition-name: page;
+}
+
+::view-transition {
+  background: var(--cream);
+}
+
+/* El nav va en su propio grupo, por encima de la página y sin animación: si no, queda en la captura
+   de root, por debajo del grupo "page", y el contenido que entra o sale lo tapa a medias (el logo
+   parpadea al pasar de/hacia páginas con imagen bajo el nav). */
+.nav {
+  view-transition-name: nav;
+}
+::view-transition-group(nav) {
+  z-index: 1;
+  animation: none;
+}
+::view-transition-old(nav) {
+  display: none;
+}
+::view-transition-new(nav) {
+  animation: none;
+}
+
+::view-transition-old(page) {
+  animation: page-out var(--dur-1) var(--ease-in) both;
+}
+
+::view-transition-group(page) {
+  animation-delay: var(--dur-1);
+  animation-duration: 0.01ms;
+}
+
+::view-transition-new(page) {
+  animation: reveal-in var(--dur-3) var(--ease) var(--dur-1) both;
+}
+
+:root:has(.home-hero)::view-transition-new(page) {
+  animation-name: fade-in;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.reveal:not(.is-revealed) {
+  opacity: var(--reveal, 0);
+  transform: translateY(calc((1 - var(--reveal, 0)) * 28px));
+  transition:
+    opacity 120ms linear,
+    transform 120ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .project-card {
+    transition:
+      opacity var(--transition-color),
+      filter var(--transition-color) !important;
+  }
+}
