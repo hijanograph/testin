@@ -13,7 +13,7 @@ const init = () => {
   if (prefersReducedMotion()) return;
 
   const items = [...document.querySelectorAll<HTMLElement>(TARGETS)].filter(
-    (element) => element.getBoundingClientRect().top > innerHeight,
+    (element) => element.getBoundingClientRect().top > innerHeight && !element.closest('[data-no-reveal]'),
   );
   if (!items.length) return;
 

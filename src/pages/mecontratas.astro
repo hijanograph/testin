@@ -2,16 +2,17 @@
 import Layout from '../layouts/Layout.astro';
 import Cta from '../components/Cta.astro';
 import ContactSection from '../components/ContactSection.astro';
-import HeroCarousel from '../components/HeroCarousel.astro';
+import ProfileCarousel from '../components/ProfileCarousel.astro';
 import CvSection from '../components/CvSection.astro';
-import PageIntro from '../components/PageIntro.astro';
 import ProjectBrowser from '../components/ProjectBrowser.astro';
 import SectionHead from '../components/SectionHead.astro';
 import { getProjects } from '../data/projects';
+import { getProfileSlides } from '../data/profile-slides';
 import { esencial, introPorDefecto, introPorArea } from '../data/mecontratas';
 import { email, downloads, professionalSocials, withBase } from '../site';
 
 const projects = await getProjects({ featured: true });
+const slides = await getProfileSlides();
 const links = [...downloads, ...professionalSocials];
 ---
 
@@ -20,36 +21,46 @@ const links = [...downloads, ...professionalSocials];
   description="Perfil, currículum, proyectos y contacto de Rafael Hijano, diseñador gráfico y visual en Málaga y en remoto."
   noindex
 >
-  <div class="page">
-    <div class="container">
-      <PageIntro eyebrow="Para reclutadores" title={introPorDefecto.title}>
-        <p class="t-lead">{introPorDefecto.lead}</p>
-        <p class="t-body">{introPorDefecto.body}</p>
-        <Cta href={`mailto:${email}`}>Escríbeme</Cta>
-      </PageIntro>
+  <section class="home-hero home-hero--profile">
+    <div class="home-hero__inner">
+      <div class="home-hero__img-wrap">
+        <ProfileCarousel slides={slides} />
+      </div>
 
-      <HeroCarousel projects={projects} />
-
-      <section class="section" id="esencial">
-        <SectionHead title="Lo esencial" />
-        <dl class="facts">
+      <div class="home-hero__text">
+        <dl class="home-hero__facts">
           {esencial.map(({ label, value }) => (
-            <div class="facts__item">
+            <div class="home-hero__fact">
               <dt class="t-label t-muted">{label}</dt>
               <dd class="t-body">{value}</dd>
             </div>
           ))}
         </dl>
-      </section>
 
-      <section class="section" id="proyectos">
-        <SectionHead title="Proyectos destacados">
-          <Cta href={withBase('proyectos')}>Ver todos</Cta>
-        </SectionHead>
-        <ProjectBrowser projects={projects} lockOnHash />
-      </section>
+        <div class="home-hero__intro" data-intro-root>
+          <h1 class="t-hero" data-intro="title">{introPorDefecto.title}</h1>
+          <p class="t-body" data-intro="lead">{introPorDefecto.lead}</p>
+          <p class="t-body" data-intro="body">{introPorDefecto.body}</p>
+          <Cta href={`mailto:${email}`}>Escríbeme</Cta>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <CvSection />
+  <div class="page page--after-hero">
+    <div class="container">
+      <div class="profile-split">
+        <div class="profile-split__col profile-split__col--cv" data-no-reveal>
+          <CvSection summary />
+        </div>
+
+        <section class="section profile-split__col profile-split__col--projects" id="proyectos" data-no-reveal>
+          <SectionHead title="Proyectos destacados">
+            <Cta href={withBase('proyectos')}>Ver todos</Cta>
+          </SectionHead>
+          <ProjectBrowser projects={projects} lockOnHash />
+        </section>
+      </div>
 
       <ContactSection title="Hablemos" links={links} />
     </div>

@@ -1,3 +1,5 @@
+/* Escala tipográfica (.t-*) */
+
 :is(
   .t-hero, .t-section, .t-title, .t-nav, .t-label, .footer__nav-link, .t-lead, .big-email,
   .footer__email, .error-code, .nav-overlay__link, :where(.split) strong,
@@ -70,4 +72,9 @@
 
 :is(.t-body, .t-lead) + :is(.cta, .link-list, .big-email) {
   margin-top: var(--flow-action);
+}
+
+.t-muted,
+.footer__copy {
+  color: var(--ink-muted);
 }

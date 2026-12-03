@@ -1,0 +1,41 @@
+---
+import Media from './Media.astro';
+import type { ProfileSlide } from '../data/profile-slides';
+
+// Carrusel del hero de "me contratas": las imágenes seriadas de cada proyecto, en orden aleatorio (lo mezcla el
+// script en cada visita). Pulsar una imagen lleva a su proyecto; abajo a la derecha va el nombre del proyecto.
+interface Props {
+  slides: ProfileSlide[];
+}
+
+const { slides } = Astro.props;
+---
+
+{slides.length > 0 && (
+  <div class="profile-carousel" aria-roledescription="carousel" aria-label="Proyectos">
+    <ul class="profile-carousel__track">
+      {slides.map(({ src, alt, title, href, areas }, i) => (
+        <li class="profile-carousel__slide" data-areas={areas}>
+          <a class="profile-carousel__link" href={href} aria-label={title}>
+            <Media src={src} alt={alt} class="profile-carousel__img" fetchpriority={i === 0 ? 'high' : undefined} loading={i === 0 ? 'eager' : 'lazy'} />
+            <span class="profile-carousel__name t-nav" aria-hidden="true">{title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <button type="button" class="profile-carousel__nav profile-carousel__nav--prev" data-carousel-prev aria-label="Proyecto anterior" hidden>
+      <span class="profile-carousel__arrow" aria-hidden="true">←</span>
+    </button>
+    <button type="button" class="profile-carousel__nav profile-carousel__nav--next" data-carousel-next aria-label="Proyecto siguiente" hidden>
+      <span class="profile-carousel__arrow" aria-hidden="true">→</span>
+    </button>
+  </div>
+  <noscript><style>.profile-carousel__track{opacity:1!important}</style></noscript>
+)}
+
+<script>
+  import { initProfileCarousel } from '../scripts/profile-carousel';
+
+  document.addEventListener('astro:page-load', initProfileCarousel);
+</script>

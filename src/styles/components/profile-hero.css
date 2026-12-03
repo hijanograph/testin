@@ -1,0 +1,181 @@
+/* Hero de "me contratas": misma disposición que el de la home, con carrusel de proyectos y texto en columna */
+
+.home-hero--profile {
+  .home-hero__text {
+    --gap: var(--s-5);
+
+    @media (min-width: 1072px) {
+      --gap: var(--s-5);
+      padding-bottom: var(--s-5);
+    }
+  }
+
+  .home-hero__facts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    margin: 0;
+
+    .home-hero__fact {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-0);
+    }
+
+    & dd {
+      margin: 0;
+    }
+  }
+
+  .home-hero__intro {
+    --gap: var(--flow-text);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap);
+
+    @media (min-width: 1072px) {
+      --gap: var(--fs-2);
+    }
+  }
+}
+
+.profile-carousel {
+  position: relative;
+  isolation: isolate;
+
+  @media (min-width: 1072px) {
+    height: 100%;
+  }
+
+  /* hasta que el script mezcla las imágenes no se ve, para que no salte la primera */
+  .profile-carousel__track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    transition: opacity var(--dur-2) var(--ease);
+
+    @media (min-width: 1072px) {
+      height: 100%;
+    }
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &:not([data-ready]) .profile-carousel__track {
+    opacity: 0;
+  }
+
+  .profile-carousel__slide {
+    position: relative;
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+
+    &[hidden] {
+      display: none;
+    }
+
+    @media (min-width: 1072px) {
+      aspect-ratio: auto;
+      height: 100%;
+    }
+  }
+
+  .profile-carousel__link {
+    position: absolute;
+    inset: 0;
+    display: block;
+    isolation: isolate;
+  }
+
+  .profile-carousel__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* nombre del proyecto y flechas sobre la foto: crema que se invierte según lo que haya detrás */
+  .profile-carousel__name {
+    position: absolute;
+    right: var(--s-3);
+    bottom: var(--s-3);
+    max-width: calc(100% - var(--s-5));
+    color: var(--cream);
+    text-align: right;
+    mix-blend-mode: difference;
+    pointer-events: none;
+  }
+
+  /* mismo aspecto que las flechas del visor de proyecto */
+  .profile-carousel__nav {
+    --arrow-dir: 1;
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    min-width: 40px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--cream);
+    font-size: var(--fs-3);
+    line-height: 1;
+    translate: 0 -50%;
+    mix-blend-mode: difference;
+    transition: opacity var(--transition-color);
+    -webkit-tap-highlight-color: transparent;
+
+    &[hidden] {
+      display: none;
+    }
+
+    &.profile-carousel__nav--prev {
+      --arrow-dir: -1;
+      left: var(--s-3);
+    }
+
+    &.profile-carousel__nav--next {
+      right: var(--s-3);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -16px -4px;
+    }
+
+    .profile-carousel__arrow {
+      display: inline-block;
+      transition: transform var(--transition-move);
+    }
+
+    &:is(:focus-visible, :active) {
+      opacity: 0.75;
+
+      .profile-carousel__arrow {
+        transform: translateX(calc(var(--arrow-dir) * 0.3em));
+      }
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        opacity: 0.75;
+
+        .profile-carousel__arrow {
+          transform: translateX(calc(var(--arrow-dir) * 0.3em));
+        }
+      }
+    }
+  }
+}

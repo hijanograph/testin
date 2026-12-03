@@ -1,3 +1,5 @@
+/* Punto de entrada de los estilos. El ORDEN de los imports es el de la cascada original: no lo cambies sin comprobar el resultado. */
+
 @import './base/fonts.css';
 @import './base/tokens.css';
 @import './base/reset.css';
@@ -12,11 +14,12 @@
 @import './components/badge.css';
 @import './components/nav.css';
 @import './components/home-hero.css';
+@import './components/profile-hero.css';
 @import './components/project-card.css';
 @import './pages/page.css';
+@import './pages/profile.css';
 @import './pages/project.css';
 @import './components/footer.css';
 @import './motion.css';
 @import './base/scrollbar.css';
-@import './pages/project-media.css';
 @import './components/lightbox.css';

@@ -1,0 +1,71 @@
+/* "Me contratas": currículum resumido (4 columnas) y proyectos (8), cada uno con su scroll */
+
+.page.page--after-hero {
+  padding-top: var(--s-5);
+}
+
+.profile-split {
+  display: grid;
+  grid-template-columns: var(--grid);
+  column-gap: var(--gutter);
+  row-gap: var(--s-5);
+  align-items: start;
+
+  .profile-split__col {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .section {
+    padding: 0 0 var(--s-4);
+  }
+
+  @media (min-width: 1072px) {
+    .profile-split__col {
+      max-height: calc(100vh - var(--nav-h) - var(--s-5));
+      max-height: calc(100dvh - var(--nav-h) - var(--s-5));
+      overflow-y: auto;
+      padding-right: var(--s-2);
+      scrollbar-width: thin;
+      scrollbar-color: var(--ink-muted) transparent;
+    }
+
+    .profile-split__col--cv {
+      grid-column: 1 / span 4;
+    }
+
+    .profile-split__col--projects {
+      grid-column: 5 / -1;
+      padding-bottom: 0;
+
+      /* 8 columnas: las tarjetas (4 de ancho) salen de dos en dos */
+      .project-grid {
+        --grid: repeat(8, minmax(0, 1fr));
+      }
+    }
+  }
+}
+
+/* Currículum resumido: una sola columna, sin la colocación en rejilla de la página completa */
+.page .cv.cv--summary {
+  --row-gap: var(--s-4);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
+
+  .cv__col.cv__col {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .cv__date {
+    margin-top: var(--s-3);
+  }
+
+  h2 + .cv__date {
+    margin-top: 0;
+  }
+}
+
+.cv__more {
+  margin-top: var(--s-4);
+}

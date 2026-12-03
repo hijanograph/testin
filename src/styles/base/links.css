@@ -1,3 +1,5 @@
+/* Flecha de los enlaces y botón .cta */
+
 a::after,
 a > :is(h1, h2, h3)::after,
 .cta::after,

@@ -1,3 +1,5 @@
+/* Estado de la página con el menú abierto o al salir: desenfoque y desvanecido */
+
 main,
 .footer {
   transition: filter var(--transition-move);
@@ -7,6 +9,8 @@ body.is-menu-open :is(main, .footer) {
   filter: blur(20px);
 }
 
+/* al elegir una página en el menú, la actual se desvanece (sin dejar de estar desenfocada) y sube un poco, como en
+   el resto de cambios de página, antes de navegar */
 body.is-leaving :is(main, .footer) {
   filter: blur(20px);
   opacity: 0;
@@ -14,13 +18,4 @@ body.is-leaving :is(main, .footer) {
   transition:
     opacity var(--dur-0) var(--ease),
     transform var(--dur-0) var(--ease);
-}
-
-.site-nav :is(a, button) {
-  -webkit-tap-highlight-color: transparent;
-}
-
-.t-muted,
-.footer__copy {
-  color: var(--ink-muted);
 }

@@ -1,3 +1,5 @@
+/* Home de proyectos, tarjetas y rejilla */
+
 .home-projects {
   padding-top: var(--s-6);
 }
@@ -23,10 +25,6 @@
 }
 
 :where(:has(:is(.project-card, .project-gallery__item)) > *) {
-  transition: filter var(--transition-move), opacity var(--transition-move);
-}
-
-.nav {
   transition: filter var(--transition-move), opacity var(--transition-move);
 }
 
