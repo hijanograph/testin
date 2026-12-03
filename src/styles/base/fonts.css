@@ -1,5 +1,3 @@
-/* Tipografía de la web (@font-face) */
-
 @font-face {
   font-family: "Overused Grotesk";
   src: url("/fonts/OverusedGrotesk-VF.woff2") format("woff2");

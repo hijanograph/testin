@@ -1,5 +1,3 @@
-/* Visor de imágenes (lightbox) */
-
 html:has(.lightbox[open]) {
   overflow: hidden;
 }
@@ -18,12 +16,10 @@ html:has(.lightbox[open]) {
   background: var(--cream);
   color: var(--ink);
 
-  /* alineado con el contenido del nav */
   --inset: max(var(--margin), calc((100% - var(--max-w)) / 2 + var(--margin)));
 
   -webkit-tap-highlight-color: transparent;
 
-  /* Los controles van sobre la foto: cream si detrás hay oscuro, ink si hay claro (lo fija el script en data-tone) */
   [data-lightbox-tone] {
     --tone: var(--ink);
     --tone-soft: var(--ink-soft);
@@ -36,7 +32,6 @@ html:has(.lightbox[open]) {
     }
   }
 
-  /* la foto ocupa todo el visor, ajustada por su lado más largo */
   .lightbox__stage {
     position: absolute;
     inset: 0;
@@ -95,8 +90,6 @@ html:has(.lightbox[open]) {
     font-weight: var(--fw-medium);
   }
 
-
-  /* mismo aspecto que el botón del menú móvil cuando está abierto (la X) */
   .lightbox__close {
     --toggle-h: 1cap;
     --toggle-t: 0.15cap;
@@ -152,7 +145,6 @@ html:has(.lightbox[open]) {
     }
   }
 
-  /* flechas ← → con la misma animación de hover que los enlaces */
   .lightbox__nav {
     --arrow-dir: 1;
     position: absolute;

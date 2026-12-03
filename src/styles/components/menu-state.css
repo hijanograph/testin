@@ -1,5 +1,3 @@
-/* Desenfoque de la página con el menú abierto y .t-muted */
-
 main,
 .footer {
   transition: filter var(--transition-move);
@@ -9,8 +7,6 @@ body.is-menu-open :is(main, .footer) {
   filter: blur(20px);
 }
 
-/* al elegir una página en el menú, la actual se desvanece (sin dejar de estar desenfocada) y sube un poco, como en
-   el resto de cambios de página, antes de navegar */
 body.is-leaving :is(main, .footer) {
   filter: blur(20px);
   opacity: 0;

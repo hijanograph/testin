@@ -1,5 +1,3 @@
-/* Animaciones, view transitions, reveal y reduced-motion */
-
 @keyframes reveal-in {
   from {
     opacity: 0;
@@ -22,9 +20,6 @@
   background: var(--cream);
 }
 
-/* El nav va en su propio grupo, por encima de la página y sin animación: si no, queda en la captura
-   de root, por debajo del grupo "page", y el contenido que entra o sale lo tapa a medias (el logo
-   parpadea al pasar de/hacia páginas con imagen bajo el nav). */
 .nav {
   view-transition-name: nav;
 }

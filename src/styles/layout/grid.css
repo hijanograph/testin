@@ -1,5 +1,3 @@
-/* Sistema de columnas, pilas flex y reglas compartidas de imágenes */
-
 :is(
   .stack, .home-hero__text, .project-card, .project-card__body, .project-hero__info, .project-meta,
   .project-meta__item, .project-block__text, .project-block__section, .project-prose, .project-wip,

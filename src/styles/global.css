@@ -1,5 +1,3 @@
-/* Punto de entrada de los estilos. El ORDEN de los imports es el de la cascada original: no lo cambies sin comprobar el resultado. */
-
 @import './base/fonts.css';
 @import './base/tokens.css';
 @import './base/reset.css';

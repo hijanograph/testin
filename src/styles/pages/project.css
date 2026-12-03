@@ -1,5 +1,3 @@
-/* Página de proyecto: hero, contenido y navegación */
-
 .project-hero {
   --row-gap: var(--s-4);
   align-items: start;

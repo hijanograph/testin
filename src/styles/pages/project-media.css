@@ -1,5 +1,3 @@
-/* Vídeo, galería, zoom y subsecciones de proyecto */
-
 .project-video {
   --gap: var(--s-2);
 
@@ -36,7 +34,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--s-2);
 
-    /* móvil: 2 por fila · tablet: 3 por fila · escritorio: 3 por fila, cada una de 4 de las 12 columnas */
     @media (min-width: 768px) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--gutter);
@@ -47,7 +44,6 @@
     }
   }
 
-  /* todas las casillas tienen la misma proporción (--ratio), así que las filas miden lo mismo; la foto rellena la casilla */
   .project-gallery__item {
     position: relative;
     display: block;
@@ -88,7 +84,6 @@
   }
 }
 
-/* fotos junto al texto: abren el visor */
 .is-zoomable {
   cursor: zoom-in;
 }
@@ -96,7 +91,6 @@
 .project-section--sub {
   margin-top: var(--s-6);
 
-  /* el texto del hero nunca pegado a los bordes de la imagen: como mínimo, el tamaño del título */
   .project-hero {
     --row-gap: max(var(--s-4), var(--fs-hero));
   }
