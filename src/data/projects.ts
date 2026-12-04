@@ -43,8 +43,6 @@ export async function getSubprojects(parentId: string) {
   return (await getProjects()).filter((p) => p.data.parent === parentId);
 }
 
-export const isSubproject = (p: Project) => !!p.data.parent;
-
 export const projectHref = (p: Project) =>
   p.data.parent ? withBase(`proyectos/${p.data.parent}#${p.id}`) : withBase(`proyectos/${p.id}`);
 

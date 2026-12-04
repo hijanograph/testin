@@ -17,7 +17,7 @@ interface Props {
 
 const { src, alt = '', class: className, width, height, loading, fetchpriority } = Astro.props;
 const isVideo = /\.mp4$/i.test(src);
-const stem = src.replace(/\.[^.]+$/, '');
+const stem = src.replace(/(\.av1)?\.[^.]+$/i, '');
 const poster = `${stem}.jpg`;
 const size = isVideo && !(width && height) ? await imageSize(poster) : undefined;
 ---
@@ -38,7 +38,7 @@ const size = isVideo && !(width && height) ? await imageSize(poster) : undefined
     playsinline
   >
     <source src={withBase(`${stem}.av1.mp4`)} type='video/mp4; codecs="av01.0.08M.08"' />
-    <source src={withBase(src)} type="video/mp4" />
+    <source src={withBase(`${stem}.mp4`)} type="video/mp4" />
   </video>
 ) : (
   <img

@@ -5,7 +5,7 @@
   .project-meta__item, .project-block__text, .project-block__section, .project-prose, .project-wip,
   .nav__toggle, .nav-overlay__list, .footer__col--email, .about-intro__bio,
   .split__head, .split__body, .contact__item, .contact__methods, .project-video, .project-gallery,
-  .footer__nav-col, .facts__item
+  .footer__nav-col
 ) {
   display: flex;
   flex-direction: column;
@@ -14,7 +14,7 @@
 
 :is(
   .home-hero__inner, .project-grid, .about-intro__grid, .split, .project-hero,
-  .project-content, .project-blocks, .contact, .cv, .facts
+  .project-content, .project-blocks, .contact, .cv
 ) {
   display: grid;
   grid-template-columns: var(--grid);

@@ -39,7 +39,7 @@
 }
 
 :is(
-  .nav__list, .nav-overlay__list, .line-list, .link-list, :where(.cv) ul
+  .nav__list, .nav-overlay__list, .link-list, :where(.cv) ul
 ) {
   margin: 0;
   padding: 0;

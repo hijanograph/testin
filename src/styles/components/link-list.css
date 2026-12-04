@@ -6,7 +6,7 @@
   gap: var(--s-2) var(--s-3);
 }
 
-:is(.line-list, .cv__col--skills ul) {
+.cv__col--skills ul {
   display: flex;
   flex-direction: column;
   gap: var(--s-1);

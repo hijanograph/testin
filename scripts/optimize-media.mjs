@@ -6,7 +6,8 @@
 //   npm run optimize -- --force   regenera también lo que ya se había generado
 //
 // Reglas (por nombre y carpeta):
-//   imagen .avif sin .jpg  →  crea el .jpg        imagen .jpg sin .avif  →  crea el .avif
+//   imagen .avif sin .jpg  →  crea el .jpg, solo en *-hero, *-profile y contact-img (para compartir en redes)
+//   imagen .jpg sin .avif  →  crea el .avif
 //   vídeo  .mp4 sin .av1.mp4  →  crea el .av1.mp4  vídeo .av1.mp4 sin .mp4  →  crea el .mp4 (H.264)
 //   vídeo sin .jpg  →  crea el .jpg de póster (un fotograma del vídeo)
 // Si junto a un .mp4 o .av1.mp4 hay un .jpg con el mismo nombre, ese .jpg es el póster del vídeo.
@@ -22,7 +23,7 @@ import { chmodSync, watch } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { basename, dirname, extname, join, relative, resolve } from 'node:path';
+import { extname, join, relative, resolve } from 'node:path';
 import sharp from 'sharp';
 
 // ffmpeg y ffprobe: los de npm (ffmpeg-static y @ffprobe-installer/ffprobe) si están instalados y, si no, los del PATH
@@ -45,6 +46,8 @@ if (FFPROBE !== 'ffprobe') {
 const IMAGES_DIR = 'public/images';
 const MANIFEST = 'scripts/media-manifest.json';
 const BACKGROUND = '#fff5e9'; // color de fondo de la web: aplana la transparencia al pasar a JPG
+// Solo estas imágenes necesitan copia .jpg (la que se comparte en redes): heros, retratos y la de contacto
+const NEEDS_JPG = /(-hero|-profile|contact-img)$/i;
 const AVIF_QUALITY = 70;
 const JPG_QUALITY = 82;
 
@@ -204,6 +207,7 @@ async function runAuto() {
       const source = group.mp4 ?? group.av1;
       await ensure(`${stem}.jpg`, source, () => toPoster(source, `${stem}.jpg`), true);
     } else if (group.avif && !group.jpg) {
+      if (!NEEDS_JPG.test(stem)) continue;
       await ensure(`${stem}.jpg`, group.avif, () => toJpg(group.avif, `${stem}.jpg`));
     } else if (group.jpg && !group.avif) {
       await ensure(`${stem}.avif`, group.jpg, () => toAvif(group.jpg, `${stem}.avif`));

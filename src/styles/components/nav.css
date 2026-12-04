@@ -162,7 +162,6 @@
     inset: 0;
     z-index: 99;
     padding: var(--nav-h) var(--margin) 0;
-    background: var(--ink) 0%;
     background: color-mix(in srgb, var(--cream) 0%, transparent);
     visibility: hidden;
     transition:
@@ -174,7 +173,6 @@
     }
 
     &.is-open {
-      background: var(--cream) 70%;
       background: color-mix(in srgb, var(--cream) 60%, transparent);
       visibility: visible;
     }

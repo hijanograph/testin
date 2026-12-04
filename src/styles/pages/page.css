@@ -261,28 +261,6 @@
 
   }
 
-  .facts {
-    --row-gap: var(--s-4);
-    margin: 0;
-
-    .facts__item {
-      --gap: var(--s-0);
-      grid-column: 1 / -1;
-
-      @media (min-width: 768px) {
-        grid-column: span 4;
-      }
-
-      @media (min-width: 1072px) {
-        grid-column: span 3;
-      }
-    }
-
-    & dd {
-      margin: 0;
-    }
-  }
-
   .contact {
     --row-gap: var(--s-5);
 

@@ -2,34 +2,23 @@
 import Cta from './Cta.astro';
 import SectionHead from './SectionHead.astro';
 import { getCvColumns } from '../data/cv-columns';
-import { cvUrl, withBase } from '../site';
+import { cvUrl } from '../site';
 
 interface Props {
   inline?: boolean;
-  // Versión resumida: solo puestos, estudios y habilidades (sin descripciones) y un enlace al currículum completo.
-  summary?: boolean;
 }
 
-const { inline = false, summary = false } = Astro.props;
-const all = await getCvColumns();
-const columns = summary
-  ? all.map((col) => (col.kind === 'exp' ? { ...col, html: col.html.replace(/<p>[\s\S]*?<\/p>|<ul>[\s\S]*?<\/ul>/g, '') } : col))
-  : all;
+const { inline = false } = Astro.props;
+const columns = await getCvColumns();
 ---
 
 <div class="section" id="cv">
-  {summary ? (
-    <SectionHead title="Currículum" />
-  ) : (
-    <SectionHead title="Currículum" inline={inline}>
-      <Cta href={cvUrl} external>Descargar CV</Cta>
-    </SectionHead>
-  )}
+  <SectionHead title="Currículum" inline={inline}>
+    <Cta href={cvUrl} external>Descargar CV</Cta>
+  </SectionHead>
 
-  <div class:list={['cv', { 'cv--summary': summary }]}>
+  <div class="cv">
     {columns.map(({ kind, html }) => <div class={`cv__col cv__col--${kind}`} set:html={html} />)}
     <slot />
   </div>
-
-  {summary && <Cta class="cv__more" href={withBase('sobre-mi#cv')}>Ver currículum completo</Cta>}
 </div>
