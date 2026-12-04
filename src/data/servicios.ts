@@ -86,3 +86,7 @@ export const introPorArea: Record<string, typeof introPorDefecto> = {
     body: 'Creo ilustraciones originales, también animadas, que dan una voz visual propia a marcas y proyectos. Cuéntame qué tienes en mente y te respondo con una propuesta.',
   },
 };
+
+// Cierre que acompaña al correo de "Hablemos" y refuerza el CTA
+export const cierre =
+  'Si tienes un proyecto en mente, cuéntame qué necesitas y te respondo con una propuesta a tu medida.';

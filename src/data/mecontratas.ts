@@ -1,8 +1,7 @@
+// Perfil y ubicación, en viñetas; la experiencia, la formación y las habilidades salen del currículum (cv.md).
 export const esencial = [
-  { label: 'Perfil', value: 'Diseñador gráfico y visual, especializado en branding, motion graphics y edición de vídeo' },
-  { label: 'Ubicación', value: 'Málaga, España. Disponible en Málaga y alrededores o en remoto' },
-  { label: 'Última experiencia', value: 'Diseñador visual en Batterylight (feb 2025 - feb 2026)' },
-  { label: 'Formación', value: 'Máster en Diseño Visual (La X Gauss) y Grado en Comunicación Audiovisual (Universidad de Málaga)' },
+  { label: 'Perfil', items: ['Diseñador gráfico y visual', 'Especializado en branding, motion graphics y edición de vídeo'] },
+  { label: 'Ubicación', items: ['Málaga, España', 'Disponible en Málaga y alrededores o en remoto'] },
 ];
 export const introPorDefecto = {
   title: 'Me encantaría trabajar contigo',
@@ -24,3 +23,7 @@ export const introPorArea: Record<string, typeof introPorDefecto> = {
   'ux-ui': intro('diseñador UX/UI', 'diseñador UX/UI y web'),
   ilustracion: intro('ilustrador', 'ilustrador y diseñador visual'),
 };
+
+// Cierre que acompaña al correo de "Hablemos" y refuerza el CTA
+export const cierre =
+  'Si mi perfil encaja con lo que buscas, escríbeme y hablamos. Te respondo enseguida.';

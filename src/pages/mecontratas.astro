@@ -3,17 +3,28 @@ import Layout from '../layouts/Layout.astro';
 import Cta from '../components/Cta.astro';
 import ContactSection from '../components/ContactSection.astro';
 import ProfileCarousel from '../components/ProfileCarousel.astro';
-import CvSection from '../components/CvSection.astro';
 import ProjectBrowser from '../components/ProjectBrowser.astro';
 import SectionHead from '../components/SectionHead.astro';
+import SplitRow from '../components/SplitRow.astro';
 import { getProjects } from '../data/projects';
 import { getProfileSlides } from '../data/profile-slides';
-import { esencial, introPorDefecto, introPorArea } from '../data/mecontratas';
-import { email, downloads, professionalSocials, withBase } from '../site';
+import { getCvSummary } from '../data/cv-columns';
+import { esencial, introPorDefecto, introPorArea, cierre } from '../data/mecontratas';
+import { cvUrl, downloads, portfolioDownload, professionalSocials, withBase } from '../site';
 
 const projects = await getProjects({ featured: true });
 const slides = await getProfileSlides();
+const { experience, education, skills } = await getCvSummary();
 const links = [...downloads, ...professionalSocials];
+
+// Una fila de "Lo esencial" por apartado, con el formato de "Cómo trabajo", todas en viñetas.
+// Las habilidades van en dos columnas.
+const rows = [
+  ...esencial.map(({ label, items }) => ({ label, items: items.map((title) => ({ title })) })),
+  { label: 'Experiencia', items: experience.map(({ title, date }) => ({ title, detail: date })) },
+  { label: 'Formación', items: education.map(({ title, school, date }) => ({ title, detail: `${school} · ${date}` })) },
+  { label: 'Habilidades', items: skills.map((title) => ({ title })), columns: true },
+];
 ---
 
 <Layout
@@ -21,27 +32,19 @@ const links = [...downloads, ...professionalSocials];
   description="Perfil, currículum, proyectos y contacto de Rafael Hijano, diseñador gráfico y visual en Málaga y en remoto."
   noindex
 >
-  <section class="home-hero home-hero--profile">
+  <section class="home-hero">
     <div class="home-hero__inner">
       <div class="home-hero__img-wrap">
         <ProfileCarousel slides={slides} />
       </div>
 
-      <div class="home-hero__text">
-        <dl class="home-hero__facts">
-          {esencial.map(({ label, value }) => (
-            <div class="home-hero__fact">
-              <dt class="t-label t-muted">{label}</dt>
-              <dd class="t-body">{value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div class="home-hero__intro" data-intro-root>
-          <h1 class="t-hero" data-intro="title">{introPorDefecto.title}</h1>
-          <p class="t-body" data-intro="lead">{introPorDefecto.lead}</p>
-          <p class="t-body" data-intro="body">{introPorDefecto.body}</p>
-          <Cta href={`mailto:${email}`}>Escríbeme</Cta>
+      <div class="home-hero__text" data-intro-root>
+        <h1 class="t-hero" data-intro="title">{introPorDefecto.title}</h1>
+        <p class="t-body" data-intro="lead">{introPorDefecto.lead}</p>
+        <p class="t-body" data-intro="body">{introPorDefecto.body}</p>
+        <div class="link-list">
+          <Cta href={cvUrl} external>Descargar CV</Cta>
+          <Cta href={portfolioDownload.href} external>Ver portfolio en PDF</Cta>
         </div>
       </div>
     </div>
@@ -50,19 +53,37 @@ const links = [...downloads, ...professionalSocials];
   <div class="page page--after-hero">
     <div class="container">
       <div class="profile-split">
-        <div class="profile-split__col profile-split__col--cv" data-no-reveal>
-          <CvSection summary />
-        </div>
-
-        <section class="section profile-split__col profile-split__col--projects" id="proyectos" data-no-reveal>
-          <SectionHead title="Proyectos destacados">
+        <section class="section profile-split__projects" id="proyectos" data-sticky-fit>
+          <SectionHead title="Proyectos destacados" inline>
             <Cta href={withBase('proyectos')}>Ver todos</Cta>
           </SectionHead>
           <ProjectBrowser projects={projects} lockOnHash />
         </section>
-      </div>
 
-      <ContactSection title="Hablemos" links={links} />
+        <div class="profile-split__summary">
+          <section class="section section--grid" id="esencial">
+            <SectionHead title="Lo esencial" />
+
+            {rows.map(({ label, items, columns }) => (
+              <SplitRow>
+                <h3 slot="head" class="t-title">{label}</h3>
+                <ul class:list={['profile-list', { 'profile-list--cols': columns }]}>
+                  {items.map(({ title, detail }) => (
+                    <li>
+                      <span class="t-body">{title}</span>
+                      {detail && <span class="t-label t-muted">{detail}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </SplitRow>
+            ))}
+
+            <Cta class="section__cta" href={withBase('sobre-mi#cv')}>Ver currículum completo</Cta>
+          </section>
+
+          <ContactSection title="Hablemos" text={cierre} links={links} />
+        </div>
+      </div>
     </div>
   </div>
 
@@ -75,4 +96,7 @@ const links = [...downloads, ...professionalSocials];
 
 <script>
   import '../scripts/area-intro';
+  import { initStickyFit } from '../scripts/sticky-fit';
+
+  document.addEventListener('astro:page-load', initStickyFit);
 </script>

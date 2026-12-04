@@ -1,18 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Cta from '../components/Cta.astro';
-import HeroCarousel from '../components/HeroCarousel.astro';
+import ProfileCarousel from '../components/ProfileCarousel.astro';
 import ContactSection from '../components/ContactSection.astro';
-import PageIntro from '../components/PageIntro.astro';
 import ProjectBrowser from '../components/ProjectBrowser.astro';
 import SectionHead from '../components/SectionHead.astro';
 import SplitRow from '../components/SplitRow.astro';
 import { getProjects } from '../data/projects';
-import { servicios, proceso, introPorDefecto, introPorArea } from '../data/servicios';
-import { pad2 } from '../utils/format';
+import { getProfileSlides } from '../data/profile-slides';
+import { servicios, proceso, introPorDefecto, introPorArea, cierre } from '../data/servicios';
 import { email, portfolioDownload, professionalSocials, withBase } from '../site';
 
 const projects = await getProjects({ featured: true });
+const slides = await getProfileSlides();
 const samples = [portfolioDownload, ...professionalSocials];
 ---
 
@@ -21,55 +21,65 @@ const samples = [portfolioDownload, ...professionalSocials];
   description="Servicios de diseño visual freelance: identidad de marca, editorial, packaging, motion graphics y UX/UI."
   noindex
 >
-  <div class="page">
-    <div class="container">
-      <PageIntro eyebrow="Para empresas y marcas" title={introPorDefecto.title}>
-        <p class="t-lead">{introPorDefecto.lead}</p>
-        <p class="t-body">{introPorDefecto.body}</p>
+  <section class="home-hero">
+    <div class="home-hero__inner">
+      <div class="home-hero__img-wrap">
+        <ProfileCarousel slides={slides} />
+      </div>
+
+      <div class="home-hero__text" data-intro-root>
+        <h1 class="t-hero" data-intro="title">{introPorDefecto.title}</h1>
+        <p class="t-body" data-intro="lead">{introPorDefecto.lead}</p>
+        <p class="t-body" data-intro="body">{introPorDefecto.body}</p>
         <div class="link-list">
           <Cta href={`mailto:${email}`}>Cuéntame tu proyecto</Cta>
           <Cta href={portfolioDownload.href} external>Ver portfolio en PDF</Cta>
         </div>
-      </PageIntro>
+      </div>
+    </div>
+  </section>
 
-      <HeroCarousel projects={projects} />
+  <div class="page page--after-hero">
+    <div class="container">
+      <div class="profile-split">
+        <section class="section profile-split__projects" id="proyectos" data-sticky-fit>
+          <SectionHead title="Ejemplos de mi trabajo" inline>
+            <Cta href={withBase('proyectos')}>Ver todos</Cta>
+          </SectionHead>
+          <ProjectBrowser projects={projects} lockOnHash />
+        </section>
 
-      <section class="section section--grid" id="servicios">
-        <SectionHead title="Qué puedo hacer por ti" />
+        <div class="profile-split__summary">
+          <section class="section section--grid" id="servicios">
+            <SectionHead title="Qué puedo hacer por ti" />
 
-        {servicios.map(({ title, detail, items, areas }) => (
-          <SplitRow data-areas={areas.join(' ')}>
-            <h3 slot="head" class="t-title">{title}</h3>
-            <p class="t-body">{detail}</p>
-            <ul class="line-list">
-              {items.map((item) => <li>{item}</li>)}
-            </ul>
-          </SplitRow>
-        ))}
-      </section>
+            {servicios.map(({ title, detail, items, areas }) => (
+              <SplitRow data-areas={areas.join(' ')}>
+                <h3 slot="head" class="t-title">{title}</h3>
+                <p class="t-body">{detail}</p>
+                <ul class="profile-list">
+                  {items.map((item) => <li><span class="t-body">{item}</span></li>)}
+                </ul>
+              </SplitRow>
+            ))}
+          </section>
 
-      <section class="section section--grid" id="proceso">
-        <SectionHead title="Cómo trabajo" />
+          <section class="section section--grid" id="proceso">
+            <SectionHead title="Cómo trabajo" />
 
-        {proceso.map(({ title, text }, i) => (
-          <SplitRow>
-            <Fragment slot="head">
-              <span class="t-label t-muted">{pad2(i + 1)}</span>
-              <h3 class="t-title">{title}</h3>
-            </Fragment>
-            <p class="t-body">{text}</p>
-          </SplitRow>
-        ))}
-      </section>
+            {proceso.map(({ title, text }) => (
+              <SplitRow>
+                <h3 slot="head" class="t-title">{title}</h3>
+                <p class="t-body">{text}</p>
+              </SplitRow>
+            ))}
 
-      <section class="section" id="proyectos">
-        <SectionHead title="Ejemplos de mi trabajo">
-          <Cta href={withBase('proyectos')}>Ver todos</Cta>
-        </SectionHead>
-        <ProjectBrowser projects={projects} lockOnHash />
-      </section>
+            <Cta class="section__cta" href={`mailto:${email}`}>Cuéntame tu proyecto</Cta>
+          </section>
 
-      <ContactSection title="Hablemos de tu proyecto" links={samples} />
+          <ContactSection title="Hablemos de tu proyecto" text={cierre} links={samples} />
+        </div>
+      </div>
     </div>
   </div>
 
@@ -82,4 +92,7 @@ const samples = [portfolioDownload, ...professionalSocials];
 
 <script>
   import '../scripts/area-intro';
+  import { initStickyFit } from '../scripts/sticky-fit';
+
+  document.addEventListener('astro:page-load', initStickyFit);
 </script>

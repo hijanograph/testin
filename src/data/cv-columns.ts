@@ -27,3 +27,28 @@ export async function getCvColumns(): Promise<CvColumn[]> {
       return { kind, html: col };
     });
 }
+
+export type CvSummary = {
+  experience: { title: string; date: string }[];
+  education: { title: string; school: string; date: string }[];
+  skills: string[];
+};
+
+const text = (html: string) => html.replace(/<[^>]+>/g, '').trim();
+
+// Puestos, estudios y habilidades del currículum, sin descripciones: sale de cv.md, que sigue siendo la única fuente.
+export async function getCvSummary(): Promise<CvSummary> {
+  const columns = await getCvColumns();
+  const html = (kind: CvColumn['kind']) => columns.find((col) => col.kind === kind)?.html ?? '';
+
+  const entries = (kind: 'exp' | 'edu') =>
+    [...html(kind).matchAll(/<em class="cv__date">([\s\S]*?)<\/em>\s*<h3[^>]*>([\s\S]*?)<\/h3>(?:\s*<p>([\s\S]*?)<\/p>)?/g)].map(
+      ([, date, title, school]) => ({ date: text(date), title: text(title), school: school ? text(school) : '' }),
+    );
+
+  return {
+    experience: entries('exp').map(({ title, date }) => ({ title, date })),
+    education: entries('edu'),
+    skills: [...html('skills').matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, item]) => text(item)),
+  };
+}
