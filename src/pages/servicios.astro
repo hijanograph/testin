@@ -9,6 +9,7 @@ import SplitRow from '../components/SplitRow.astro';
 import { getProjects } from '../data/projects';
 import { getProfileSlides } from '../data/profile-slides';
 import { servicios, proceso, introPorDefecto, introPorArea, cierre } from '../data/servicios';
+import { pad2 } from '../utils/format';
 import { email, portfolioDownload, professionalSocials, withBase } from '../site';
 
 const projects = await getProjects({ featured: true });
@@ -21,7 +22,7 @@ const samples = [portfolioDownload, ...professionalSocials];
   description="Servicios de diseño visual freelance: identidad de marca, editorial, packaging, motion graphics y UX/UI."
   noindex
 >
-  <section class="home-hero">
+  <section class="home-hero home-hero--profile">
     <div class="home-hero__inner">
       <div class="home-hero__img-wrap">
         <ProfileCarousel slides={slides} />
@@ -57,8 +58,8 @@ const samples = [portfolioDownload, ...professionalSocials];
               <SplitRow data-areas={areas.join(' ')}>
                 <h3 slot="head" class="t-title">{title}</h3>
                 <p class="t-body">{detail}</p>
-                <ul class="profile-list">
-                  {items.map((item) => <li><span class="t-body">{item}</span></li>)}
+                <ul class="line-list">
+                  {items.map((item) => <li>{item}</li>)}
                 </ul>
               </SplitRow>
             ))}
@@ -67,9 +68,12 @@ const samples = [portfolioDownload, ...professionalSocials];
           <section class="section section--grid" id="proceso">
             <SectionHead title="Cómo trabajo" />
 
-            {proceso.map(({ title, text }) => (
+            {proceso.map(({ title, text }, i) => (
               <SplitRow>
-                <h3 slot="head" class="t-title">{title}</h3>
+                <Fragment slot="head">
+                  <h3 class="t-title">{title}</h3>
+                  <span class="t-label t-muted">{pad2(i + 1)}</span>
+                </Fragment>
                 <p class="t-body">{text}</p>
               </SplitRow>
             ))}

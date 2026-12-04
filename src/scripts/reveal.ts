@@ -2,7 +2,7 @@ import { prefersReducedMotion } from './motion';
 
 const TARGETS = [
   '.section__title', '.section__head', '.split', '.project-card', '.project-block', '.project-wip',
-  '.project-prose', '.banner', '.section__media', '.cv__col', '.cv__img',
+  '.project-prose', '.banner', '.section__media', '.cv__col', '.cv__img', '.facts__item',
   '.big-email', '.link-list', '.contact__methods', '.project-nav', '.footer__grid',
 ].join(', ');
 
@@ -13,7 +13,7 @@ const init = () => {
   if (prefersReducedMotion()) return;
 
   const items = [...document.querySelectorAll<HTMLElement>(TARGETS)].filter(
-    (element) => element.getBoundingClientRect().top > innerHeight && !element.closest('[data-no-reveal]'),
+    (element) => element.getBoundingClientRect().top > innerHeight,
   );
   if (!items.length) return;
 

@@ -17,8 +17,9 @@ const slides = await getProfileSlides();
 const { experience, education, skills } = await getCvSummary();
 const links = [...downloads, ...professionalSocials];
 
-type Row = { label: string; items: { title: string; detail?: string }[]; columns?: boolean };
-const rows: Row[] = [
+// Una fila de "Lo esencial" por apartado, con el formato de "Cómo trabajo", todas en viñetas.
+// Las habilidades van en dos columnas.
+const rows = [
   ...esencial.map(({ label, items }) => ({ label, items: items.map((title) => ({ title })) })),
   { label: 'Experiencia', items: experience.map(({ title, date }) => ({ title, detail: date })) },
   { label: 'Formación', items: education.map(({ title, school, date }) => ({ title, detail: `${school} · ${date}` })) },
@@ -31,7 +32,7 @@ const rows: Row[] = [
   description="Perfil, currículum, proyectos y contacto de Rafael Hijano, diseñador gráfico y visual en Málaga y en remoto."
   noindex
 >
-  <section class="home-hero">
+  <section class="home-hero home-hero--profile">
     <div class="home-hero__inner">
       <div class="home-hero__img-wrap">
         <ProfileCarousel slides={slides} />
