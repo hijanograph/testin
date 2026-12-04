@@ -4,10 +4,8 @@ import type { GalleryImage } from '../../data/gallery';
 
 interface Props {
   title: string;
-  // solo las fotos que van en el grid; `index` es su posición en el visor, que cuenta todas las fotos de la página
   images: (GalleryImage & { index: number })[];
   total: number;
-  // proporción común de todas las casillas, para que las filas midan lo mismo
   ratio: string;
 }
 

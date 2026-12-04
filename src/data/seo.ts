@@ -5,7 +5,6 @@ import { name, email, socials, profileImage, withBase } from '../site';
 
 export type JsonLdNode = Record<string, unknown>;
 
-// Las redes sociales solo leen bien PNG/JPG: AVIF y MP4 se sustituyen por su JPG hermano (mismo nombre) si existe.
 const isShareable = (path: string) => /\.(png|jpe?g)$/i.test(path);
 
 function shareable(image: string): string | undefined {

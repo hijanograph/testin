@@ -2,7 +2,6 @@ import { navigate } from 'astro:transitions/client';
 import { isActivePath, trimSlash } from '../utils/path';
 import { prefersReducedMotion } from './motion';
 
-// por si el navegador restaura desde caché una página que se estaba abandonando
 addEventListener('pageshow', (event) => event.persisted && document.body.classList.remove('is-leaving'));
 
 export function initNav() {
@@ -35,9 +34,6 @@ export function initNav() {
   };
 
   toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-  // Al pulsar un enlace del menú que lleva a otra página, la página actual se desvanece (salvo el nav) mientras el menú
-  // se cierra, y solo entonces se navega: así la transición no congela una página a medio desvanecer y la nueva aparece
-  // con normalidad.
   overlay.addEventListener('click', (event) => {
     const link = (event.target as Element).closest<HTMLAnchorElement>('a[href]');
     const modified = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;

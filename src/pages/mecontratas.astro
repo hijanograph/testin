@@ -17,8 +17,6 @@ const slides = await getProfileSlides();
 const { experience, education, skills } = await getCvSummary();
 const links = [...downloads, ...professionalSocials];
 
-// Una fila de "Lo esencial" por apartado, con el formato de "Cómo trabajo", todas en viñetas.
-// Las habilidades van en dos columnas.
 type Row = { label: string; items: { title: string; detail?: string }[]; columns?: boolean };
 const rows: Row[] = [
   ...esencial.map(({ label, items }) => ({ label, items: items.map((title) => ({ title })) })),

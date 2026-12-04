@@ -22,7 +22,6 @@ async function validateParents() {
   return all;
 }
 
-// Proyectos visibles (los hidden no se publican). Incluye los subproyectos, que se listan con su propia cover.
 export async function getProjects({ featured = false } = {}) {
   await validateParents();
   const projects = await getCollection('portfolio', (p) => !p.data.hidden && (!featured || !!p.data.featured));
@@ -34,7 +33,6 @@ export async function getProjects({ featured = false } = {}) {
   );
 }
 
-// Proyectos que tienen su propia página (los subproyectos viven dentro de la de su parent).
 export async function getProjectPages() {
   return (await getProjects()).filter((p) => !p.data.parent);
 }

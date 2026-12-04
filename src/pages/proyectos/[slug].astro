@@ -17,13 +17,9 @@ export async function getStaticPaths() {
 const { project } = Astro.props as { project: CollectionEntry<'portfolio'> };
 const { title, desc, heroImg, coverImg } = project.data;
 
-// El proyecto y sus subproyectos comparten una sola galería: el visor recorre las fotos de todos, en orden,
-// así que cada sección sabe cuántas fotos hay antes de la suya.
 const projects = [project, ...(await getSubprojects(project.id))];
 const galleries = await Promise.all(projects.map((p) => getGallery(p)));
 const total = galleries.reduce((sum, images) => sum + images.length, 0);
-// Todas las casillas del grid tienen la misma proporción, para que las filas midan lo mismo; 4/3 es la más cercana
-// a la de las fotos de los proyectos (la foto rellena la casilla y en el visor siempre se ve entera)
 const ratio = '4 / 3';
 const slides = projects.flatMap((p, i) =>
   galleries[i].map((image, n) => ({ src: withBase(image.src), alt: image.alt || `${p.data.title} - imagen ${n + 1}` })),

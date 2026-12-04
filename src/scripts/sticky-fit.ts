@@ -1,5 +1,3 @@
-// Columna fija al hacer scroll, como el texto del hero de un proyecto. Si la columna es más alta que la pantalla,
-// se queda fija por su borde inferior (en vez de quedar cortada), para que se pueda leer entera.
 const GAP = 24;
 
 let cleanup: (() => void) | undefined;

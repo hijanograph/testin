@@ -2,7 +2,6 @@ import { prefersReducedMotion } from './motion';
 
 let observer: IntersectionObserver | undefined;
 
-// Las animaciones solo se reproducen mientras se ven; con "reducir movimiento" se queda el póster.
 export function initVideos() {
   observer?.disconnect();
   const videos = document.querySelectorAll<HTMLVideoElement>('video[data-loop]');

@@ -1,10 +1,6 @@
-// Al llegar a una página con ancla (/proyectos/arbocala#soneto) se salta directamente a ella. Con
-// `scroll-behavior: smooth` el navegador recorría toda la página animando el scroll y, si algo cambiaba por el camino,
-// se quedaba a medias. Además se reajusta un momento mientras termina de cargar el contenido.
 
 document.addEventListener('astro:before-swap', (event) => {
   const { to, newDocument } = event as unknown as { to: URL; newDocument: Document };
-  // el salto al ancla lo hace el navegador justo después del cambio de página: tiene que ser instantáneo
   if (to.hash) newDocument.documentElement.style.scrollBehavior = 'auto';
 });
 

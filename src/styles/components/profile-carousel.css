@@ -1,4 +1,3 @@
-/* Carrusel aleatorio de proyectos de "me contratas" (dentro del hero de la home: .home-hero__img-wrap) */
 
 .profile-carousel {
   position: relative;
@@ -8,7 +7,6 @@
     height: 100%;
   }
 
-  /* hasta que el script mezcla las imágenes no se ve, para que no salte la primera */
   .profile-carousel__track {
     display: flex;
     overflow-x: auto;
@@ -63,7 +61,6 @@
     object-fit: cover;
   }
 
-  /* nombre del proyecto y flechas sobre la foto: crema que se invierte según lo que haya detrás */
   .profile-carousel__name {
     position: absolute;
     right: var(--s-3);
@@ -75,7 +72,6 @@
     pointer-events: none;
   }
 
-  /* mismo aspecto que las flechas del visor de proyecto */
   .profile-carousel__nav {
     --arrow-dir: 1;
     position: absolute;

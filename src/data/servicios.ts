@@ -58,7 +58,6 @@ export const introPorDefecto = {
   body: 'En esta página tienes lo que puedo hacer por tu proyecto, cómo trabajo y algunos ejemplos reales. Si encaja con lo que buscas, cuéntame tu caso y te respondo con una propuesta.',
 };
 
-/* Texto principal según la categoría con la que se entra (servicios#slug). */
 export const introPorArea: Record<string, typeof introPorDefecto> = {
   branding: {
     title: 'Identidad de marca que se reconoce y se recuerda',
@@ -87,6 +86,5 @@ export const introPorArea: Record<string, typeof introPorDefecto> = {
   },
 };
 
-// Cierre que acompaña al correo de "Hablemos" y refuerza el CTA
 export const cierre =
   'Si tienes un proyecto en mente, cuéntame qué necesitas y te respondo con una propuesta a tu medida.';

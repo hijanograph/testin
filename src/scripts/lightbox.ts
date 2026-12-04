@@ -47,7 +47,6 @@ export function initLightbox() {
   let run = 0;
   let closing = false;
 
-  /* ---------- precarga ---------- */
 
   const preloaded = new Map<number, HTMLImageElement>();
   const preload = (i: number) => {
@@ -64,9 +63,7 @@ export function initLightbox() {
     target.alt = slides[i].alt;
   };
 
-  /* ---------- color de los controles según lo que hay detrás ---------- */
 
-  // luminancia de cada foto en baja resolución, para decidir si el control va en cream (fondo oscuro) o en ink
   const luminance = new Map<number, { w: number; h: number; values: Float32Array }>();
 
   const luminanceOf = (i: number, image: HTMLImageElement) => {
@@ -80,7 +77,6 @@ export function initLightbox() {
     const context = canvas.getContext('2d', { willReadFrequently: true });
     if (!context) return;
     try {
-      // las fotos con fondo transparente se ven sobre cream
       context.fillStyle = token('--cream') || '#fff5e9';
       context.fillRect(0, 0, w, h);
       context.drawImage(image, 0, 0, w, h);
@@ -95,13 +91,11 @@ export function initLightbox() {
     return grid;
   };
 
-  /* ---------- zoom ---------- */
 
   let scale = 1;
   let tx = 0;
   let ty = 0;
 
-  // tamaño de la foto ajustada al visor (sin zoom)
   const fit = () => {
     const image = current();
     const W = stage.clientWidth;
@@ -136,14 +130,12 @@ export function initLightbox() {
           const u = (box.left + (box.width * (a + 0.5)) / 5 - left) / width;
           const v = (box.top + (box.height * (b + 0.5)) / 5 - top) / height;
           const inside = grid && u >= 0 && u < 1 && v >= 0 && v < 1;
-          // fuera de la foto el fondo es cream (claro)
           sum += inside ? grid.values[Math.floor(v * grid.h) * grid.w + Math.floor(u * grid.w)] : 0.97;
         }
       }
       sums.set(element, sum / 25);
       if (element.closest('.lightbox__nav')) arrows.add(element);
     });
-    // Las dos flechas comparten siempre el mismo tono (el de su media).
     const arrowMean = arrows.size ? [...arrows].reduce((t, el) => t + sums.get(el)!, 0) / arrows.size : 0;
     sums.forEach((value, element) => {
       element.dataset.tone = (arrows.has(element) ? arrowMean : value) < 0.5 ? 'dark' : 'light';
@@ -172,7 +164,6 @@ export function initLightbox() {
     scheduleTones();
   };
 
-  // Zoom manteniendo fijo el punto (x, y) de pantalla; sin punto, el centro
   const zoomAt = (to: number, x?: number, y?: number, smooth = true) => {
     const next = Math.min(MAX_ZOOM, Math.max(1, to));
     const area = stage.getBoundingClientRect();
@@ -195,10 +186,7 @@ export function initLightbox() {
     stage.classList.remove('is-zoomed', 'is-smooth');
   };
 
-  /* ---------- cambio de foto ---------- */
 
-  // Pasa a la foto `i`. Con `dir` (1 siguiente, -1 anterior) la foto actual sale con fade y desplazamiento y la
-  // nueva entra desde ese lado; sin `dir` (al abrir) se cambia sin animación.
   const show = async (i: number, dir = 0) => {
     index = wrap(i);
     counter.textContent = String(index + 1);
@@ -229,7 +217,6 @@ export function initLightbox() {
     } catch {}
     if (id !== run) return;
 
-    // el desplazamiento se queda dentro de la pantalla (en móvil, 48px de más provocaban un salto)
     const shift = prefersReducedMotion() ? 0 : Math.min(48, innerWidth * 0.1) * dir;
     old.dataset.leaving = 'true';
     stage.append(fresh);
@@ -251,12 +238,10 @@ export function initLightbox() {
         { opacity: 0, transform: `translateX(${shift}px)` },
         { opacity: 1, transform: 'none' },
       ],
-      // entra cuando la anterior ya casi se ha ido: con fotos de distinta proporción, cruzarlas dejaba un bloque gris detrás
       { duration: duration('--dur-2'), delay: duration('--dur-0') * 0.6, easing: easing.out, fill: 'backwards' },
     );
   };
 
-  /* ---------- abrir y cerrar (solo fade) ---------- */
 
   const open = (i: number) => {
     if (dialog.open) return;
@@ -286,14 +271,11 @@ export function initLightbox() {
     if (!closing) show(to, dir);
   };
 
-  /* ---------- desde dónde se abre ---------- */
 
-  // fotos del grid
   document.querySelectorAll<HTMLElement>('[data-lightbox-index]').forEach((item) => {
     item.addEventListener('click', () => open(Number(item.dataset.lightboxIndex)), { signal });
   });
 
-  // fotos que acompañan al texto (hero y bloques): no se repiten en el grid, pero abren el visor en su foto
   const indexByKey = new Map(slides.map((slide, i) => [keyOf(slide.src), i]));
   document.querySelectorAll<HTMLImageElement>('img.hero-frame__img, img.project-block__img').forEach((image) => {
     const i = indexByKey.get(keyOf(image.getAttribute('src') || ''));
@@ -314,13 +296,11 @@ export function initLightbox() {
     );
   });
 
-  /* ---------- controles ---------- */
 
   dialog.querySelector('[data-lightbox-prev]')!.addEventListener('click', () => go(index - 1, -1), { signal });
   dialog.querySelector('[data-lightbox-next]')!.addEventListener('click', () => go(index + 1, 1), { signal });
   dialog.querySelector('[data-lightbox-close]')!.addEventListener('click', close, { signal });
 
-  // Esc: que el cierre pase también por el fade
   dialog.addEventListener(
     'cancel',
     (event) => {
@@ -355,7 +335,6 @@ export function initLightbox() {
     { signal },
   );
 
-  /* ---------- gestos sobre la foto: zoom con rueda y pellizco, arrastre, clic/doble toque, deslizar ---------- */
 
   const pointers = new Map<number, { x: number; y: number }>();
   let pinch = 0;
@@ -440,7 +419,6 @@ export function initLightbox() {
       zoomAt(scale > 1 ? 1 : CLICK_ZOOM, event.clientX, event.clientY);
       return;
     }
-    // en táctil, doble toque
     const now = performance.now();
     if (now - lastTap.time < DOUBLE_TAP && Math.hypot(event.clientX - lastTap.x, event.clientY - lastTap.y) < 30) {
       lastTap.time = 0;
@@ -461,6 +439,5 @@ export function initLightbox() {
     { passive: false, signal },
   );
 
-  // clic fuera de la foto (en el fondo): cierra
   stage.addEventListener('click', () => !pressedPhoto && close(), { signal });
 }

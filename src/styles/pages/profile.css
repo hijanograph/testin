@@ -1,4 +1,3 @@
-/* "Me contratas" y "Servicios": tras el hero, proyectos (8 columnas) fijos a la izquierda mientras pasa el texto (4) a la derecha */
 
 .page.page--after-hero {
   padding-top: var(--s-5);
@@ -21,8 +20,6 @@
     min-width: 0;
   }
 
-  /* "Lo esencial" lleva el formato de "Cómo trabajo" sobre las 4 columnas de su sección: el nombre en las 2
-     primeras y el texto en las 2 últimas (en pantallas más pequeñas se apila como el original) */
   @media (min-width: 1072px) {
     .section.section--grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -44,7 +41,6 @@
     margin-top: var(--s-4);
   }
 
-  /* listas en líneas sueltas, sin viñetas */
   .profile-list {
     display: flex;
     flex-direction: column;
@@ -59,7 +55,6 @@
       gap: var(--s-0);
     }
 
-    /* habilidades: dos columnas */
     &.profile-list--cols {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -69,14 +64,11 @@
   }
 
   @media (min-width: 1072px) {
-    /* los proyectos se quedan arriba mientras pasa el texto, para que la página nunca quede en blanco
-       (sticky-fit.ts los ancla por abajo si son más altos que la pantalla) */
     .profile-split__projects {
       grid-column: 1 / span 8;
       position: sticky;
       top: var(--sticky-top, calc(var(--nav-h) + var(--fs-2)));
 
-      /* 8 columnas: las tarjetas (4 de ancho) salen de dos en dos */
       .project-grid {
         --grid: repeat(8, minmax(0, 1fr));
       }

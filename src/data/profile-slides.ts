@@ -14,8 +14,6 @@ const SERIES = ['01', '02'];
 
 const exists = (file: string) => existsSync(join(process.cwd(), 'public', file));
 
-// Imágenes seriadas de cada proyecto visible (subproyectos incluidos): su hero y, si existen, `-01` y `-02`
-// (mismo prefijo que el hero: `soneto-hero` → `soneto-01`, `soneto-02`). Cada una enlaza a su proyecto o subproyecto.
 export async function getProfileSlides(): Promise<ProfileSlide[]> {
   const projects = await getProjects();
 

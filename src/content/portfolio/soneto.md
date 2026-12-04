@@ -14,7 +14,6 @@ order: 1.5
 heroImg: "images/projects/arbocala/soneto-hero.avif"
 heroFit: "natural"
 heroAlt: "Estuche y botella de Soneto Gran Reserva, el vino de Bodegas Arbocala"
-# TEMPORAL: sustituir por images/index/soneto-cover.avif cuando exista
 coverImg: "images/projects/arbocala/soneto-hero.avif"
 coverAlt: "Soneto Gran Reserva, packaging para Bodegas Arbocala"
 wip: false

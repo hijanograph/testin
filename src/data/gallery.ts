@@ -3,26 +3,18 @@ import { join, posix } from 'node:path';
 import type { CollectionEntry } from 'astro:content';
 import { imageSize, type ImageSize } from '../utils/image-size';
 
-// `inText`: la foto ya aparece junto al texto del proyecto (hero o bloques). Cuenta en el visor, pero no se repite en el grid.
 export type GalleryImage = { src: string; alt?: string; inText?: boolean } & Partial<ImageSize>;
 
 const ROOT = 'images/projects';
-// Si hay varios formatos de la misma foto (p. ej. .avif y .jpg) se usa el primero de esta lista.
 const FORMATS = ['avif', 'webp', 'jpg', 'jpeg', 'png', 'gif'];
 const IMAGE = new RegExp(`\\.(?:${FORMATS.join('|')})$`, 'i');
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const stem = (path: string) => path.replace(/\.[^.]+$/, '').toLowerCase();
 const format = (path: string) => FORMATS.indexOf(path.split('.').pop()!.toLowerCase());
 
-/**
- * Todas las fotos de un proyecto para el visor, en este orden: hero, imágenes de los bloques (`inText`) y el
- * resto de fotos numeradas (`<slug>-01.avif`, `<slug>-02.avif`…) que haya junto al hero, en `images/projects/<slug>/`
- * o en `images/projects/`. Una misma foto en varios formatos cuenta una sola vez. Los vídeos no entran.
- */
 export async function getGallery(project: CollectionEntry<'portfolio'>): Promise<GalleryImage[]> {
   const { heroImg, heroAlt, blocks, title } = project.data;
   const slug = project.id;
-  // proyecto solo con el aviso «en construcción»: sin fotos ni galería
   if (project.data.wip && blocks.length === 0) return [];
 
   const listed: GalleryImage[] = [

@@ -36,7 +36,6 @@ export type CvSummary = {
 
 const text = (html: string) => html.replace(/<[^>]+>/g, '').trim();
 
-// Puestos, estudios y habilidades del currículum, sin descripciones: sale de cv.md, que sigue siendo la única fuente.
 export async function getCvSummary(): Promise<CvSummary> {
   const columns = await getCvColumns();
   const html = (kind: CvColumn['kind']) => columns.find((col) => col.kind === kind)?.html ?? '';

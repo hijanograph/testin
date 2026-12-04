@@ -1,4 +1,3 @@
-/* Páginas genéricas (.page): sobre mí, contacto, servicios… */
 
 .page {
   padding-block: calc(var(--nav-h) + var(--s-4)) var(--s-5);

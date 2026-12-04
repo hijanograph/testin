@@ -2,9 +2,6 @@
 import { withBase } from '../site';
 import { imageSize } from '../utils/image-size';
 
-// Imagen (.avif, .jpg…) o animación (.mp4). Para una animación `nombre.mp4` (H.264) se usan además
-// `nombre.av1.mp4` (AV1, más ligero, el navegador lo elige si lo soporta) y `nombre.jpg` (póster).
-// Se generan con `npm run optimize -- <archivo>`.
 interface Props {
   src: string;
   alt?: string;

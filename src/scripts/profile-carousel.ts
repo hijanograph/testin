@@ -14,8 +14,6 @@ const shuffle = <T>(items: T[]) => {
 
 const project = (slide: HTMLElement) => slide.dataset.project;
 
-// Orden aleatorio en el que nunca hay dos imágenes seguidas del mismo proyecto (ni con la que ya se está viendo,
-// que va delante o detrás según `anchor`).
 function randomOrder(slides: HTMLElement[], anchor?: HTMLElement, anchorFirst = true) {
   const clash = (list: HTMLElement[]) => {
     const line = anchor ? (anchorFirst ? [anchor, ...list] : [...list, anchor]) : list;
@@ -39,7 +37,6 @@ export function initProfileCarousel() {
   const behavior = (): ScrollBehavior => (reducedMotion ? 'auto' : 'smooth');
 
   let timer: number | undefined;
-  // en el orden en que están ahora en pantalla (se mezclan al vuelo)
   const visible = () => [...track.querySelectorAll<HTMLElement>('.profile-carousel__slide')].filter((slide) => !slide.hidden);
   const index = () => Math.round(track.scrollLeft / track.clientWidth) || 0;
   const scrollTo = (i: number, smooth: boolean) =>
@@ -52,7 +49,6 @@ export function initProfileCarousel() {
     timer = window.setInterval(() => step(1), AUTOPLAY_MS);
   };
 
-  // Las dos primeras de cada mezcla se cargan ya; el resto, cuando el navegador las necesite.
   const preload = () =>
     visible()
       .slice(0, 2)
@@ -63,8 +59,6 @@ export function initProfileCarousel() {
 
   const place = (order: HTMLElement[]) => order.forEach((slide) => track.append(slide));
 
-  // Avanza o retrocede una imagen. Al llegar a un extremo no se rebobina: se vuelve a mezclar el resto, dejando
-  // la imagen que se está viendo en su sitio (sin que se note), y se sigue en la misma dirección con otro orden.
   function step(direction: 1 | -1) {
     const list = visible();
     if (list.length < 2) return;
@@ -84,7 +78,6 @@ export function initProfileCarousel() {
     requestAnimationFrame(() => scrollTo(forward ? 1 : list.length - 2, true));
   }
 
-  // Sin hash: todas las imágenes. Con #categoria: solo las de los proyectos de esa categoría (si hay).
   const apply = () => {
     const area = location.hash.slice(1);
     const matches = slides.filter((slide) => slide.dataset.areas?.split(' ').includes(area));
