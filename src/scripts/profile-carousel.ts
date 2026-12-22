@@ -27,6 +27,26 @@ function randomOrder(slides: HTMLElement[], anchor?: HTMLElement, anchorFirst = 
   return best;
 }
 
+// Mira el trozo de imagen que queda detrás de un texto (con object-fit: cover centrado) y marca si es claro.
+// `box` es el marco respecto al que se coloca el texto: su diapositiva o, para las flechas, el carrusel.
+const canvas = document.createElement('canvas');
+canvas.width = canvas.height = 1;
+const context = canvas.getContext('2d', { willReadFrequently: true });
+
+function setTone(text: HTMLElement, box: HTMLElement, img: HTMLImageElement) {
+  const { naturalWidth: w, naturalHeight: h, clientWidth: cw, clientHeight: ch } = img;
+  if (!context || !img.complete || !w || !cw) return;
+  const rect = text.getBoundingClientRect();
+  const frame = box.getBoundingClientRect();
+  const scale = Math.max(cw / w, ch / h);
+  const x = (rect.left - frame.left - (cw - w * scale) / 2) / scale;
+  const y = (rect.top - frame.top - (ch - h * scale) / 2) / scale;
+  context.clearRect(0, 0, 1, 1);
+  context.drawImage(img, x, y, rect.width / scale, rect.height / scale, 0, 0, 1, 1);
+  const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
+  text.classList.toggle('is-on-light', 0.299 * r + 0.587 * g + 0.114 * b > 140);
+}
+
 export function initProfileCarousel() {
   const root = document.querySelector<HTMLElement>('.profile-carousel');
   if (!root || root.dataset.ready) return;
@@ -96,12 +116,27 @@ export function initProfileCarousel() {
     start();
   };
 
+  const updateTone = () => {
+    visible().forEach((slide) => {
+      const name = slide.querySelector<HTMLElement>('.profile-carousel__name');
+      const img = slide.querySelector('img');
+      if (name && img) setTone(name, slide, img);
+    });
+    const img = visible()[index()]?.querySelector('img');
+    if (img) [prev, next].forEach((button) => setTone(button, root, img));
+  };
+  slides.forEach((slide) => slide.querySelector('img')?.addEventListener('load', updateTone));
+  track.addEventListener('scroll', () => requestAnimationFrame(updateTone), { passive: true });
+  const resize = new ResizeObserver(updateTone);
+  resize.observe(root);
+
   prev.addEventListener('click', () => step(-1));
   next.addEventListener('click', () => step(1));
   for (const type of ['pointerenter', 'focusin', 'touchstart']) root.addEventListener(type, stop, { passive: true });
   for (const type of ['pointerleave', 'focusout', 'touchend']) root.addEventListener(type, start, { passive: true });
 
   apply();
+  updateTone();
   root.dataset.ready = 'true';
 
   window.addEventListener('hashchange', apply);
@@ -109,6 +144,7 @@ export function initProfileCarousel() {
     'astro:before-swap',
     () => {
       stop();
+      resize.disconnect();
       window.removeEventListener('hashchange', apply);
     },
     { once: true },

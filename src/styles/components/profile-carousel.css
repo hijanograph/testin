@@ -140,7 +140,11 @@
   }
 }
 
-/* El nombre y las flechas van con peso regular: sobre fondos claros el medium se ve demasiado pesado */
+/* Peso del texto según el fondo: medium sobre oscuro, regular sobre claro (la clase la pone el script) */
 .profile-carousel :is(.profile-carousel__name, .profile-carousel__nav) {
+  font-weight: var(--fw-medium);
+}
+
+.profile-carousel :is(.profile-carousel__name, .profile-carousel__nav).is-on-light {
   font-weight: 400;
 }
