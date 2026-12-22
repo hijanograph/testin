@@ -134,5 +134,17 @@
   "projects/fiambre/fiambre-hero.jpg": {
     "from": "projects/fiambre/fiambre-hero.mp4",
     "hash": "29640ea0265e5db294d88a040ade41fab156b7ea"
+  },
+  "about/about-ahora.jpg": {
+    "from": "about/about-ahora.avif",
+    "hash": "1d05109f8c119faf3f17b493a15995780f25635d"
+  },
+  "about/about-cv.jpg": {
+    "from": "about/about-cv.avif",
+    "hash": "9480e23d6ea1357b9130061ae4a87b649dff4479"
+  },
+  "about/about-formacion.jpg": {
+    "from": "about/about-formacion.avif",
+    "hash": "34f58812d743fc2ff62dbc643ea53891430c5b34"
   }
 }
