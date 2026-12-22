@@ -5,7 +5,8 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--s-1) var(--s-3);
-  margin-bottom: var(--s-5);
+  margin-bottom: var(--s-2);
+  margin-top: var(--s-6);
 
   &[hidden] {
     display: none;

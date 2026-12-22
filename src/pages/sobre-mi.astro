@@ -49,21 +49,15 @@ const columns = await getCvColumns();
           <Cta href={cvUrl} external>Descargar CV</Cta>
         </SectionHead>
 
-        <div class="story">
-          <figure class="story__figure">
+        <div class="cv-trio">
+          <div class="cv-trio__text cv-trio__edu cv">
+            {columns.filter((c) => c.kind !== 'exp').map((c) => <div class={`cv__col cv__col--${c.kind}`} set:html={c.html} />)}
+          </div>
+          <figure class="cv-trio__figure">
             <img src={withBase('images/about/about-cv.avif')} alt="" loading="lazy" decoding="async" />
           </figure>
-          <div class="story__text cv">
+          <div class="cv-trio__text cv-trio__exp cv">
             {columns.filter((c) => c.kind === 'exp').map((c) => <div class="cv__col" set:html={c.html} />)}
-          </div>
-        </div>
-
-        <div class="story story--flip">
-          <figure class="story__figure">
-            <img src={withBase('images/about/about-formacion.avif')} alt="" loading="lazy" decoding="async" />
-          </figure>
-          <div class="story__text cv">
-            {columns.filter((c) => c.kind !== 'exp').map((c) => <div class={`cv__col cv__col--${c.kind}`} set:html={c.html} />)}
           </div>
         </div>
       </div>

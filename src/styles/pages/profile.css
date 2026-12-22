@@ -25,10 +25,10 @@
      primeras y el texto en las 2 últimas (en pantallas más pequeñas se apila como el original) */
   @media (min-width: 1072px) {
     .section.section--grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
 
       .split .split__body {
-        --col-lg: 3 / -1;
+        --col-lg: 1 / -1;
       }
     }
   }

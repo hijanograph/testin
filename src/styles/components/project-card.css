@@ -37,7 +37,7 @@
 }
 
 .project-grid {
-  --row-gap: var(--s-5);
+  --row-gap: var(--s-2);
 
   .project-card {
     --gap: var(--s-2);
@@ -90,5 +90,13 @@
       right: var(--s-2);
       bottom: var(--s-2);
     }
+  }
+}
+
+/* Escritorio: cada tarjeta ocupa 3 columnas y el espacio sobrante queda a la derecha */
+@media (min-width: 1072px) {
+  .project-grid .project-card,
+  .profile-split__projects .project-grid .project-card {
+    grid-column: span 3;
   }
 }

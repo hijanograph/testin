@@ -45,3 +45,34 @@
   padding: 0;
   list-style: none;
 }
+
+/* Escritorio: la columna 12 queda vacía en todo salvo el nav. El contenido usa 11 columnas del mismo ancho */
+@media (min-width: 1072px) {
+  :is(.container, .home-hero__inner) {
+    --cols: 11;
+    --grid: repeat(11, minmax(0, 1fr));
+    padding-right: calc(var(--margin) + (min(100%, var(--max-w)) - 2 * var(--margin) - 11 * var(--gutter)) / 12 + var(--gutter));
+  }
+
+  /* el footer mantiene sus 12 columnas */
+  .footer .container {
+    --cols: 12;
+    --grid: repeat(12, minmax(0, 1fr));
+    padding-right: var(--margin);
+  }
+}
+
+/* Texto corrido fuera de rejilla: 4 de las 11 columnas como máximo */
+@media (min-width: 1072px) {
+  :is(.projects-header, .page--error) .t-body {
+    max-width: calc((100% + var(--gutter)) * 4 / 11 - var(--gutter));
+  }
+}
+
+/* Heros: el bloque ocupa 5 columnas (7–11); el texto body, solo 4. Los títulos pueden usar las 5 */
+@media (min-width: 1072px) {
+  :is(.home-hero__text, .project-hero__info) > :not(h1, h2, h3) {
+    width: 100%;
+    max-width: calc((100% + var(--gutter)) * 4 / 5 - var(--gutter));
+  }
+}

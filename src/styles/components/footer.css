@@ -6,7 +6,7 @@
   line-height: 1.25;
 
   @media (min-width: 768px) {
-    padding-top: var(--s-7);
+    padding-top: var(--s-2);
   }
 
   .footer__copy {

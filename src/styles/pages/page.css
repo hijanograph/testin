@@ -361,38 +361,55 @@
       & > .story__text { grid-row: 1; align-self: center; padding-block: var(--s-4) var(--s-6); }
     }
 
-    #cv .story:not(.story--flip) {
-      & > .story__figure { grid-column: 1 / span 6; }
-      & > .story__text { grid-column: 7 / -1; }
-    }
-
-    #cv .story.story--flip {
-      & > .story__figure { grid-column: 1 / span 9; }
-      & > .story__text { grid-column: 10 / -1; }
-    }
-
     #ahora {
-      & > .story__figure { grid-column: 1 / span 8; }
-      & > .story__text { grid-column: 9 / -1; }
+      & > .story__figure { grid-column: 1 / span 6; }
+      & > .story__text { grid-column: 7 / span 4; }
     }
   }
 }
 
 @media (min-width: 1072px) {
   .page .page-intro .about-intro__grid {
-    & > .about-intro__bio { grid-row: 1; grid-column: 1 / span 5; align-self: start; padding-block: var(--s-4) var(--s-6); }
-    & > .hero-frame { grid-row: 1; grid-column: 6 / -1; align-self: stretch; height: auto; min-height: 0; }
+    & > .about-intro__bio { grid-row: 1; grid-column: 1 / span 4; align-self: start; padding-block: var(--s-4) var(--s-6); }
+    & > .hero-frame { grid-row: 1; grid-column: 5 / -1; align-self: stretch; height: auto; min-height: 0; }
   }
 }
 
-@media (min-width: 1600px) {
-  .page #cv .story:not(.story--flip) {
-    & > .story__figure { grid-column: 1 / span 8; }
-    & > .story__text { grid-column: 9 / -1; }
-  }
+/* Contacto: texto corrido de 4 columnas como máximo */
+@media (min-width: 1072px) {
+  .page .contact > :not(.contact__img) { grid-column: 7 / span 4; }
+}
 
-  .page #cv .story.story--flip {
-    & > .story__figure { grid-column: 1 / span 10; }
-    & > .story__text { grid-column: 11 / -1; }
+/* Contacto: el texto lleva el mismo margen que el del hero de Sobre mí */
+@media (min-width: 1072px) {
+  .page .contact > header { padding-top: var(--s-4); }
+  .page .contact > .contact__methods { padding-bottom: var(--s-6); }
+}
+
+/* Sobre mí, currículum: educación (3) + foto (4) + experiencia (4) */
+.page {
+  .cv-trio { display: grid; grid-template-columns: var(--grid); gap: var(--s-4) var(--gutter); }
+  .cv-trio > * { grid-column: 1 / -1; min-width: 0; margin: 0; }
+  .cv-trio > .cv-trio__text.cv { display: flex; flex-direction: column; gap: var(--s-5); }
+  .cv-trio__figure img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+
+  @media (min-width: 1072px) {
+    .cv-trio > * { grid-row: 1; }
+    .cv-trio > .cv-trio__text { padding-block: var(--s-4) var(--s-6); }
+    .cv-trio > .cv-trio__edu { grid-column: 1 / span 3; }
+    .cv-trio > .cv-trio__figure { grid-column: 4 / span 4; position: relative; }
+    .cv-trio > .cv-trio__exp { grid-column: 8 / -1; }
+    .cv-trio__figure img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+  }
+}
+
+/* Contacto: la foto mide de alto lo mismo que la caja de texto */
+@media (min-width: 1072px) {
+  .page .contact > .contact__img {
+    grid-row: 1 / span 4;
+    align-self: stretch;
+    height: auto;
+    aspect-ratio: auto;
+    contain: size;
   }
 }
