@@ -2,11 +2,13 @@
 import Layout from '../layouts/Layout.astro';
 import AboutIntro from '../components/AboutIntro.astro';
 import Cta from '../components/Cta.astro';
-import CvSection from '../components/CvSection.astro';
+import { getCvColumns } from '../data/cv-columns';
 import SectionHead from '../components/SectionHead.astro';
 import SplitRow from '../components/SplitRow.astro';
-import { withBase } from '../site';
+import { cvUrl, withBase } from '../site';
 import { ahora, ahoraActualizado, recomendaciones } from '../data/about';
+
+const columns = await getCvColumns();
 ---
 
 <Layout
@@ -24,30 +26,47 @@ import { ahora, ahoraActualizado, recomendaciones } from '../data/about';
         <p class="t-lead">Diseño, arte, alma y transparencia</p>
         <p class="t-body">
           Soy diseñador gráfico y visual en Málaga, graduado en comunicación. Mi trabajo es ayudar a las marcas a comunicar con claridad
-          quiénes son y qué hacen por sus clientes. Busco proyectos exigentes en los que seguir creciendo, ya sea
+          quiénes son y qué hacen. Busco proyectos exigentes en los que seguir creciendo, ya sea
           integrándome en el equipo de una agencia o estudio, o liderando la imagen de
           una empresa que quiere dar el siguiente paso. Trabajo desde Málaga y alrededores, y también en remoto.
         </p>
         <p class="t-body">
           Trabajo con identidad visual, branding, diseño gráfico y motion graphics, y me motiva
-          acompañar a un negocio justo cuando funciona y necesita evolucionar: ese
-          momento en que su imagen debe estar a la altura de su potencial.
+          acompañar a un negocio cuando funciona y siente que necesita evolucionar: ese
+          momento en que siente que su imagen no demuestra cuál es su verdadero potencial.
         </p>
         <p class="t-body">
           Mi vocación nació de niño, fascinado por los videojuegos y los sistemas
           interactivos, y se consolidó en la universidad, donde descubrí que lo mío es
           contar historias a través del diseño. Fuera de él, me apasionan la psicología,
-          la música, la tecnología y la cultura geek, y siempre busco algún gato que me
-          alegre el día.
+          la música, la tecnología y la cultura geek.
         </p>
         <Cta href={withBase('contacto')}>Hablemos</Cta>
       </AboutIntro>
 
-      <img src={withBase('images/about/about-cv.avif')} alt="" class="banner" loading="lazy" decoding="async" />
+      <div class="section" id="cv">
+        <SectionHead title="Currículum" inline>
+          <Cta href={cvUrl} external>Descargar CV</Cta>
+        </SectionHead>
 
-      <CvSection inline>
-        <img src={withBase('images/about/about-formacion.avif')} alt="" class="cv__img" loading="lazy" decoding="async" />
-      </CvSection>
+        <div class="story">
+          <figure class="story__figure">
+            <img src={withBase('images/about/about-cv.avif')} alt="" loading="lazy" decoding="async" />
+          </figure>
+          <div class="story__text cv">
+            {columns.filter((c) => c.kind === 'exp').map((c) => <div class="cv__col" set:html={c.html} />)}
+          </div>
+        </div>
+
+        <div class="story story--flip">
+          <figure class="story__figure">
+            <img src={withBase('images/about/about-formacion.avif')} alt="" loading="lazy" decoding="async" />
+          </figure>
+          <div class="story__text cv">
+            {columns.filter((c) => c.kind !== 'exp').map((c) => <div class={`cv__col cv__col--${c.kind}`} set:html={c.html} />)}
+          </div>
+        </div>
+      </div>
 
       {recomendaciones.length > 0 && (
         <section class="section" id="recomendaciones">
@@ -69,21 +88,20 @@ import { ahora, ahoraActualizado, recomendaciones } from '../data/about';
         </section>
       )}
 
-      <section class="section" id="ahora">
-        <img src={withBase('images/about/about-ahora.avif')} alt="" class="section__media" loading="lazy" decoding="async" />
-
-        <div class="section__content">
+      <section class="section story" id="ahora">
+        <figure class="story__figure">
+          <img src={withBase('images/about/about-ahora.avif')} alt="" loading="lazy" decoding="async" />
+        </figure>
+        <div class="story__text">
           <SectionHead title="Ahora mismo">
             <p class="t-label t-muted">Actualizado: {ahoraActualizado}</p>
           </SectionHead>
-
           {ahora.map(({ label, text }) => (
             <SplitRow>
               <span slot="head" class="t-label">{label}</span>
               <p class="t-body">{text}</p>
             </SplitRow>
           ))}
-
           <Cta href={withBase('contacto')} class="section__cta">Hablemos</Cta>
         </div>
       </section>
