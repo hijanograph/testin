@@ -383,10 +383,9 @@
 /* Contacto: el texto lleva el mismo margen que el del hero de Sobre mí */
 @media (min-width: 1072px) {
   .page .contact > header { padding-top: var(--s-4); }
-  .page .contact > .contact__methods { padding-bottom: var(--s-6); }
 }
 
-/* Sobre mí, currículum: educación (3) + foto (4) + experiencia (4) */
+/* Sobre mí, currículum: foto (4) + educación y habilidades (2) + experiencia (5) */
 .page {
   .cv-trio { display: grid; grid-template-columns: var(--grid); gap: var(--s-4) var(--gutter); }
   .cv-trio > * { grid-column: 1 / -1; min-width: 0; margin: 0; }
@@ -396,9 +395,9 @@
   @media (min-width: 1072px) {
     .cv-trio > * { grid-row: 1; }
     .cv-trio > .cv-trio__text { padding-block: var(--s-4) var(--s-6); }
-    .cv-trio > .cv-trio__edu { grid-column: 1 / span 3; }
-    .cv-trio > .cv-trio__figure { grid-column: 4 / span 4; position: relative; }
-    .cv-trio > .cv-trio__exp { grid-column: 8 / -1; }
+    .cv-trio > .cv-trio__edu { grid-column: 5 / span 2; }
+    .cv-trio > .cv-trio__figure { grid-column: 1 / span 4; position: relative; }
+    .cv-trio > .cv-trio__exp { grid-column: 7 / -1; }
     .cv-trio__figure img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
   }
 }
@@ -412,4 +411,8 @@
     aspect-ratio: auto;
     contain: size;
   }
+}
+
+@media (min-width: 1072px) {
+  .page .contact > .contact__methods { padding-bottom: var(--s-5); }
 }

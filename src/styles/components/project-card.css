@@ -62,7 +62,7 @@
         transform: scale(1.04);
       }
 
-      &:hover .project-card__img-link {
+      &:hover .project-card__img {
         box-shadow: 0 12px 32px -12px
         color-mix(in srgb, var(--ink) 12%, transparent);
       }
@@ -70,7 +70,7 @@
 
     .project-card__img {
       aspect-ratio: 4 / 3;
-      transition: transform var(--dur-3) var(--ease);
+      transition: transform var(--dur-3) var(--ease), box-shadow var(--transition-move);
 
       @media (min-width: 768px) {
         aspect-ratio: 1;

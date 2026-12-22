@@ -72,18 +72,18 @@
     /* los proyectos se quedan arriba mientras pasa el texto, para que la página nunca quede en blanco
        (sticky-fit.ts los ancla por abajo si son más altos que la pantalla) */
     .profile-split__projects {
-      grid-column: 1 / span 8;
+      grid-column: 1 / span 6;
       position: sticky;
       top: var(--sticky-top, calc(var(--nav-h) + var(--fs-2)));
 
-      /* 8 columnas: las tarjetas (4 de ancho) salen de dos en dos */
+      /* 6 columnas: las tarjetas (3 de ancho) salen de dos en dos */
       .project-grid {
-        --grid: repeat(8, minmax(0, 1fr));
+        --grid: repeat(6, minmax(0, 1fr));
       }
     }
 
     .profile-split__summary {
-      grid-column: 9 / -1;
+      grid-column: 7 / 11;
     }
   }
 }
