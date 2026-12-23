@@ -30,8 +30,8 @@
 
 @media (hover: hover) {
   /* El resto se atenúa solo sobre un enlace de la tarjeta (imagen o título), no sobre toda ella */
-  :has(:is(.project-card a, .project-gallery__item):hover) > :not(:has(:is(.project-card a, .project-gallery__item):hover), .project-card:has(a:hover), .project-gallery__item:hover, .site-nav, .skip-link),
-  body:has(:is(.project-card a, .project-gallery__item):hover) .nav {
+  :has(:is(.project-card a, .project-gallery__item):hover) > :not(:has(:is(.project-card a, .project-gallery__item):hover), .project-card:has(a:hover), .project-card:has(a:hover) *, .project-gallery__item:hover, .site-nav, .skip-link),
+  body:has(.project-gallery__item:hover) .nav {
     filter: blur(2px);
     opacity: 0.5;
   }
