@@ -29,8 +29,9 @@
 }
 
 @media (hover: hover) {
-  :has(:is(.project-card, .project-gallery__item):hover) > :not(:has(:is(.project-card, .project-gallery__item):hover), :is(.project-card, .project-gallery__item):hover, .site-nav, .skip-link),
-  body:has(:is(.project-card, .project-gallery__item):hover) .nav {
+  /* El resto se atenúa solo sobre un enlace de la tarjeta (imagen o título), no sobre toda ella */
+  :has(:is(.project-card a, .project-gallery__item):hover) > :not(:has(:is(.project-card a, .project-gallery__item):hover), .project-card:has(a:hover), .project-gallery__item:hover, .site-nav, .skip-link),
+  body:has(:is(.project-card a, .project-gallery__item):hover) .nav {
     filter: blur(2px);
     opacity: 0.5;
   }
@@ -62,7 +63,14 @@
         transform: scale(1.04);
       }
 
-      &:hover .project-card__img {
+      /* El texto no se puede seleccionar ni muestra el cursor de texto */
+      &:hover {
+        -webkit-user-select: none;
+        user-select: none;
+        cursor: default;
+      }
+
+      &:has(.project-card__img-link:hover, .project-card__body a:is(:hover, :focus-visible)) .project-card__img {
         box-shadow: 0 12px 32px -12px
         color-mix(in srgb, var(--ink) 12%, transparent);
       }
@@ -83,6 +91,13 @@
 
     .project-card__body {
       --gap: var(--s-1);
+
+      /* La zona activa del enlace es solo el título, no todo el ancho de la tarjeta */
+      > a {
+        align-self: flex-start;
+        justify-self: start;
+        width: fit-content;
+      }
     }
 
     .project-card__wip {
