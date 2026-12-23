@@ -13,7 +13,11 @@ const init = () => {
   if (prefersReducedMotion()) return;
 
   const items = [...document.querySelectorAll<HTMLElement>(TARGETS)].filter(
-    (element) => element.getBoundingClientRect().top > innerHeight && !element.closest('[data-no-reveal]'),
+    (element) =>
+      element.getBoundingClientRect().top > innerHeight &&
+      !element.closest('[data-no-reveal]') &&
+      // en escritorio el footer tiene elementos fijos: un transform en su rejilla los descolocaría
+      !(element.matches('.footer__grid') && matchMedia('(min-width: 1072px)').matches),
   );
   if (!items.length) return;
 

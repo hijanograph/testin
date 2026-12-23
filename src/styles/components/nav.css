@@ -230,3 +230,46 @@
 .nav {
   transition: filter var(--transition-move), opacity var(--transition-move);
 }
+
+/* Escritorio: el nav va abajo a la derecha, fijo, y deja sitio al correo del footer */
+@media (min-width: 1072px) {
+  .site-nav .nav {
+    .nav__desktop {
+      --col-lg: 12 / -1;
+      display: block;
+      position: fixed;
+      right: calc(max(0px, (100vw - var(--max-w)) / 2) + var(--margin));
+      bottom: var(--s-4);
+      /* sube píxel a píxel con el scroll del último tramo, como si lo empujara el correo del footer */
+      --lift: 120px;
+      animation-name: nav-lift;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: calc(100% - var(--lift)) 100%;
+      font-size: var(--fs-2);
+      white-space: nowrap;
+    }
+
+    .nav__list {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--s-2);
+    }
+  }
+}
+
+@keyframes nav-lift {
+  to { translate: 0 calc(-1 * var(--lift)); }
+}
+
+@media (min-width: 1072px) {
+  /* páginas sin scroll: el correo ya está a la vista */
+  :root.sin-scroll .site-nav .nav .nav__desktop { translate: 0 calc(-1 * var(--lift)); }
+
+  /* navegadores sin animaciones ligadas al scroll */
+  @supports not (animation-timeline: scroll()) {
+    .site-nav .nav .nav__desktop { animation: none; translate: 0 calc(-1 * var(--nav-shift, 0px)); }
+  }
+}

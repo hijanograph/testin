@@ -24,13 +24,15 @@
   }
 }
 
-:where(:has(:is(.project-card, .project-gallery__item)) > *) {
+:where(:has(:is(.project-card, .project-gallery__item)) > *),
+:is(.nav__logo, .nav__desktop, .nav__toggle, .footer__col) {
   transition: filter var(--transition-move), opacity var(--transition-move);
 }
 
 @media (hover: hover) {
-  :has(:is(.project-card, .project-gallery__item):hover) > :not(:has(:is(.project-card, .project-gallery__item):hover), :is(.project-card, .project-gallery__item):hover, .site-nav, .skip-link),
-  body:has(:is(.project-card, .project-gallery__item):hover) .nav {
+  :has(:is(.project-card, .project-gallery__item):hover) > :not(:has(:is(.project-card, .project-gallery__item):hover), :is(.project-card, .project-gallery__item):hover, .site-nav, .footer, .skip-link),
+  /* un filter en .nav o .footer descolocaría sus elementos fijos: se desenfoca cada pieza */
+  body:has(:is(.project-card, .project-gallery__item):hover) :is(.nav__logo, .nav__desktop, .nav__toggle, .footer__col) {
     filter: blur(2px);
     opacity: 0.5;
   }

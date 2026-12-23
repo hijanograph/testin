@@ -87,3 +87,31 @@
       filter var(--transition-color) !important;
   }
 }
+
+/* Escritorio: la columna derecha no hace fade al cambiar de página; el nav solo se desplaza si cambia de sitio */
+@media (min-width: 1072px) {
+  .site-nav .nav__desktop { view-transition-name: side-nav; }
+  .footer__col--links { view-transition-name: side-links; }
+  .footer__col--email { view-transition-name: side-mail; }
+
+  ::view-transition-group(side-nav),
+  ::view-transition-group(side-links),
+  ::view-transition-group(side-mail) { z-index: 2; }
+
+  ::view-transition-group(side-links),
+  ::view-transition-group(side-mail) { animation: none; }
+
+  ::view-transition-group(side-nav) { animation-duration: 0.5s; animation-timing-function: var(--ease); }
+
+  ::view-transition-old(side-nav),
+  ::view-transition-old(side-links),
+  ::view-transition-old(side-mail) { display: none; }
+
+  ::view-transition-new(side-nav),
+  ::view-transition-new(side-links),
+  ::view-transition-new(side-mail) { animation: none; }
+
+  /* con poco contenido, el footer baja hasta el final de la ventana */
+  body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+  body > .footer { margin-top: auto; }
+}

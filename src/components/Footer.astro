@@ -37,3 +37,17 @@ const [user, domain] = email.split('@');
     </div>
   </div>
 </footer>
+
+<script>
+  // El movimiento del nav lo hace el CSS; aquí solo las páginas sin scroll y los navegadores sin soporte
+  const lift = () => {
+    const root = document.documentElement;
+    const left = root.scrollHeight - innerHeight - scrollY;
+    root.classList.toggle('sin-scroll', root.scrollHeight <= innerHeight + 1);
+    root.style.setProperty('--nav-shift', `${Math.max(0, 120 - left)}px`);
+  };
+  addEventListener('scroll', lift, { passive: true });
+  addEventListener('resize', lift);
+  document.addEventListener('astro:after-swap', lift);
+  document.addEventListener('astro:page-load', lift);
+</script>

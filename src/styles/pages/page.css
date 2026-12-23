@@ -416,3 +416,33 @@
 @media (min-width: 1072px) {
   .page .contact > .contact__methods { padding-bottom: var(--s-5); }
 }
+
+/* Contacto en escritorio: la foto llena la ventana hasta el footer y el texto queda centrado a su lado */
+@media (min-width: 1072px) {
+  body > main:has(.contact),
+  main > .page:has(.contact),
+  .page > .container:has(> .contact) {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .page > .container:has(> .contact) { width: 100%; }
+
+  /* la base del bloque coincide con la del nav ya desplazado: 32px + 120px de subida, menos el alto del footer */
+  main > .page:has(.contact) { padding-bottom: 47px; }
+
+  .page .container > .contact {
+    flex: 1;
+    row-gap: 0;
+    grid-template-rows: 1fr repeat(4, auto);
+
+    & > :is(section) { margin-top: var(--s-3); }
+
+    & > header { grid-row: 2; padding-top: 0; }
+    & > header + img + section { grid-row: 3; }
+    & > section.contact__item { grid-row: 4; }
+    & > .contact__methods { grid-row: 5; padding-bottom: 0; }
+    & > .contact__img { grid-row: 1 / -1; align-self: stretch; height: auto; }
+  }
+}
