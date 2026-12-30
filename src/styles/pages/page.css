@@ -1,7 +1,8 @@
 /* Páginas genéricas (.page): sobre mí, contacto, servicios… */
 
 .page {
-  padding-block: calc(var(--nav-h) + var(--s-4)) var(--s-5);
+  /* sin margen inferior: el footer ya trae el suyo y así cabe en una pantalla */
+  padding-top: calc(var(--nav-h) + var(--s-4));
 
   @media (min-width: 768px) {
     padding-top: calc(var(--nav-h) + var(--s-5));
