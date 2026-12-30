@@ -438,7 +438,7 @@
       padding-left: var(--s-3);
 
       &::before {
-        content: "-";
+        content: "→";
         position: absolute;
         left: 0;
         color: var(--ink-muted);
