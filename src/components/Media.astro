@@ -1,10 +1,11 @@
 ---
 import { withBase } from '../site';
-import { imageSize } from '../utils/image-size';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { imageSize, isAnimated } from '../utils/image-size';
 
-// Imagen (.avif, .jpg…) o animación (.mp4). Para una animación `nombre.mp4` (H.264) se usan además
-// `nombre.av1.mp4` (AV1, más ligero, el navegador lo elige si lo soporta) y `nombre.jpg` (póster).
-// Se generan con `npm run optimize -- <archivo>`.
+// Imagen o animación, ambas en AVIF. Para que una animación se quede fija con "reducir movimiento",
+// añade junto a `nombre.avif` su primer fotograma como `nombre.poster.avif`.
 interface Props {
   src: string;
   alt?: string;
@@ -16,39 +17,22 @@ interface Props {
 }
 
 const { src, alt = '', class: className, width, height, loading, fetchpriority } = Astro.props;
-const isVideo = /\.mp4$/i.test(src);
-const stem = src.replace(/\.[^.]+$/, '');
-const poster = `${stem}.jpg`;
-const size = isVideo && !(width && height) ? await imageSize(poster) : undefined;
+const animated = await isAnimated(src);
+const posterPath = src.replace(/\.avif$/i, '.poster.avif');
+const poster = animated && existsSync(join(process.cwd(), 'public', posterPath)) ? posterPath : undefined;
+const size = animated && !(width && height) ? await imageSize(src) : undefined;
 ---
 
-{isVideo ? (
-  <video
-    class={className}
-    width={width ?? size?.width}
-    height={height ?? size?.height}
-    poster={withBase(poster)}
-    preload={loading === 'lazy' ? 'metadata' : 'auto'}
-    role="img"
-    aria-label={alt}
-    data-loop
-    autoplay
-    loop
-    muted
-    playsinline
-  >
-    <source src={withBase(`${stem}.av1.mp4`)} type='video/mp4; codecs="av01.0.08M.08"' />
-    <source src={withBase(src)} type="video/mp4" />
-  </video>
-) : (
+<picture style="display: contents">
+  {poster && <source media="(prefers-reduced-motion: reduce)" srcset={withBase(poster)} type="image/avif" />}
   <img
     class={className}
     src={withBase(src)}
     alt={alt}
-    width={width}
-    height={height}
+    width={width ?? size?.width}
+    height={height ?? size?.height}
     loading={loading}
     fetchpriority={fetchpriority}
     decoding={fetchpriority === 'high' ? 'sync' : 'async'}
   />
-)}
+</picture>

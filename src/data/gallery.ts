@@ -1,7 +1,7 @@
 import { readdir } from 'node:fs/promises';
 import { join, posix } from 'node:path';
 import type { CollectionEntry } from 'astro:content';
-import { imageSize, type ImageSize } from '../utils/image-size';
+import { imageSize, isAnimated, type ImageSize } from '../utils/image-size';
 
 // `inText`: la foto ya aparece junto al texto del proyecto (hero o bloques). Cuenta en el visor, pero no se repite en el grid.
 export type GalleryImage = { src: string; alt?: string; inText?: boolean } & Partial<ImageSize>;
@@ -17,7 +17,7 @@ const format = (path: string) => FORMATS.indexOf(path.split('.').pop()!.toLowerC
 /**
  * Todas las fotos de un proyecto para el visor, en este orden: hero, imágenes de los bloques (`inText`) y el
  * resto de fotos numeradas (`<slug>-01.avif`, `<slug>-02.avif`…) que haya junto al hero, en `images/projects/<slug>/`
- * o en `images/projects/`. Una misma foto en varios formatos cuenta una sola vez. Los vídeos no entran.
+ * o en `images/projects/`. Una misma foto en varios formatos cuenta una sola vez. Las animaciones no entran.
  */
 export async function getGallery(project: CollectionEntry<'portfolio'>): Promise<GalleryImage[]> {
   const { heroImg, heroAlt, blocks, title } = project.data;
@@ -25,8 +25,9 @@ export async function getGallery(project: CollectionEntry<'portfolio'>): Promise
   // proyecto solo con el aviso «en construcción»: sin fotos ni galería
   if (project.data.wip && blocks.length === 0) return [];
 
+  const heroAnimated = await isAnimated(heroImg);
   const listed: GalleryImage[] = [
-    { src: heroImg ?? '', alt: heroAlt || title, inText: true },
+    { src: heroAnimated ? '' : (heroImg ?? ''), alt: heroAlt || title, inText: true },
     ...blocks.map((block) => ({ src: block.image, alt: block.alt, inText: true })),
   ].filter((image) => IMAGE.test(image.src));
 

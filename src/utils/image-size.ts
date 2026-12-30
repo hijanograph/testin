@@ -17,6 +17,17 @@ const readSize = async (file: string): Promise<ImageSize | undefined> => {
   }
 };
 
+// Un AVIF animado declara la marca `avis` en su cabecera (caja `ftyp`).
+export async function isAnimated(path?: string): Promise<boolean> {
+  if (!path || !/\.avif$/i.test(path)) return false;
+  try {
+    const buffer = await readFile(join(process.cwd(), 'public', path.replace(/^\/+/, '')));
+    return buffer.subarray(0, buffer.readUInt32BE(0)).includes('avis');
+  } catch {
+    return false;
+  }
+}
+
 export function imageSize(path?: string): Promise<ImageSize | undefined> {
   if (!path) return Promise.resolve(undefined);
 
