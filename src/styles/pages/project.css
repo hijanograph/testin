@@ -279,7 +279,7 @@
 
       .project-gallery__img {
         clip-path: inset(0);
-        transform: scale(1.04);
+        transform: translateY(var(--dy, 0px)) scale(var(--zoom, 1.04));
       }
     }
 

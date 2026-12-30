@@ -7,12 +7,12 @@ import ProjectBrowser from '../components/ProjectBrowser.astro';
 import SectionHead from '../components/SectionHead.astro';
 import SplitRow from '../components/SplitRow.astro';
 import AreaNotice from '../components/AreaNotice.astro';
-import { getProjects } from '../data/projects';
+import { getFeaturedWithSubprojects } from '../data/projects';
 import { getProfileSlides } from '../data/profile-slides';
 import { servicios, proceso, introPorDefecto, introPorArea, cierre } from '../data/servicios';
 import { mailto, portfolioDownload, portfolioViewUrl, professionalSocials, withBase } from '../site';
 
-const projects = await getProjects({ featured: true });
+const projects = await getFeaturedWithSubprojects();
 const slides = await getProfileSlides();
 const samples = [portfolioDownload, ...professionalSocials];
 const subject = 'Proyecto de diseño';

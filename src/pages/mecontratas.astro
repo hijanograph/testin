@@ -7,24 +7,23 @@ import ProjectBrowser from '../components/ProjectBrowser.astro';
 import SectionHead from '../components/SectionHead.astro';
 import SplitRow from '../components/SplitRow.astro';
 import AreaNotice from '../components/AreaNotice.astro';
-import { getProjects } from '../data/projects';
+import { getFeaturedWithSubprojects } from '../data/projects';
 import { getProfileSlides } from '../data/profile-slides';
 import { getCvSummary } from '../data/cv-columns';
 import { esencial, introPorDefecto, introPorArea, cierre } from '../data/mecontratas';
 import { cvUrl, downloads, portfolioViewUrl, professionalSocials, withBase } from '../site';
 
-const projects = await getProjects({ featured: true });
+const projects = await getFeaturedWithSubprojects();
 const slides = await getProfileSlides();
-const { experience, education, skills } = await getCvSummary();
+const { experience, education } = await getCvSummary();
 const links = [...downloads, ...professionalSocials];
 
 // Una fila de "Lo esencial" por apartado, con el formato de "Cómo trabajo", todas en viñetas.
-// Las habilidades van en dos columnas.
+// Las habilidades van dentro de la formación en la que se aprendieron.
 const rows = [
   ...esencial.map(({ label, items }) => ({ label, items: items.map((title) => ({ title })) })),
   { label: 'Experiencia', items: experience.map(({ title, date }) => ({ title, detail: date })) },
-  { label: 'Formación', items: education.map(({ title, school, date }) => ({ title, detail: `${school} · ${date}` })) },
-  { label: 'Habilidades', items: skills.map((title) => ({ title })), columns: true },
+  { label: 'Formación', items: education.map(({ title, school, date, skills }) => ({ title, detail: `${school} · ${date}`, skills })) },
 ];
 ---
 
@@ -66,14 +65,15 @@ const rows = [
           <section class="section section--grid" id="esencial">
             <SectionHead title="Lo esencial" />
 
-            {rows.map(({ label, items, columns }) => (
+            {rows.map(({ label, items }) => (
               <SplitRow>
                 <h3 slot="head" class="t-title">{label}</h3>
-                <ul class:list={['profile-list', { 'profile-list--cols': columns }]}>
-                  {items.map(({ title, detail }) => (
+                <ul class="profile-list">
+                  {items.map(({ title, detail, skills }: { title: string; detail?: string; skills?: string }) => (
                     <li>
                       <span class="t-body">{title}</span>
                       {detail && <span class="t-label t-muted">{detail}</span>}
+                      {skills && <span class="t-body">{skills}</span>}
                     </li>
                   ))}
                 </ul>

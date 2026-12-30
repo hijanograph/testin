@@ -52,11 +52,11 @@ const columns = await getCvColumns();
           <figure class="cv-trio__figure">
             <img src={withBase('images/about/about-cv.avif')} alt="" loading="lazy" decoding="async" />
           </figure>
-          <div class="cv-trio__text cv-trio__edu cv">
-            {columns.filter((c) => c.kind !== 'exp').map((c) => <div class={`cv__col cv__col--${c.kind}`} set:html={c.html} />)}
-          </div>
           <div class="cv-trio__text cv-trio__exp cv">
             {columns.filter((c) => c.kind === 'exp').map((c) => <div class="cv__col" set:html={c.html} />)}
+          </div>
+          <div class="cv-trio__text cv-trio__edu cv">
+            {columns.filter((c) => c.kind === 'edu').map((c) => <div class={`cv__col cv__col--${c.kind}`} set:html={c.html} />)}
           </div>
         </div>
       </div>

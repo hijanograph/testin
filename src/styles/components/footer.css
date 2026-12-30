@@ -15,7 +15,7 @@
     margin-left: auto;
     text-align: right;
 
-    @media (min-width: 1072px) {
+    @media (min-width: 768px) {
       width: auto;
       margin-left: 0;
       text-align: left;
@@ -34,13 +34,34 @@
     gap: var(--s-4);
     text-align: right;
 
-    @media (min-width: 1072px) {
+    @media (min-width: 768px) {
       display: grid;
       grid-template-columns: var(--grid);
       column-gap: var(--gutter);
       row-gap: 0;
       align-items: end;
       text-align: left;
+    }
+  }
+
+  /* tablet: el correo arriba; debajo, el copyright a la izquierda y los enlaces en las columnas 5-6 y 7-8 */
+  @media (min-width: 768px) and (max-width: 1071px) {
+    .footer__col {
+      grid-row: 2;
+
+      &:first-child {
+        grid-column: 1 / span 4;
+      }
+
+      &.footer__col--email {
+        grid-row: 1;
+        justify-self: end;
+        margin-bottom: var(--s-4);
+      }
+
+      &.footer__col--links {
+        grid-column: 5 / -1;
+      }
     }
   }
 
@@ -108,11 +129,6 @@
     width: 100%;
 
     @media (min-width: 768px) {
-      width: 50%;
-      margin-left: auto;
-    }
-
-    @media (min-width: 1072px) {
       width: 100%;
       margin-left: 0;
     }

@@ -40,3 +40,9 @@ const [ratioWidth, ratioHeight] = ratio.split('/').map(Number);
     })}
   </div>
 </section>
+
+<script>
+  import { initGallery } from '../../scripts/gallery';
+
+  document.addEventListener('astro:page-load', initGallery);
+</script>

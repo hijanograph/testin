@@ -34,6 +34,15 @@ export async function getProjects({ featured = false } = {}) {
   );
 }
 
+// Destacados con sus subproyectos a continuación, aunque estos no estén marcados como destacados.
+export async function getFeaturedWithSubprojects() {
+  const featured = await getProjects({ featured: true });
+  const groups = await Promise.all(
+    featured.filter((p) => !p.data.parent).map(async (p) => [p, ...(await getSubprojects(p.id))]),
+  );
+  return groups.flat();
+}
+
 // Proyectos que tienen su propia página (los subproyectos viven dentro de la de su parent).
 export async function getProjectPages() {
   return (await getProjects()).filter((p) => !p.data.parent);
