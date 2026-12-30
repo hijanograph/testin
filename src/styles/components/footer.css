@@ -80,6 +80,25 @@
     line-height: 1.05;
     margin-left: auto;
     text-align: right;
+
+    /* la flecha va con el dominio: suelta, caía sola en una tercera línea */
+    &::after {
+      content: none;
+    }
+  }
+
+  .footer__domain {
+    white-space: nowrap;
+
+    &::after {
+      display: inline-block;
+      content: "\2060↘";
+      transition: transform var(--transition-move);
+    }
+  }
+
+  .footer__email:is(:hover, :focus-visible, :active) .footer__domain::after {
+    transform: translateX(0.3em);
   }
 
   .footer__nav {

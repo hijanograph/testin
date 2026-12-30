@@ -3,7 +3,7 @@ import { email } from '../site';
 ---
 
 <p class="copy-email">
-  <button type="button" class="t-label" data-copy-email={email}>Copiar correo</button>
+  <button type="button" class="cta" data-copy-email={email}>Copiar correo</button>
   <span class="t-label" role="status"></span>
 </p>
 
@@ -16,9 +16,7 @@ import { email } from '../site';
   }
 
   button {
-    padding: 0.6em 1em;
-    border: 1px solid var(--ink);
-    background: none;
+    cursor: pointer;
   }
 </style>
 

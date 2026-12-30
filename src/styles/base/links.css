@@ -34,11 +34,8 @@ a > :is(h1, h2, h3)::after,
   }
 }
 
-/* La flecha dice qué va a pasar: ↘ sigue en la web, ↗ sale de ella (pestaña o correo), ↓ descarga */
-:is(a, .cta):is([target="_blank"], [href^="mailto:"])::after {
-  content: "\2060↗";
-}
-
+/* Todos los enlaces usan ↘. Las descargas usan ↓ apoyada en una línea: los trazos son los de la ↓ de la fuente
+   (mismo grosor y ancho), dibujados como máscara para que hereden el color del texto */
 :is(a, .cta)[href*="export=download"]::after {
   content: "\2060↓";
 }

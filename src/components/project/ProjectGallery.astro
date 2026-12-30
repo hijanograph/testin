@@ -12,16 +12,21 @@ interface Props {
 }
 
 const { title, images, total, ratio } = Astro.props;
+const [ratioWidth, ratioHeight] = ratio.split('/').map(Number);
 ---
 
 <section class="project-gallery" aria-label={`Galería de ${title}`}>
   <div class="project-gallery__grid" style={`--ratio: ${ratio}`}>
-    {images.map(({ src, alt, index }, i) => (
+    {images.map(({ src, alt, index, width, height }, i) => {
+      // cuánto sobresale la foto entera respecto a la casilla: >1 es más ancha, <1 más alta
+      const fit = width && height ? width / height / (ratioWidth / ratioHeight) : 1;
+      return (
       <button
         type="button"
         class="project-gallery__item"
         data-lightbox-index={index}
         aria-label={`Ampliar imagen ${index + 1} de ${total}`}
+        style={`--w: ${Math.max(fit, 1)}; --h: ${Math.max(1 / fit, 1)}`}
       >
         <img
           class="project-gallery__img"
@@ -31,6 +36,7 @@ const { title, images, total, ratio } = Astro.props;
           decoding="async"
         />
       </button>
-    ))}
+      );
+    })}
   </div>
 </section>
