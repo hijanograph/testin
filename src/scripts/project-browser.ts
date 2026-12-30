@@ -1,3 +1,4 @@
+import { PROFILE_AREAS, areaFromHash, isPageAnchor } from '../utils/area';
 import { cancelAnimations, prefersReducedMotion } from './motion';
 
 export function initProjectBrowser() {
@@ -131,31 +132,34 @@ export function initProjectBrowser() {
 
     const area = button.dataset.area!;
     selectArea(area);
-    if (hideExcluded && !lockOnHash) {
+    if (!lockOnHash) {
       history.replaceState(history.state, '', area === 'all' ? location.pathname + location.search : `#${area}`);
     }
   });
 
   numberInput?.addEventListener('input', () => {
     const value = numberInput.value.trim();
-    pressArea('all');
+    // con un número escrito no hay ningún área activa; al borrarlo vuelve "Todos"
+    pressArea(value ? '' : 'all');
+    history.replaceState(history.state, '', location.pathname + location.search);
     showCards((card) => !value || card.dataset.number === String(Number(value)));
   });
 
   const applyHash = (animate = true) => {
-    const area = location.hash.slice(1);
-    const valid = buttons.some((button) => button.dataset.area === area);
+    const known = lockOnHash ? PROFILE_AREAS : buttons.map((button) => button.dataset.area!);
+    const area = areaFromHash(location.hash, known);
+    const valid = !!area;
 
     if (lockOnHash) {
-      filter.hidden = valid;
-      selectArea(valid ? area : 'all', animate);
+      const found = valid && buttons.some((button) => button.dataset.area === area);
+      filter.hidden = found;
+      selectArea(found ? area : 'all', animate);
       return valid;
     }
 
     if (!valid) return false;
 
     selectArea(area, animate);
-    if (!hideExcluded) history.replaceState(history.state, '', location.pathname + location.search);
     return true;
   };
 
@@ -163,7 +167,9 @@ export function initProjectBrowser() {
     browser.closest('section')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
   }
 
-  const onHashChange = () => applyHash();
+  const onHashChange = () => {
+    if (!isPageAnchor(location.hash)) applyHash();
+  };
   window.addEventListener('hashchange', onHashChange);
   document.addEventListener('astro:before-swap', () => window.removeEventListener('hashchange', onHashChange), {
     once: true,

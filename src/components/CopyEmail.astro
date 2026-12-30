@@ -1,0 +1,44 @@
+---
+import { email } from '../site';
+---
+
+<p class="copy-email">
+  <button type="button" class="t-label" data-copy-email={email}>Copiar correo</button>
+  <span class="t-label" role="status"></span>
+</p>
+
+<style>
+  .copy-email {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2);
+  }
+
+  button {
+    padding: 0.6em 1em;
+    border: 1px solid var(--ink);
+    background: none;
+  }
+</style>
+
+<script>
+  let timer: number | undefined;
+
+  document.addEventListener('click', async (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('[data-copy-email]');
+    const status = button?.parentElement?.querySelector('[role="status"]');
+    if (!button || !status) return;
+
+    window.clearTimeout(timer);
+    status.textContent = '';
+    try {
+      await navigator.clipboard.writeText(button.dataset.copyEmail!);
+      status.textContent = 'Copiado';
+      timer = window.setTimeout(() => (status.textContent = ''), 4000);
+    } catch {
+      // se queda a la vista hasta el siguiente intento
+      status.textContent = 'No se ha podido copiar: selecciona la dirección y cópiala.';
+    }
+  });
+</script>

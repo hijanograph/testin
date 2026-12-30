@@ -34,6 +34,7 @@ const projects = await getProjects({ featured: true });
     <div class="container">
       <h2 class="t-section section__title">Algunos de mis proyectos de branding y diseño</h2>
       <ProjectGrid projects={projects} />
+      <Cta class="section__cta" href={withBase('proyectos')}>Ver todos los proyectos</Cta>
     </div>
   </section>
 </Layout>

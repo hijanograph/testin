@@ -4,17 +4,26 @@ import ProjectSection from '../../components/project/ProjectSection.astro';
 import Lightbox from '../../components/project/Lightbox.astro';
 import ProjectNav from '../../components/project/ProjectNav.astro';
 import type { CollectionEntry } from 'astro:content';
-import { getProjectPages, getSubprojects } from '../../data/projects';
+import { getProjectPages, getSubprojects, projectHref } from '../../data/projects';
 import { getGallery } from '../../data/gallery';
 import { projectSchema } from '../../data/seo';
 import { withBase } from '../../site';
 
 export async function getStaticPaths() {
   const projects = await getProjectPages();
-  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+  return projects.map((project, i) => {
+    const next = projects.length > 1 ? projects[(i + 1) % projects.length] : undefined;
+    return {
+      params: { slug: project.id },
+      props: { project, next: next && { title: next.data.title, href: projectHref(next) } },
+    };
+  });
 }
 
-const { project } = Astro.props as { project: CollectionEntry<'portfolio'> };
+const { project, next } = Astro.props as {
+  project: CollectionEntry<'portfolio'>;
+  next?: { title: string; href: string };
+};
 const { title, desc, heroImg, coverImg } = project.data;
 
 // El proyecto y sus subproyectos comparten una sola galería: el visor recorre las fotos de todos, en orden,
@@ -43,7 +52,7 @@ const sections = projects.map((p, i) => {
         <ProjectSection {...section} total={total} ratio={ratio} sub={i > 0} />
       ))}
 
-      <ProjectNav />
+      <ProjectNav next={next} />
     </div>
   </div>
 

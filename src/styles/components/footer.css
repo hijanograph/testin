@@ -72,7 +72,11 @@
   }
 
   .footer__email {
-    overflow-wrap: anywhere;
+    /* dos líneas gracias a <wbr>, sin salto real que se cuele al copiar */
+    display: block;
+    width: min-content;
+    max-width: 100%;
+    overflow-wrap: break-word;
     line-height: 1.05;
     margin-left: auto;
     text-align: right;

@@ -166,7 +166,9 @@
 
 .project-nav {
   display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-3);
   align-items: center;
   padding-top: var(--s-5);
   line-height: 1.25;

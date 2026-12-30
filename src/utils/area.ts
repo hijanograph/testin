@@ -1,0 +1,42 @@
+// Áreas válidas para enlazar /mecontratas y /servicios. Enlaces para copiar:
+//   #branding  #editorial  #motion-graphics  #ux-ui  #ilustracion
+export const PROFILE_AREAS = ['branding', 'editorial', 'motion-graphics', 'ux-ui', 'ilustracion'];
+
+export const AREA_LABELS: Record<string, string> = {
+  branding: 'Branding',
+  editorial: 'Editorial',
+  'motion-graphics': 'Motion graphics',
+  'ux-ui': 'UX/UI',
+  ilustracion: 'Ilustración',
+};
+
+const ALIASES: Record<string, string> = {
+  marca: 'branding',
+  identidad: 'branding',
+  packaging: 'editorial',
+  motion: 'motion-graphics',
+  motiongraphics: 'motion-graphics',
+  ux: 'ux-ui',
+  ui: 'ux-ui',
+  uxui: 'ux-ui',
+  web: 'ux-ui',
+  illustration: 'ilustracion',
+};
+
+// Devuelve el área que pide la URL (sin distinguir mayúsculas ni tildes), o '' si no es ninguna de `known`.
+export function areaFromHash(hash: string, known: string[] = PROFILE_AREAS) {
+  let text = hash.replace(/^#/, '');
+  try {
+    text = decodeURIComponent(text);
+  } catch {}
+  const slug = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  if (known.includes(slug)) return slug;
+  const alias = ALIASES[slug];
+  return alias && known.includes(alias) ? alias : '';
+}
+
+// Anclas de la propia página (#contenido, #contacto…): no deben quitar la personalización.
+export function isPageAnchor(hash: string, known: string[] = PROFILE_AREAS) {
+  const id = hash.replace(/^#/, '');
+  return !!id && !areaFromHash(hash, known) && !!document.getElementById(id);
+}

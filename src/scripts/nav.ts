@@ -31,6 +31,8 @@ export function initNav() {
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
     document.body.classList.toggle('is-menu-open', open);
+    // con el menú abierto, el fondo desenfocado no recibe foco
+    document.querySelectorAll<HTMLElement>('main, .footer').forEach((el) => (el.inert = open));
     if (open) overlay.querySelector('a')?.focus();
   };
 
@@ -59,7 +61,11 @@ export function initNav() {
     const fade = prefersReducedMotion() ? 0 : parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dur-0'));
     setTimeout(() => navigate(link.href), fade);
   });
-  document.addEventListener('keydown', (event) => event.key === 'Escape' && setOpen(false));
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
+    setOpen(false);
+    toggle.focus();
+  });
   matchMedia('(min-width: 1072px)').addEventListener('change', (event) => event.matches && setOpen(false));
   setOpen(false);
 }

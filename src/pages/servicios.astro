@@ -6,14 +6,17 @@ import ContactSection from '../components/ContactSection.astro';
 import ProjectBrowser from '../components/ProjectBrowser.astro';
 import SectionHead from '../components/SectionHead.astro';
 import SplitRow from '../components/SplitRow.astro';
+import AreaNotice from '../components/AreaNotice.astro';
 import { getProjects } from '../data/projects';
 import { getProfileSlides } from '../data/profile-slides';
 import { servicios, proceso, introPorDefecto, introPorArea, cierre } from '../data/servicios';
-import { email, portfolioDownload, professionalSocials, withBase } from '../site';
+import { mailto, portfolioDownload, portfolioViewUrl, professionalSocials, withBase } from '../site';
 
 const projects = await getProjects({ featured: true });
 const slides = await getProfileSlides();
 const samples = [portfolioDownload, ...professionalSocials];
+const subject = 'Proyecto de diseño';
+const body = 'Qué necesito:\n\nPara cuándo:\n';
 ---
 
 <Layout
@@ -32,8 +35,8 @@ const samples = [portfolioDownload, ...professionalSocials];
         <p class="t-body" data-intro="lead">{introPorDefecto.lead}</p>
         <p class="t-body" data-intro="body">{introPorDefecto.body}</p>
         <div class="link-list">
-          <Cta href={`mailto:${email}`}>Cuéntame tu proyecto</Cta>
-          <Cta href={portfolioDownload.href} external>Ver portfolio en PDF</Cta>
+          <Cta href={mailto(subject, body)}>Cuéntame tu proyecto por correo</Cta>
+          <Cta href={portfolioViewUrl} external>Ver portfolio en PDF</Cta>
         </div>
       </div>
     </div>
@@ -46,12 +49,14 @@ const samples = [portfolioDownload, ...professionalSocials];
           <SectionHead title="Ejemplos de mi trabajo" inline>
             <Cta href={withBase('proyectos')}>Ver todos</Cta>
           </SectionHead>
+          <AreaNotice />
           <ProjectBrowser projects={projects} lockOnHash />
         </section>
 
         <div class="profile-split__summary">
           <section class="section section--grid" id="servicios">
             <SectionHead title="Qué puedo hacer por ti" />
+            <AreaNotice scope="rows" />
 
             {servicios.map(({ title, detail, items, areas }) => (
               <SplitRow data-areas={areas.join(' ')}>
@@ -74,10 +79,10 @@ const samples = [portfolioDownload, ...professionalSocials];
               </SplitRow>
             ))}
 
-            <Cta class="section__cta" href={`mailto:${email}`}>Cuéntame tu proyecto</Cta>
+            <Cta class="section__cta" href={mailto(subject, body)}>Cuéntame tu proyecto por correo</Cta>
           </section>
 
-          <ContactSection title="Hablemos de tu proyecto" text={cierre} links={samples} />
+          <ContactSection title="Hablemos de tu proyecto" text={cierre} links={samples} subject={subject} body={body} />
         </div>
       </div>
     </div>

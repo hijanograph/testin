@@ -1,5 +1,7 @@
 import { prefersReducedMotion } from './motion';
 
+import { areaFromHash, isPageAnchor } from '../utils/area';
+
 const AUTOPLAY_MS = 5000;
 const TRIES = 60;
 
@@ -106,7 +108,7 @@ export function initProfileCarousel() {
 
   // Sin hash: todas las imágenes. Con #categoria: solo las de los proyectos de esa categoría (si hay).
   const apply = () => {
-    const area = location.hash.slice(1);
+    const area = areaFromHash(location.hash);
     const matches = slides.filter((slide) => slide.dataset.areas?.split(' ').includes(area));
     slides.forEach((slide) => (slide.hidden = matches.length > 0 && !matches.includes(slide)));
     prev.hidden = next.hidden = visible().length < 2;
@@ -139,13 +141,16 @@ export function initProfileCarousel() {
   updateTone();
   root.dataset.ready = 'true';
 
-  window.addEventListener('hashchange', apply);
+  const onHashChange = () => {
+    if (!isPageAnchor(location.hash)) apply();
+  };
+  window.addEventListener('hashchange', onHashChange);
   document.addEventListener(
     'astro:before-swap',
     () => {
       stop();
       resize.disconnect();
-      window.removeEventListener('hashchange', apply);
+      window.removeEventListener('hashchange', onHashChange);
     },
     { once: true },
   );

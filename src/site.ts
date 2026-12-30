@@ -13,6 +13,9 @@ export const homeImage = 'images/index/hero-profile.avif';
 export const defaultDescription =
   'Rafael Hijano, diseñador gráfico y visual en Málaga y en remoto. Branding, diseño visual, diseño editorial y motion graphics.';
 
+export const mailto = (subject: string, body?: string) =>
+  `mailto:${email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`;
+
 export const socials: Link[] = [
   { label: 'LinkedIn', href: 'https://linkedin.com/in/rafaelhijano' },
   { label: 'Behance', href: 'https://behance.net/rafaelhijano' },
@@ -28,9 +31,11 @@ const drive = (id: string) => `https://drive.google.com/uc?export=download&id=${
 export const cvUrl = drive('16K_kHrIxXQuXzdytIGrX46_dsheItNwA');
 
 export const cvDownload: Link = { label: 'Currículum en PDF', href: cvUrl };
+const portfolioId = '1p5WQXuLPW-kFGgMLAzbrCEaSUpG7zqYD';
+export const portfolioViewUrl = `https://drive.google.com/file/d/${portfolioId}/view`;
 export const portfolioDownload: Link = {
   label: 'Portfolio en PDF',
-  href: drive('1p5WQXuLPW-kFGgMLAzbrCEaSUpG7zqYD'),
+  href: drive(portfolioId),
 };
 export const downloads = [cvDownload, portfolioDownload];
 

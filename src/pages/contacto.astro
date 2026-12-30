@@ -1,7 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import LinkList from '../components/LinkList.astro';
-import { email, socials, downloads, withBase } from '../site';
+import CopyEmail from '../components/CopyEmail.astro';
+import { email, mailto, socials, downloads, withBase } from '../site';
 
 const contactImage = 'images/contact-img.avif';
 const channels = [
@@ -33,7 +34,8 @@ const channels = [
 
         <section class="contact__item">
           <span class="t-label contact__label">Correo electrónico</span>
-          <a href={`mailto:${email}`} class="big-email">{email}</a>
+          <a href={mailto('Contacto desde rafaelhijano.work')} class="big-email">{email}</a>
+          <CopyEmail />
         </section>
 
         <section class="contact__methods">

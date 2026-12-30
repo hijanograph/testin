@@ -19,8 +19,7 @@
   }
 
   &.is-dimmed {
-    opacity: 0.3;
-    filter: blur(3px);
+    opacity: 0.45;
   }
 }
 

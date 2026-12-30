@@ -1,9 +1,18 @@
 ---
+import Cta from '../Cta.astro';
 import { withBase } from '../../site';
+
+interface Props {
+  next?: { title: string; href: string };
+}
+
+const { next } = Astro.props;
 ---
 
 <nav class="project-nav" aria-label="Navegación del proyecto">
   <a href={withBase('proyectos')} class="project-nav__back t-label">Volver</a>
+  <Cta href={withBase('contacto')}>Hablemos</Cta>
+  {next && <a href={next.href} class="project-nav__next">Siguiente: {next.title}</a>}
 </nav>
 
 <script>

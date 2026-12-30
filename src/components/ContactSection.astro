@@ -1,6 +1,7 @@
 ---
 import LinkList from './LinkList.astro';
-import { email } from '../site';
+import CopyEmail from './CopyEmail.astro';
+import { email, mailto } from '../site';
 import type { Link } from '../site';
 
 interface Props {
@@ -8,14 +9,17 @@ interface Props {
   links: Link[];
   // Texto de cierre que acompaña al correo y refuerza el CTA
   text?: string;
+  subject: string;
+  body?: string;
 }
 
-const { title, links, text } = Astro.props;
+const { title, links, text, subject, body } = Astro.props;
 ---
 
 <section class="section stack" id="contacto">
   <h2 class="t-label t-muted">{title}</h2>
   {text && <p class="t-body measure">{text}</p>}
-  <a href={`mailto:${email}`} class="big-email">{email}</a>
+  <a href={mailto(subject, body)} class="big-email">{email}</a>
+  <CopyEmail />
   <LinkList links={links} />
 </section>

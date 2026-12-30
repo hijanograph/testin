@@ -3,7 +3,7 @@ export const ahoraActualizado = 'Noviembre 2026';
 export const ahora = [
   {
     label: 'Trabajo',
-    text: 'Buscando mi próximo reto como diseñador gráfico y visual, en una agencia, un estudio o el equipo de una marca, en Málaga y alrededores o en remoto. Hasta febrero de 2026, en Batterylight: packaging, catálogos y materiales de marketing.',
+    text: 'Abierto a nuevos retos como diseñador gráfico y visual, en Málaga y alrededores o en remoto. Hasta febrero de 2026, en Batterylight: packaging, catálogos y materiales de marketing.',
   },
   {
     label: 'Proyecto personal',

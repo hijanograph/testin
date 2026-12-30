@@ -24,6 +24,11 @@
   &:is(:hover, :focus-visible, [aria-pressed="true"]) {
     color: var(--ink);
   }
+
+  &[aria-pressed="true"] {
+    text-decoration: underline;
+    text-underline-offset: 0.4em;
+  }
 }
 
 .project-filter__field {
@@ -49,6 +54,12 @@
   text-align: center;
   text-transform: inherit;
   appearance: textfield;
+
+  /* con un número escrito, el borde marca que este es el filtro activo */
+  &:not(:placeholder-shown) {
+    border-color: var(--ink);
+    border-width: 2px;
+  }
 
   &::placeholder {
     color: var(--ink-muted);

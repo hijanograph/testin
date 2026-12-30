@@ -34,6 +34,15 @@ a > :is(h1, h2, h3)::after,
   }
 }
 
+/* La flecha dice qué va a pasar: ↘ sigue en la web, ↗ sale de ella (pestaña o correo), ↓ descarga */
+:is(a, .cta):is([target="_blank"], [href^="mailto:"])::after {
+  content: "\2060↗";
+}
+
+:is(a, .cta)[href*="export=download"]::after {
+  content: "\2060↓";
+}
+
 .cta {
   display: inline-block;
   width: fit-content;
