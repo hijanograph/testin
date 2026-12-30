@@ -33,16 +33,22 @@ Ertheo es una plataforma de cursos deportivos internacionales que conecta jóven
 
 *2021 - 2023*
 
-Adobe Illustrator · Adobe Photoshop · Adobe InDesign · Adobe After Effects · Figma · HTML5
+- Adobe Illustrator
+- Adobe Photoshop
+- Adobe InDesign
+- Adobe After Effects
+- Figma
+- HTML5
 
 ### Máster en Dirección y Liderazgo - GADE Business School
 
 *2020*
 
-WordPress
+- WordPress
 
 ### Grado en Comunicación Audiovisual - Universidad de Málaga
 
 *2015 - 2019*
 
-Adobe Premiere Pro · Adobe Lightroom Classic
+- Adobe Premiere Pro
+- Adobe Lightroom Classic

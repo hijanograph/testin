@@ -417,3 +417,32 @@
 @media (min-width: 1072px) {
   .page .contact > .contact__methods { padding-bottom: var(--s-5); }
 }
+
+/* Listas de detalle (habilidades de cada estudio y entregables de cada servicio): vertical y con guion,
+   como las del currículum, para distinguirlas del título de un vistazo */
+.page {
+  .cv h3 + ul {
+    margin-top: var(--s-1);
+  }
+
+  .detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-1);
+    margin: var(--s-0) 0 0;
+    padding: 0;
+    list-style: none;
+
+    & li {
+      position: relative;
+      padding-left: var(--s-3);
+
+      &::before {
+        content: "-";
+        position: absolute;
+        left: 0;
+        color: var(--ink-muted);
+      }
+    }
+  }
+}

@@ -8,6 +8,7 @@ import SectionHead from '../components/SectionHead.astro';
 import SplitRow from '../components/SplitRow.astro';
 import AreaNotice from '../components/AreaNotice.astro';
 import { getFeaturedWithSubprojects } from '../data/projects';
+import { pad2 } from '../utils/format';
 import { getProfileSlides } from '../data/profile-slides';
 import { servicios, proceso, introPorDefecto, introPorArea, cierre } from '../data/servicios';
 import { mailto, portfolioDownload, portfolioViewUrl, professionalSocials, withBase } from '../site';
@@ -62,8 +63,8 @@ const body = 'Qué necesito:\n\nPara cuándo:\n';
               <SplitRow data-areas={areas.join(' ')}>
                 <h3 slot="head" class="t-title">{title}</h3>
                 <p class="t-body">{detail}</p>
-                <ul class="profile-list">
-                  {items.map((item) => <li><span class="t-body">{item}</span></li>)}
+                <ul class="detail-list">
+                  {items.map((item) => <li class="t-body">{item}</li>)}
                 </ul>
               </SplitRow>
             ))}
@@ -72,9 +73,12 @@ const body = 'Qué necesito:\n\nPara cuándo:\n';
           <section class="section section--grid" id="proceso">
             <SectionHead title="Cómo trabajo" />
 
-            {proceso.map(({ title, text }) => (
+            {proceso.map(({ title, text }, i) => (
               <SplitRow>
-                <h3 slot="head" class="t-title">{title}</h3>
+                <Fragment slot="head">
+                  <span class="t-label t-muted">{pad2(i + 1)}</span>
+                  <h3 class="t-title">{title}</h3>
+                </Fragment>
                 <p class="t-body">{text}</p>
               </SplitRow>
             ))}

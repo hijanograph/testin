@@ -23,7 +23,7 @@ const links = [...downloads, ...professionalSocials];
 const rows = [
   ...esencial.map(({ label, items }) => ({ label, items: items.map((title) => ({ title })) })),
   { label: 'Experiencia', items: experience.map(({ title, date }) => ({ title, detail: date })) },
-  { label: 'Formación', items: education.map(({ title, school, date, skills }) => ({ title, detail: `${school} · ${date}`, skills })) },
+  { label: 'Formación', items: education },
 ];
 ---
 
@@ -69,11 +69,16 @@ const rows = [
               <SplitRow>
                 <h3 slot="head" class="t-title">{label}</h3>
                 <ul class="profile-list">
-                  {items.map(({ title, detail, skills }: { title: string; detail?: string; skills?: string }) => (
+                  {items.map(({ title, detail, meta, skills }: { title: string; detail?: string; meta?: string; skills?: string[] }) => (
                     <li>
+                      {meta && <span class="t-label t-muted">{meta}</span>}
                       <span class="t-body">{title}</span>
                       {detail && <span class="t-label t-muted">{detail}</span>}
-                      {skills && <span class="t-body">{skills}</span>}
+                      {skills && skills.length > 0 && (
+                        <ul class="detail-list">
+                          {skills.map((skill) => <li class="t-body">{skill}</li>)}
+                        </ul>
+                      )}
                     </li>
                   ))}
                 </ul>

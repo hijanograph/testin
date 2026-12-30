@@ -16,7 +16,11 @@ export async function getCvColumns(): Promise<CvColumn[]> {
         '<em class="cv__date">$2</em>$1',
       );
       if (kind === 'edu') {
-        col = col.replace(/<h3([^>]*)>([^<]*?) - ([^<]*?)<\/h3>/g, '<h3$1>$2</h3><p>$3</p>');
+        // jerarquía de cada estudio: «academia / fecha», título y habilidades
+        col = col.replace(
+          /<em class="cv__date">([^<]*)<\/em>\s*<h3([^>]*)>([^<]*?) - ([^<]*?)<\/h3>/g,
+          '<em class="cv__date">$4 / $1</em><h3$2>$3</h3>',
+        );
       }
       return { kind, html: col };
     });
@@ -24,7 +28,8 @@ export async function getCvColumns(): Promise<CvColumn[]> {
 
 export type CvSummary = {
   experience: { title: string; date: string }[];
-  education: { title: string; school: string; date: string; skills: string }[];
+  // `meta` es «academia / fecha»
+  education: { title: string; meta: string; skills: string[] }[];
 };
 
 const text = (html: string) => html.replace(/<[^>]+>/g, '').trim();
@@ -34,13 +39,17 @@ export async function getCvSummary(): Promise<CvSummary> {
   const columns = await getCvColumns();
   const html = (kind: CvColumn['kind']) => columns.find((col) => col.kind === kind)?.html ?? '';
 
-  const entries = (kind: 'exp' | 'edu') =>
-    [...html(kind).matchAll(/<em class="cv__date">([\s\S]*?)<\/em>\s*<h3[^>]*>([\s\S]*?)<\/h3>(?:\s*<p>([\s\S]*?)<\/p>)?(?:\s*<p>([\s\S]*?)<\/p>)?/g)].map(
-      ([, date, title, school = '', skills = '']) => ({ date: text(date), title: text(title), school: text(school), skills: text(skills) }),
+  const entries = (kind: CvColumn['kind']) =>
+    [...html(kind).matchAll(/<em class="cv__date">([\s\S]*?)<\/em>\s*<h3[^>]*>([\s\S]*?)<\/h3>(?:\s*<ul>([\s\S]*?)<\/ul>)?/g)].map(
+      ([, date, title, list = '']) => ({
+        date: text(date),
+        title: text(title),
+        skills: [...list.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, item]) => text(item)),
+      }),
     );
 
   return {
     experience: entries('exp').map(({ title, date }) => ({ title, date })),
-    education: entries('edu'),
+    education: entries('edu').map(({ title, date, skills }) => ({ title, meta: date, skills })),
   };
 }
