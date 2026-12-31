@@ -8,7 +8,7 @@ export const servicios = [
   },
   {
     title: 'Diseño editorial y packaging',
-    areas: ['editorial'],
+    areas: ['editorial', 'packaging'],
     detail:
       'Diseño y maqueto catálogos, publicaciones, packaging, papelería corporativa y merchandising. Cuido los detalles de producción y me coordino con la imprenta cuando hace falta.',
     items: ['Catálogos y publicaciones', 'Packaging', 'Papelería y merchandising'],
@@ -55,7 +55,7 @@ export const proceso = [
 export const introPorDefecto = {
   title: 'Diseño visual que trabaja para tu marca',
   lead: 'Soy Rafael Hijano, diseñador visual freelance en Málaga.',
-  body: 'En esta página tienes lo que puedo hacer por tu proyecto, cómo trabajo y algunos ejemplos reales. Si encaja con lo que buscas, cuéntame tu caso y te respondo con una propuesta.',
+  body: 'En esta página tienes lo que puedo hacer por tu proyecto, cómo trabajo y algunos ejemplos de mi trabajo. Si encaja con lo que buscas, cuéntame tu caso y te respondo con una propuesta.',
 };
 
 /* Texto principal según la categoría con la que se entra (servicios#slug). */

@@ -15,7 +15,7 @@ heroAlt: "Branding e identidad visual de Bodegas Arbocala"
 coverImg: "images/index/arbocala-cover.avif"
 coverAlt: "Branding de Bodegas Arbocala"
 wip: false
-intro: "Un ecosistema visual completo para una bodega con raíces profundas: identidad de marca, papelería, merchandising, espacios comerciales, packaging de su vino estrella y una tienda online coherente con todo ello."
+intro: "Proyecto académico: un ecosistema visual completo para una bodega con raíces profundas: identidad de marca, papelería, merchandising, espacios comerciales, packaging de su vino estrella y una tienda online coherente con todo ello."
 
 blocks:
   - image: "images/projects/arbocala/arbocala-01.avif"
@@ -24,19 +24,19 @@ blocks:
     sections:
       - title: "El proyecto"
         paragraphs:
-          - "Bodegas Arbocala, una empresa que fusiona tradición e innovación, necesitaba un sistema visual sofisticado que unificara todas sus facetas: posicionar su vino premium en mercados internacionales, comunicar su papel como distribuidora y construir una presencia digital coherente."
+          - "El ejercicio planteaba para Bodegas Arbocala, una bodega que fusiona tradición e innovación, un sistema visual sofisticado que unificara todas sus facetas: posicionar su vino premium en mercados internacionales, comunicar su papel como distribuidora y construir una presencia digital coherente."
       - title: "Proceso de diseño"
         paragraphs:
           - "Empecé con un briefing inicial para entender a fondo la marca, sus objetivos y las funcionalidades que buscaba. Después hice una auditoría exhaustiva y un análisis de la competencia para identificar oportunidades de mejora."
           - "La marca tenía unas raíces históricas muy profundas, tanto por su trayectoria como por su origen, su ubicación e incluso su nombre."
 
   - image: "images/projects/arbocala/arbocala-02.avif"
-    alt: "Identidad visual, packaging y resultados para Bodegas Arbocala"
+    alt: "Identidad visual, packaging y propuesta para Bodegas Arbocala"
     side: "left"
     sections:
-      - title: "Solución y resultados"
+      - title: "Solución y alcance"
         paragraphs:
           - "Con lo aprendido en la investigación, desarrollé una identidad de marca que fusiona una estética rústica y tradicional, inspirada en el arte rupestre, con un enfoque minimalista y moderno que reflejara la visión de Arbocala."
-          - "Una vez aprobada la propuesta conceptual, apliqué la nueva identidad a todos los soportes de la marca, desde la papelería y el merchandising hasta el diseño de sus espacios comerciales. También la llevé al diseño de packaging de su producto estrella, Soneto Gran Reserva, y me aseguré de que la nueva página web mantuviera una coherencia visual total."
-          - "El resultado fue una interfaz que no solo tiene un gran aspecto, sino que además ofrece un flujo de compra agradable para los clientes."
+          - "Con la propuesta conceptual definida, apliqué la nueva identidad a todos los soportes de la marca, desde la papelería y el merchandising hasta el diseño de sus espacios comerciales. También la llevé al diseño de packaging de su producto estrella, Soneto Gran Reserva, y diseñé la tienda online para que mantuviera una coherencia visual total."
+          - "El resultado es una propuesta completa, con una tienda online diseñada para que comprar resulte agradable. Al ser un ejercicio académico, no se ha implantado ni probado con clientes, y no hay datos de ventas."
 ---

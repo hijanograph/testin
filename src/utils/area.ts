@@ -23,8 +23,18 @@ const ALIASES: Record<string, string> = {
   illustration: 'ilustracion',
 };
 
+// Además de las áreas de perfil, vale cualquier categoría presente en la página (data-areas de proyectos,
+// diapositivas y servicios): una categoría nueva en un proyecto funciona como #hash sin tocar esta lista.
+export function knownAreas() {
+  const found = [...document.querySelectorAll<HTMLElement>('[data-areas]')].flatMap((el) => el.dataset.areas!.split(' '));
+  return [...new Set([...PROFILE_AREAS, ...found])].filter(Boolean);
+}
+
+// Área general de un alias (packaging → editorial): sus textos sirven si la categoría no tiene propios.
+export const parentArea = (area: string) => ALIASES[area] ?? '';
+
 // Devuelve el área que pide la URL (sin distinguir mayúsculas ni tildes), o '' si no es ninguna de `known`.
-export function areaFromHash(hash: string, known: string[] = PROFILE_AREAS) {
+export function areaFromHash(hash: string, known: string[] = knownAreas()) {
   let text = hash.replace(/^#/, '');
   try {
     text = decodeURIComponent(text);
@@ -36,7 +46,7 @@ export function areaFromHash(hash: string, known: string[] = PROFILE_AREAS) {
 }
 
 // Anclas de la propia página (#contenido, #contacto…): no deben quitar la personalización.
-export function isPageAnchor(hash: string, known: string[] = PROFILE_AREAS) {
+export function isPageAnchor(hash: string, known: string[] = knownAreas()) {
   const id = hash.replace(/^#/, '');
   return !!id && !areaFromHash(hash, known) && !!document.getElementById(id);
 }

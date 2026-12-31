@@ -1,4 +1,4 @@
-import { PROFILE_AREAS, areaFromHash, isPageAnchor } from '../utils/area';
+import { areaFromHash, isPageAnchor, knownAreas } from '../utils/area';
 import { cancelAnimations, prefersReducedMotion } from './motion';
 
 export function initProjectBrowser() {
@@ -146,7 +146,7 @@ export function initProjectBrowser() {
   });
 
   const applyHash = (animate = true) => {
-    const known = lockOnHash ? PROFILE_AREAS : buttons.map((button) => button.dataset.area!);
+    const known = lockOnHash ? knownAreas() : buttons.map((button) => button.dataset.area!);
     const area = areaFromHash(location.hash, known);
     const valid = !!area;
 

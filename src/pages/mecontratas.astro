@@ -43,6 +43,7 @@ const rows = [
         <p class="t-body" data-intro="lead">{introPorDefecto.lead}</p>
         <p class="t-body" data-intro="body">{introPorDefecto.body}</p>
         <div class="link-list">
+          <button type="button" class="cta" data-to-contact>Contactar</button>
           <Cta href={cvUrl} external>Descargar CV</Cta>
           <Cta href={portfolioViewUrl} external>Ver portfolio en PDF</Cta>
         </div>
@@ -55,7 +56,7 @@ const rows = [
       <div class="profile-split">
         <section class="section profile-split__projects" id="proyectos" data-sticky-fit>
           <SectionHead title="Proyectos destacados" inline>
-            <Cta href={withBase('proyectos')}>Ver todos</Cta>
+            <Cta class="keep-area" href={withBase('proyectos')}>Ver todos los proyectos</Cta>
           </SectionHead>
           <AreaNotice />
           <ProjectBrowser projects={projects} lockOnHash />
@@ -106,4 +107,13 @@ const rows = [
   import { initStickyFit } from '../scripts/sticky-fit';
 
   document.addEventListener('astro:page-load', initStickyFit);
+
+  // Baja a «Hablemos» sin cambiar el hash, para no perder la categoría de la oferta.
+  document.addEventListener('click', (event) => {
+    if (!(event.target as Element).closest('[data-to-contact]')) return;
+    const contact = document.getElementById('contacto');
+    contact?.setAttribute('tabindex', '-1');
+    contact?.focus({ preventScroll: true });
+    contact?.scrollIntoView();
+  });
 </script>

@@ -16,7 +16,7 @@ import { mailto, portfolioDownload, portfolioViewUrl, professionalSocials, withB
 const projects = await getFeaturedWithSubprojects();
 const slides = await getProfileSlides();
 const samples = [portfolioDownload, ...professionalSocials];
-const subject = 'Proyecto de diseño';
+const subject = 'Solicitud de servicios';
 const body = 'Qué necesito:\n\nPara cuándo:\n';
 ---
 
@@ -48,7 +48,7 @@ const body = 'Qué necesito:\n\nPara cuándo:\n';
       <div class="profile-split">
         <section class="section profile-split__projects" id="proyectos" data-sticky-fit>
           <SectionHead title="Ejemplos de mi trabajo" inline>
-            <Cta href={withBase('proyectos')}>Ver todos</Cta>
+            <Cta class="keep-area" href={withBase('proyectos')}>Ver todos los proyectos</Cta>
           </SectionHead>
           <AreaNotice />
           <ProjectBrowser projects={projects} lockOnHash />
@@ -57,7 +57,6 @@ const body = 'Qué necesito:\n\nPara cuándo:\n';
         <div class="profile-split__summary">
           <section class="section section--grid" id="servicios">
             <SectionHead title="Qué puedo hacer por ti" />
-            <AreaNotice scope="rows" />
 
             {servicios.map(({ title, detail, items, areas }) => (
               <SplitRow data-areas={areas.join(' ')}>

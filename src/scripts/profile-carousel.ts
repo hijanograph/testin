@@ -2,7 +2,6 @@ import { prefersReducedMotion } from './motion';
 
 import { areaFromHash, isPageAnchor } from '../utils/area';
 
-const AUTOPLAY_MS = 5000;
 const TRIES = 60;
 
 const shuffle = <T>(items: T[]) => {
@@ -60,19 +59,11 @@ export function initProfileCarousel() {
   const reducedMotion = prefersReducedMotion();
   const behavior = (): ScrollBehavior => (reducedMotion ? 'auto' : 'smooth');
 
-  let timer: number | undefined;
   // en el orden en que están ahora en pantalla (se mezclan al vuelo)
   const visible = () => [...track.querySelectorAll<HTMLElement>('.profile-carousel__slide')].filter((slide) => !slide.hidden);
   const index = () => Math.round(track.scrollLeft / track.clientWidth) || 0;
   const scrollTo = (i: number, smooth: boolean) =>
     track.scrollTo({ left: i * track.clientWidth, behavior: smooth ? behavior() : 'auto' });
-
-  const stop = () => window.clearInterval(timer);
-  const start = () => {
-    stop();
-    if (reducedMotion || visible().length < 2) return;
-    timer = window.setInterval(() => step(1), AUTOPLAY_MS);
-  };
 
   // Las dos primeras de cada mezcla se cargan ya; el resto, cuando el navegador las necesite.
   const preload = () =>
@@ -115,7 +106,6 @@ export function initProfileCarousel() {
     place(randomOrder(visible()));
     scrollTo(0, false);
     preload();
-    start();
   };
 
   const updateTone = () => {
@@ -134,8 +124,6 @@ export function initProfileCarousel() {
 
   prev.addEventListener('click', () => step(-1));
   next.addEventListener('click', () => step(1));
-  for (const type of ['pointerenter', 'focusin', 'touchstart']) root.addEventListener(type, stop, { passive: true });
-  for (const type of ['pointerleave', 'focusout', 'touchend']) root.addEventListener(type, start, { passive: true });
 
   apply();
   updateTone();
@@ -148,7 +136,6 @@ export function initProfileCarousel() {
   document.addEventListener(
     'astro:before-swap',
     () => {
-      stop();
       resize.disconnect();
       window.removeEventListener('hashchange', onHashChange);
     },

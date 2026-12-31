@@ -1,7 +1,7 @@
 // Textos de la introducción (marcada con data-intro-root o .page-intro) (y, si los hay, apartados con data-areas) según la categoría de la URL (#slug).
 // Los textos salen de <script type="application/json" id="intro-variants">; sin hash o con uno
 // desconocido se usa la variante "default".
-import { AREA_LABELS, areaFromHash, isPageAnchor } from '../utils/area';
+import { AREA_LABELS, areaFromHash, isPageAnchor, parentArea } from '../utils/area';
 
 const applyAreaIntro = () => {
   const intro = document.querySelector<HTMLElement>('[data-intro-root], .page-intro');
@@ -10,7 +10,7 @@ const applyAreaIntro = () => {
 
   const variants = JSON.parse(data.textContent ?? '{}');
   const area = areaFromHash(location.hash);
-  const { title, lead, body } = variants[area] ?? variants.default;
+  const { title, lead, body } = variants[area] ?? variants[parentArea(area)] ?? variants.default;
   // Cada texto se localiza por data-intro (me contratas) o, si no lo lleva, por su clase (servicios).
   const set = (field: string, fallback: string, text: string) =>
     (intro.querySelector(`[data-intro="${field}"]`) ?? intro.querySelector(fallback))!.textContent = text;
@@ -25,10 +25,17 @@ const applyAreaIntro = () => {
   const matches = rows.some(belongs);
   rows.forEach((row) => (row.hidden = matches && !belongs(row)));
 
-  // Aviso de vista filtrada. El de los servicios (data-scope="rows") solo sale si de verdad se ha ocultado alguno.
+  // Sin proyectos de la categoría se muestra la lista general: ni aviso de filtro ni contexto en los enlaces.
+  const listed = !!area && !!document.querySelector(`.project-card[data-areas~="${area}"]`);
+  const label = document.querySelector(`.project-filter__btn[data-area="${area}"]`)?.textContent?.trim();
   document.querySelectorAll<HTMLElement>('.area-notice').forEach((notice) => {
-    notice.hidden = !area || (notice.dataset.scope === 'rows' && !matches);
-    notice.querySelector('[data-area-name]')!.textContent = AREA_LABELS[area] ?? '';
+    notice.hidden = !listed;
+    notice.querySelector('[data-area-name]')!.textContent = label ?? AREA_LABELS[area] ?? '';
+  });
+
+  // "Ver todos los proyectos" conserva la categoría activa.
+  document.querySelectorAll<HTMLAnchorElement>('a.keep-area').forEach((link) => {
+    link.href = link.pathname + (listed ? `#${area}` : '');
   });
 };
 
@@ -37,7 +44,7 @@ window.addEventListener('hashchange', () => {
   if (!isPageAnchor(location.hash)) applyAreaIntro();
 });
 
-// "Ver todo": quita el área de la URL y avisa a la introducción, el carrusel y los proyectos.
+// "Quitar filtro": quita el área de la URL y avisa a la introducción, el carrusel y los proyectos.
 document.addEventListener('click', (event) => {
   const button = (event.target as Element).closest('[data-area-clear]');
   if (!button) return;

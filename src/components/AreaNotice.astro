@@ -1,15 +1,10 @@
 ---
 // Avisa de que la página está filtrada por el #área de la URL. Lo rellena scripts/area-intro.ts.
-interface Props {
-  scope?: 'rows';
-}
-
-const { scope } = Astro.props;
 ---
 
-<p class="area-notice t-label" data-scope={scope} hidden>
+<p class="area-notice t-label" hidden>
   Estás viendo: <strong data-area-name></strong> ·
-  <button type="button" data-area-clear>Ver todo</button>
+  <button type="button" data-area-clear>Quitar filtro</button>
 </p>
 
 <style>

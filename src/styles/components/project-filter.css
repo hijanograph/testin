@@ -17,7 +17,7 @@
   padding: 0.5em 0;
   border: 0;
   background: none;
-  color: var(--ink-muted);
+  color: var(--ink-soft);
   cursor: pointer;
   transition: color var(--transition-color);
 
@@ -45,7 +45,7 @@
 .project-filter__input {
   width: 4.5em;
   padding: 0.5em 0.75em;
-  border: 1px solid var(--ink-muted);
+  border: 1px solid var(--ink-soft);
   border-radius: 0;
   background: none;
   color: var(--ink);
@@ -62,7 +62,7 @@
   }
 
   &::placeholder {
-    color: var(--ink-muted);
+    color: var(--ink-soft);
     opacity: 1;
     text-align: center;
   }
