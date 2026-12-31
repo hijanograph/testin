@@ -1,25 +1,24 @@
 ---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { withBase } from '../../site';
+
 interface Props {
   title: string;
-  url: string;
+  // MP4 dentro de `public/`; si junto a él hay `nombre.poster.avif`, se usa como portada
+  src: string;
   ratio: string;
 }
 
-const { title, url, ratio } = Astro.props;
-const embedUrl = `https://www.facebook.com/plugins/video.php?${new URLSearchParams({ href: url, show_text: 'false', t: '0' })}`;
+const { title, src, ratio } = Astro.props;
+const posterPath = src.replace(/\.mp4$/i, '.poster.avif');
+const poster = existsSync(join(process.cwd(), 'public', posterPath)) ? withBase(posterPath) : undefined;
 ---
 
 <figure class="project-video" style={`--video-ratio: ${ratio}`}>
   <div class="project-video__frame">
-    <iframe
-      src={embedUrl}
-      title={`${title} - vídeo`}
-      loading="lazy"
-      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-      allowfullscreen
-    ></iframe>
+    <video poster={poster} preload="metadata" controls playsinline aria-label={`${title} - vídeo`}>
+      <source src={withBase(src)} type="video/mp4" />
+    </video>
   </div>
-  <figcaption class="t-label t-muted">
-    <a href={url} target="_blank" rel="noopener noreferrer">Ver el vídeo en Facebook</a>
-  </figcaption>
 </figure>

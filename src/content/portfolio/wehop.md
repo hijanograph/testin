@@ -15,7 +15,7 @@ heroAlt: "Wehop - vídeo de presentación de la plataforma y del Gateway"
 coverImg: "images/index/wehop-cover.avif"
 coverAlt: "Wehop - vídeo de presentación"
 wip: false
-videoUrl: "https://www.facebook.com/wehopapp/videos/la-diferencia-entre-un-equipo-desorganizado-y-uno-que-trabaja-como-un-reloj-suel/938493342582956/"
+video: "images/projects/wehop-video.mp4"
 videoRatio: "16 / 9"
 intro: "Un vídeo pensado para explicar, de forma rápida y visual, para qué sirve Wehop y cómo su Gateway conecta radios tradicionales y móviles, con el objetivo de atraer clientes y convertirlos."
 

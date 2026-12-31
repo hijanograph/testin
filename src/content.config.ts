@@ -35,7 +35,7 @@ const portfolio = defineCollection({
     coverImg: z.string().optional(),
     coverAlt: z.string().optional(),
     wipImg: z.string().optional(),
-    videoUrl: z.string().url().optional(),
+    video: z.string().optional(),
     videoRatio: z.string().default('16 / 9'),
     blocks: z.array(block).default([]),
   }),

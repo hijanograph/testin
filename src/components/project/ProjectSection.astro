@@ -20,7 +20,7 @@ interface Props {
 }
 
 const { project, gallery, offset, total, ratio, sub = false } = Astro.props;
-const { title, heroImg, wipImg, wip, blocks, videoUrl, videoRatio } = project.data;
+const { title, heroImg, wipImg, wip, blocks, video, videoRatio } = project.data;
 const { Content } = await render(project);
 // al grid solo van las fotos que no acompañan al texto; estas se abren en el visor desde donde están
 const grid = gallery.map((image, i) => ({ ...image, index: offset + i })).filter((image) => !image.inText);
@@ -31,7 +31,7 @@ const [heroSize, ...blockSizes] = await Promise.all([imageSize(heroImg), ...bloc
   <ProjectHero project={project} heroSize={heroSize} heading={sub ? 'h2' : 'h1'} />
 
   <div class="project-content">
-    {videoUrl && <ProjectVideo title={title} url={videoUrl} ratio={videoRatio} />}
+    {video && <ProjectVideo title={title} src={video} ratio={videoRatio} />}
 
     {wip && <ProjectWip title={title} image={wipImg} />}
 

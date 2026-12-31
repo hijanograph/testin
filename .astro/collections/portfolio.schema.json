@@ -80,9 +80,8 @@
     "wipImg": {
       "type": "string"
     },
-    "videoUrl": {
-      "type": "string",
-      "format": "uri"
+    "video": {
+      "type": "string"
     },
     "videoRatio": {
       "default": "16 / 9",
