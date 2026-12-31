@@ -8,11 +8,13 @@
     "preview": "astro preview"
   },
   "allowScripts": {
-    "esbuild": true
+    "esbuild": true,
+    "ffmpeg-static": true
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "astro": "^7.5.3",
+    "ffmpeg-static": "^5.2.0",
     "typescript": "^6.0.3"
   },
   "dependencies": {

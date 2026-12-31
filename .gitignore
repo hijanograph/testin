@@ -3,6 +3,9 @@ node_modules/
 dist/
 .astro/
 
+# portadas generadas al compilar
+public/**/*.poster.avif
+
 # sistema y editores
 .DS_Store
 Thumbs.db

@@ -1,4 +1,3 @@
-import { shareImage } from '../utils/image-size';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import type { CollectionEntry } from 'astro:content';
@@ -57,7 +56,7 @@ export function projectSchema(project: CollectionEntry<'portfolio'>, site: URL |
   const { title, desc, year, heroImg, coverImg } = project.data;
   const siteUrl = site.href;
   const pageUrl = new URL(pathname, site).href;
-  const image = shareImage(heroImg ?? coverImg);
+  const image = heroImg ?? coverImg;
 
   return [
     {

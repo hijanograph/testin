@@ -8,7 +8,7 @@ import { getProjectPages, getSubprojects, projectHref } from '../../data/project
 import { getGallery } from '../../data/gallery';
 import { projectSchema } from '../../data/seo';
 import { withBase } from '../../site';
-import { shareImage } from '../../utils/image-size';
+import { posterFor } from '../../utils/image-size';
 
 export async function getStaticPaths() {
   const projects = await getProjectPages();
@@ -35,8 +35,17 @@ const total = galleries.reduce((sum, images) => sum + images.length, 0);
 // Todas las casillas del grid tienen la misma proporción, para que las filas midan lo mismo; 4/3 es la más cercana
 // a la de las fotos de los proyectos (la foto rellena la casilla y en el visor siempre se ve entera)
 const ratio = '4 / 3';
-const slides = projects.flatMap((p, i) =>
-  galleries[i].map((image, n) => ({ src: withBase(image.src), alt: image.alt || `${p.data.title} - imagen ${n + 1}` })),
+const slides = await Promise.all(
+  projects.flatMap((p, i) =>
+    galleries[i].map(async (image, n) => {
+      const still = await posterFor(image.src);
+      return {
+        src: withBase(image.src),
+        still: still && withBase(still),
+        alt: image.alt || `${p.data.title} - imagen ${n + 1}`,
+      };
+    }),
+  ),
 );
 let offset = 0;
 const sections = projects.map((p, i) => {
@@ -46,7 +55,7 @@ const sections = projects.map((p, i) => {
 });
 ---
 
-<Layout title={title} description={desc} image={shareImage(heroImg ?? coverImg)} schema={projectSchema(project, Astro.site, Astro.url.pathname)}>
+<Layout title={title} description={desc} image={heroImg ?? coverImg} schema={projectSchema(project, Astro.site, Astro.url.pathname)}>
   <div class="page">
     <div class="container">
       {sections.map((section, i) => (

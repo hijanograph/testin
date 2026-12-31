@@ -1,11 +1,9 @@
 ---
 import { withBase } from '../site';
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
-import { imageSize, isAnimated } from '../utils/image-size';
+import { imageSize, isAnimated, posterFor } from '../utils/image-size';
 
 // Imagen o animación, ambas en AVIF. Para que una animación se quede fija con "reducir movimiento",
-// añade junto a `nombre.avif` su primer fotograma como `nombre.poster.avif`.
+// integrations/posters.mjs genera `nombre.poster.avif` con su fotograma central.
 interface Props {
   src: string;
   alt?: string;
@@ -18,35 +16,10 @@ interface Props {
 
 const { src, alt = '', class: className, width, height, loading, fetchpriority } = Astro.props;
 const animated = await isAnimated(src);
-const posterPath = src.replace(/\.avif$/i, '.poster.avif');
-const poster = animated && existsSync(join(process.cwd(), 'public', posterPath)) ? posterPath : undefined;
-
-// Si no está el AVIF pero hay un MP4 con el mismo nombre, la animación se sirve como vídeo sin sonido
-// (con `.av1.mp4` opcional y `.jpg` como portada).
-const inPublic = (path: string) => existsSync(join(process.cwd(), 'public', path));
-const base = src.replace(/\.avif$/i, '');
-const video = !inPublic(src) && inPublic(`${base}.mp4`);
-const still = inPublic(`${base}.jpg`) ? `${base}.jpg` : undefined;
-const size = (animated || video) && !(width && height) ? await imageSize(video ? still : src) : undefined;
+const poster = await posterFor(src);
+const size = animated && !(width && height) ? await imageSize(src) : undefined;
 ---
 
-{video ? (
-  <video
-    class={className}
-    poster={still && withBase(still)}
-    width={width ?? size?.width}
-    height={height ?? size?.height}
-    aria-label={alt}
-    preload="none"
-    muted
-    loop
-    playsinline
-    data-loop
-  >
-    {inPublic(`${base}.av1.mp4`) && <source src={withBase(`${base}.av1.mp4`)} type='video/mp4; codecs="av01.0.08M.08"' />}
-    <source src={withBase(`${base}.mp4`)} type="video/mp4" />
-  </video>
-) : (
 <picture style="display: contents">
   {poster && <source media="(prefers-reduced-motion: reduce)" srcset={withBase(poster)} type="image/avif" />}
   <img
@@ -60,32 +33,3 @@ const size = (animated || video) && !(width && height) ? await imageSize(video ?
     decoding={fetchpriority === 'high' ? 'sync' : 'async'}
   />
 </picture>
-)}
-
-<style is:global>
-  :where(video[data-loop]) {
-    display: block;
-    max-width: 100%;
-    object-fit: cover;
-  }
-</style>
-
-<script>
-  import { prefersReducedMotion } from '../scripts/motion';
-
-  // Solo se reproducen a la vista y nunca con "reducir movimiento" (queda la portada).
-  let observer: IntersectionObserver | undefined;
-  document.addEventListener('astro:page-load', () => {
-    observer?.disconnect();
-    if (prefersReducedMotion()) return;
-    observer = new IntersectionObserver((entries) =>
-      entries.forEach(({ target, isIntersecting }) => {
-        const video = target as HTMLVideoElement;
-        if (isIntersecting) video.play().catch(() => {});
-        else video.pause();
-      }),
-    );
-    document.querySelectorAll('video[data-loop]').forEach((video) => observer!.observe(video));
-  });
-</script>
-

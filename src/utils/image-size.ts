@@ -1,5 +1,5 @@
-import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import sharp from 'sharp';
 
@@ -37,6 +37,8 @@ export function imageSize(path?: string): Promise<ImageSize | undefined> {
   return cache.get(file)!;
 }
 
-// Imagen para compartir: el JPG del mismo nombre cuando falta el AVIF.
-export const shareImage = (path?: string) =>
-  path && !existsSync(join(process.cwd(), 'public', path)) ? path.replace(/\.avif$/i, '.jpg') : path;
+// Portada generada por integrations/posters.mjs, solo para las animaciones.
+export async function posterFor(path: string): Promise<string | undefined> {
+  const poster = path.replace(/\.avif$/i, '.poster.avif');
+  return (await isAnimated(path)) && existsSync(join(process.cwd(), 'public', poster)) ? poster : undefined;
+}

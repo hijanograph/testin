@@ -2,7 +2,7 @@
 // Visor a pantalla completa. Se pinta una sola vez por página y recorre todas las fotos del proyecto (y de sus
 // subproyectos) en orden. Cada foto se abre desde donde aparece: el grid de la galería, el hero o los bloques.
 interface Props {
-  slides: { src: string; alt: string }[];
+  slides: { src: string; still?: string; alt: string }[];
 }
 
 const { slides } = Astro.props;

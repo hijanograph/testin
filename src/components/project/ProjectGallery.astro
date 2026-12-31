@@ -1,5 +1,5 @@
 ---
-import { withBase } from '../../site';
+import Media from '../Media.astro';
 import type { GalleryImage } from '../../data/gallery';
 
 interface Props {
@@ -28,13 +28,7 @@ const [ratioWidth, ratioHeight] = ratio.split('/').map(Number);
         aria-label={`Ampliar imagen ${index + 1} de ${total}`}
         style={`--w: ${Math.max(fit, 1)}; --h: ${Math.max(1 / fit, 1)}`}
       >
-        <img
-          class="project-gallery__img"
-          src={withBase(src)}
-          alt={alt || `${title} - imagen ${i + 1}`}
-          loading="lazy"
-          decoding="async"
-        />
+        <Media class="project-gallery__img" src={src} alt={alt || `${title} - imagen ${i + 1}`} loading="lazy" />
       </button>
       );
     })}

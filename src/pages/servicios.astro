@@ -39,6 +39,7 @@ const body = 'Qué necesito:\n\nPara cuándo:\n';
         <div class="link-list">
           <Cta href={mailto(subject, body)}>Cuéntame tu proyecto por correo</Cta>
           <CopyEmail />
+          <button type="button" class="cta" data-scroll-to="servicios">Ver servicios</button>
           <Cta href={portfolioViewUrl} external>Ver portfolio en PDF</Cta>
         </div>
       </div>
@@ -105,4 +106,14 @@ const body = 'Qué necesito:\n\nPara cuándo:\n';
   import { initStickyFit } from '../scripts/sticky-fit';
 
   document.addEventListener('astro:page-load', initStickyFit);
+
+  // Baja al apartado sin cambiar el hash, para no perder la categoría.
+  document.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLElement>('[data-scroll-to]');
+    if (!button) return;
+    const target = document.getElementById(button.dataset.scrollTo!);
+    target?.setAttribute('tabindex', '-1');
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView();
+  });
 </script>

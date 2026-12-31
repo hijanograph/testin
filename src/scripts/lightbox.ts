@@ -1,6 +1,6 @@
 import { cancelAnimations, prefersReducedMotion } from './motion';
 
-type Slide = { src: string; alt: string };
+type Slide = { src: string; still?: string; alt: string };
 
 const SWIPE = 50;
 const MAX_ZOOM = 4;
@@ -22,6 +22,8 @@ export function initLightbox() {
 
   const slides: Slide[] = JSON.parse(dialog.dataset.slides || '[]');
   const total = slides.length;
+  // con "reducir movimiento", las animaciones se ven como su portada fija
+  const source = (i: number) => (prefersReducedMotion() && slides[i].still) || slides[i].src;
   if (!total) return;
 
   const stage = dialog.querySelector<HTMLElement>('[data-lightbox-stage]')!;
@@ -54,13 +56,13 @@ export function initLightbox() {
     const n = wrap(i);
     if (preloaded.has(n)) return;
     const image = new Image();
-    image.src = slides[n].src;
+    image.src = source(n);
     image.decode().catch(() => {});
     preloaded.set(n, image);
   };
 
   const place = (target: HTMLImageElement, i: number) => {
-    target.src = slides[i].src;
+    target.src = source(i);
     target.alt = slides[i].alt;
   };
 

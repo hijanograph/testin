@@ -1,5 +1,5 @@
 ---
-import { withBase } from '../../site';
+import Media from '../Media.astro';
 import type { ImageSize } from '../../utils/image-size';
 import type { CollectionEntry } from 'astro:content';
 
@@ -15,15 +15,7 @@ const { block, side, size } = Astro.props;
 ---
 
 <section class="project-block" data-side={side}>
-  <img
-    class="project-block__img"
-    src={withBase(block.image)}
-    alt={block.alt}
-    width={size?.width}
-    height={size?.height}
-    loading="lazy"
-    decoding="async"
-  />
+  <Media class="project-block__img" src={block.image} alt={block.alt} width={size?.width} height={size?.height} loading="lazy" />
   <div class="project-block__text">
     {block.sections.map((section) => (
       <div class="project-block__section">
