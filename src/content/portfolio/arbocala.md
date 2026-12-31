@@ -6,7 +6,7 @@ year: "2023"
 featured: 1
 hidden: false
 area: "Branding - Editorial - UX/UI"
-rol: "Director creativo - Diseñador visual - Diseño gráfico"
+rol: "Diseñador visual (dirección creativa y diseño gráfico)"
 software: "Illustrator - InDesign - After Effects - Figma"
 order: 1
 heroImg: "images/projects/arbocala/arbocala-hero.avif"

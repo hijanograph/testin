@@ -1,5 +1,5 @@
 ---
-import { email, pages, pickSocials, externalLinkProps } from '../site';
+import { email, mailto, pages, pickSocials, externalLinkProps } from '../site';
 
 const socialLinks = pickSocials('Behance', 'LinkedIn', 'Instagram');
 const [user, domain] = email.split('@');
@@ -16,7 +16,7 @@ const [user, domain] = email.split('@');
       </div>
 
       <div class="footer__col footer__col--email">
-        <a href={`mailto:${email}`} class="footer__email">
+        <a href={mailto('Contacto desde el pie de rafaelhijano.work')} class="footer__email">
           {user}@<wbr /><span class="footer__domain">{domain}</span>
         </a>
       </div>

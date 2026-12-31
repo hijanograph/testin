@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Cta from '../components/Cta.astro';
+import CopyEmail from '../components/CopyEmail.astro';
 import ProfileCarousel from '../components/ProfileCarousel.astro';
 import ContactSection from '../components/ContactSection.astro';
 import ProjectBrowser from '../components/ProjectBrowser.astro';
@@ -22,7 +23,7 @@ const body = 'Qué necesito:\n\nPara cuándo:\n';
 
 <Layout
   title="Servicios"
-  description="Servicios de diseño visual freelance: identidad de marca, editorial, packaging, motion graphics y UX/UI."
+  description="Servicios de diseño visual freelance: identidad de marca, editorial, packaging, motion graphics, UX/UI e ilustración."
   noindex
 >
   <section class="home-hero">
@@ -37,6 +38,7 @@ const body = 'Qué necesito:\n\nPara cuándo:\n';
         <p class="t-body" data-intro="body">{introPorDefecto.body}</p>
         <div class="link-list">
           <Cta href={mailto(subject, body)}>Cuéntame tu proyecto por correo</Cta>
+          <CopyEmail />
           <Cta href={portfolioViewUrl} external>Ver portfolio en PDF</Cta>
         </div>
       </div>

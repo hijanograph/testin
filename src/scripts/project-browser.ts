@@ -7,8 +7,6 @@ export function initProjectBrowser() {
 
   const filter = browser.querySelector<HTMLElement>('.project-filter')!;
   const grid = browser.querySelector<HTMLElement>('.project-grid')!;
-  const numberInput = browser.querySelector<HTMLInputElement>('.project-filter__input');
-  const emptyMessage = browser.querySelector<HTMLElement>('.project-browser__empty');
   const cards = [...browser.querySelectorAll<HTMLElement>('.project-card')];
   const buttons = [...filter.querySelectorAll<HTMLButtonElement>('.project-filter__btn')];
   const hideExcluded = browser.dataset.mode === 'hide';
@@ -25,7 +23,6 @@ export function initProjectBrowser() {
 
   let run = 0;
   filter.hidden = false;
-  if (numberInput) numberInput.value = '';
 
   const pressArea = (area: string) =>
     buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.area === area)));
@@ -78,14 +75,12 @@ export function initProjectBrowser() {
     const heightBefore = grid.offsetHeight;
     const filtering = cards.some((card) => !matches(card));
     const leaving: HTMLElement[] = [];
-    let visible = 0;
 
     cancelAnimations(grid);
     cards.forEach((card, i) => {
       card.classList.remove('reveal');
       cancelAnimations(card);
       const ok = matches(card);
-      if (ok) visible++;
 
       if (hideExcluded) {
         if (ok) card.hidden = false;
@@ -96,7 +91,6 @@ export function initProjectBrowser() {
       card.style.order = filtering ? String(ok ? i : cards.length + i) : '';
     });
 
-    if (emptyMessage) emptyMessage.hidden = visible > 0;
     if (!animate) return;
 
     const heightAfter = grid.offsetHeight;
@@ -122,7 +116,6 @@ export function initProjectBrowser() {
 
   const selectArea = (area: string, animate = true) => {
     pressArea(area);
-    if (numberInput) numberInput.value = '';
     showCards((card) => area === 'all' || !!card.dataset.areas?.split(' ').includes(area), animate);
   };
 
@@ -135,14 +128,6 @@ export function initProjectBrowser() {
     if (!lockOnHash) {
       history.replaceState(history.state, '', area === 'all' ? location.pathname + location.search : `#${area}`);
     }
-  });
-
-  numberInput?.addEventListener('input', () => {
-    const value = numberInput.value.trim();
-    // con un número escrito no hay ningún área activa; al borrarlo vuelve "Todos"
-    pressArea(value ? '' : 'all');
-    history.replaceState(history.state, '', location.pathname + location.search);
-    showCards((card) => !value || card.dataset.number === String(Number(value)));
   });
 
   const applyHash = (animate = true) => {

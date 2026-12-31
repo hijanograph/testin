@@ -15,7 +15,7 @@ const { projects, mode = 'hide', numbered = false, lockOnHash = false } = Astro.
 ---
 
 <div class="project-browser" data-mode={mode} data-lock={lockOnHash ? 'true' : undefined}>
-  <ProjectFilter areas={getAllAreas(projects)} numberLimit={numbered ? projects.length : undefined} />
+  <ProjectFilter areas={getAllAreas(projects)} />
   <ProjectGrid projects={projects} numbered={numbered} />
 </div>
 

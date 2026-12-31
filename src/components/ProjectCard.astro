@@ -10,14 +10,14 @@ interface Props {
 }
 
 const { project, number } = Astro.props;
-const { title, desc, area, coverImg, coverAlt, wip } = project.data;
+const { title, desc, area, coverImg, coverAlt, wip, tipo } = project.data;
 const href = projectHref(project);
 const detailed = number !== undefined;
 const Title = detailed ? 'h2' : 'h3';
 const areas = getAreas(project).map((a) => a.slug).join(' ');
 ---
 
-<article class="project-card" data-areas={areas} data-number={number}>
+<article class="project-card" data-areas={areas}>
   {detailed && <span class="t-label t-muted">{pad2(number)}</span>}
 
   <a href={href} class="project-card__img-link" aria-label={title}>
@@ -30,6 +30,7 @@ const areas = getAreas(project).map((a) => a.slug).join(' ');
   <div class="project-card__body">
     <a href={href}><Title class="t-title">{title}</Title></a>
     {detailed && <p class="t-label t-muted">{area}</p>}
+    {tipo && <p class="t-label t-muted">Proyecto {tipo}</p>}
     <p class="t-body">{desc}</p>
   </div>
 </article>

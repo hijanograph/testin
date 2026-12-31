@@ -43,7 +43,8 @@ const rows = [
         <p class="t-body" data-intro="lead">{introPorDefecto.lead}</p>
         <p class="t-body" data-intro="body">{introPorDefecto.body}</p>
         <div class="link-list">
-          <button type="button" class="cta" data-to-contact>Contactar</button>
+          <button type="button" class="cta" data-scroll-to="contacto">Contactar</button>
+          <button type="button" class="cta" data-scroll-to="esencial">Ver trayectoria</button>
           <Cta href={cvUrl} external>Descargar CV</Cta>
           <Cta href={portfolioViewUrl} external>Ver portfolio en PDF</Cta>
         </div>
@@ -108,12 +109,13 @@ const rows = [
 
   document.addEventListener('astro:page-load', initStickyFit);
 
-  // Baja a «Hablemos» sin cambiar el hash, para no perder la categoría de la oferta.
+  // Baja al apartado sin cambiar el hash, para no perder la categoría de la oferta.
   document.addEventListener('click', (event) => {
-    if (!(event.target as Element).closest('[data-to-contact]')) return;
-    const contact = document.getElementById('contacto');
-    contact?.setAttribute('tabindex', '-1');
-    contact?.focus({ preventScroll: true });
-    contact?.scrollIntoView();
+    const button = (event.target as Element).closest<HTMLElement>('[data-scroll-to]');
+    if (!button) return;
+    const target = document.getElementById(button.dataset.scrollTo!);
+    target?.setAttribute('tabindex', '-1');
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView();
   });
 </script>

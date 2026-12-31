@@ -8,7 +8,7 @@ year: "2023"
 featured: false
 hidden: false
 area: "Branding - Packaging"
-rol: "Director creativo - Diseñador visual - Diseño gráfico"
+rol: "Diseñador visual (dirección creativa y diseño gráfico)"
 software: "Illustrator - InDesign"
 order: 1.5
 heroImg: "images/projects/arbocala/soneto-hero.avif"

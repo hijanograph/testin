@@ -14,10 +14,10 @@ const { project, heroSize, heading: Heading = 'h1' } = Astro.props;
 const { title, subtitle, intro, area, software, rol, tipo, year, heroImg, heroAlt, heroFit } = project.data;
 
 const meta = [
+  { label: 'Tipo', value: capitalize(tipo) },
+  { label: 'Rol', value: rol },
   { label: 'Área', value: area },
   { label: 'Software', value: software },
-  { label: 'Rol', value: rol },
-  { label: 'Tipo', value: capitalize(tipo) },
   { label: 'Año', value: year },
 ].filter((item) => item.value);
 ---

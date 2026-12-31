@@ -6,7 +6,7 @@ year: "2023"
 featured: 2
 hidden: false
 area: "Branding - Editorial - Motion Graphics - UX/UI"
-rol: "Director creativo - Diseñador visual - Diseñador gráfico - Motion grapher"
+rol: "Diseñador visual (dirección creativa, diseño gráfico y motion graphics)"
 software: "Illustrator - InDesign - After Effects - Figma"
 order: 2
 heroImg: "images/projects/fiambre/fiambre-hero.avif"

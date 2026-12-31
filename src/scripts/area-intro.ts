@@ -44,7 +44,7 @@ window.addEventListener('hashchange', () => {
   if (!isPageAnchor(location.hash)) applyAreaIntro();
 });
 
-// "Quitar filtro": quita el área de la URL y avisa a la introducción, el carrusel y los proyectos.
+// "Ver todo mi perfil": quita el área de la URL y avisa a la introducción, el carrusel y los proyectos.
 document.addEventListener('click', (event) => {
   const button = (event.target as Element).closest('[data-area-clear]');
   if (!button) return;

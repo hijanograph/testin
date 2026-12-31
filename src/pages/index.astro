@@ -25,14 +25,17 @@ const projects = await getProjects({ featured: true });
           Soy diseñador gráfico y visual en Málaga, y creo identidades de marca que tienen algo que decir. Creo en los detalles que importan, en las historias bien contadas y en el diseño que perdura.
           Si buscas a alguien para tu proyecto o tu equipo, en Málaga o en remoto, creo que tenemos algo de qué hablar.
         </p>
-        <Cta href={withBase('contacto')}>Hablemos</Cta>
+        <div class="link-list">
+          <Cta href={withBase('contacto')}>Hablemos</Cta>
+          <Cta href="#proyectos">Ver proyectos</Cta>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="home-projects">
+  <section class="home-projects" id="proyectos">
     <div class="container">
-      <h2 class="t-section section__title">Algunos de mis proyectos de branding y diseño</h2>
+      <h2 class="t-section section__title">Algunos de mis proyectos de branding, diseño y motion graphics</h2>
       <ProjectGrid projects={projects} />
       <Cta class="section__cta" href={withBase('proyectos')}>Ver todos los proyectos</Cta>
     </div>

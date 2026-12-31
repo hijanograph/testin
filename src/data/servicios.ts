@@ -27,6 +27,12 @@ export const servicios = [
       'Diseño interfaces y webs que llevan la identidad de la marca al entorno digital, cuidando el flujo de uso y, en tiendas online, una experiencia de compra agradable.',
     items: ['Diseño de interfaces', 'Webs en WordPress y HTML', 'Prototipado en Figma'],
   },
+  {
+    title: 'Ilustración',
+    areas: ['ilustracion'],
+    detail: 'Creo ilustraciones originales, también animadas, que dan una voz visual propia a marcas y proyectos.',
+    items: ['Ilustración original', 'Ilustración animada', 'Ilustración para marcas'],
+  },
 ];
 
 export const proceso = [

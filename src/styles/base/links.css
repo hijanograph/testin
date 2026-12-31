@@ -54,6 +54,6 @@ a > :is(h1, h2, h3)::after,
   white-space: nowrap;
 }
 
-:is(.skip-link, .nav__logo, .nav .nav__link, .project-card__img-link, .project-nav__back)::after {
+:is(.skip-link, .nav__logo, .nav .nav__link, .project-card__img-link, .project-nav__back, [data-copy-email])::after {
   content: none;
 }
