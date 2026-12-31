@@ -148,3 +148,8 @@
     white-space: nowrap;
   }
 }
+
+/* Zona táctil mínima de los enlaces */
+.footer__nav-link {
+  padding-block: 0.2em;
+}

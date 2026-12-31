@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 
@@ -35,3 +36,7 @@ export function imageSize(path?: string): Promise<ImageSize | undefined> {
   if (!cache.has(file)) cache.set(file, readSize(file));
   return cache.get(file)!;
 }
+
+// Imagen para compartir: el JPG del mismo nombre cuando falta el AVIF.
+export const shareImage = (path?: string) =>
+  path && !existsSync(join(process.cwd(), 'public', path)) ? path.replace(/\.avif$/i, '.jpg') : path;

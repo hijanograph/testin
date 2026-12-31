@@ -8,6 +8,7 @@ import { getProjectPages, getSubprojects, projectHref } from '../../data/project
 import { getGallery } from '../../data/gallery';
 import { projectSchema } from '../../data/seo';
 import { withBase } from '../../site';
+import { shareImage } from '../../utils/image-size';
 
 export async function getStaticPaths() {
   const projects = await getProjectPages();
@@ -45,7 +46,7 @@ const sections = projects.map((p, i) => {
 });
 ---
 
-<Layout title={title} description={desc} image={heroImg ?? coverImg} schema={projectSchema(project, Astro.site, Astro.url.pathname)}>
+<Layout title={title} description={desc} image={shareImage(heroImg ?? coverImg)} schema={projectSchema(project, Astro.site, Astro.url.pathname)}>
   <div class="page">
     <div class="container">
       {sections.map((section, i) => (
