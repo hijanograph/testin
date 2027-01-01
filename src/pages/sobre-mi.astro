@@ -1,4 +1,5 @@
 ---
+import Media from '../components/Media.astro';
 import Layout from '../layouts/Layout.astro';
 import AboutIntro from '../components/AboutIntro.astro';
 import Cta from '../components/Cta.astro';
@@ -50,7 +51,7 @@ const columns = await getCvColumns();
 
         <div class="cv-trio">
           <figure class="cv-trio__figure">
-            <img src={withBase('images/about/about-cv.avif')} alt="" loading="lazy" decoding="async" />
+            <Media src="images/about/about-cv.avif" sizes="(min-width: 1072px) 50vw, 100vw" loading="lazy" />
           </figure>
           <div class="cv-trio__text cv-trio__exp cv">
             {columns.filter((c) => c.kind === 'exp').map((c) => <div class="cv__col" set:html={c.html} />)}
@@ -83,7 +84,7 @@ const columns = await getCvColumns();
 
       <section class="section story" id="ahora">
         <figure class="story__figure">
-          <img src={withBase('images/about/about-ahora.avif')} alt="" loading="lazy" decoding="async" />
+          <Media src="images/about/about-ahora.avif" sizes="(min-width: 1072px) 50vw, 100vw" loading="lazy" />
         </figure>
         <div class="story__text">
           <SectionHead title="Ahora mismo">

@@ -5,6 +5,8 @@ dist/
 
 # portadas generadas al compilar
 public/**/*.poster.avif
+public/**/*.w800.avif
+public/**/*.w1600.avif
 
 # sistema y editores
 .DS_Store

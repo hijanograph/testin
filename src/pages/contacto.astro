@@ -1,8 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Media from '../components/Media.astro';
 import LinkList from '../components/LinkList.astro';
 import CopyEmail from '../components/CopyEmail.astro';
-import { email, mailto, socials, downloads, withBase } from '../site';
+import { email, mailto, socials, downloads } from '../site';
 
 const contactImage = 'images/contact-img.avif';
 const channels = [
@@ -23,7 +24,7 @@ const channels = [
           <h1 class="t-hero">Contacto</h1>
         </header>
 
-        <img src={withBase(contactImage)} alt="Rafael Hijano, diseñador gráfico y visual en Málaga" class="contact__img" decoding="async" />
+        <Media src={contactImage} alt="Portátil, gafas sobre una libreta abierta y un bolígrafo, en blanco y negro" class="contact__img" sizes="(min-width: 1072px) 50vw, 100vw" />
 
         <section>
           <p class="t-body">

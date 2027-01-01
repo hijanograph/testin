@@ -1,6 +1,7 @@
 import { readdir } from 'node:fs/promises';
 import { join, posix } from 'node:path';
 import type { CollectionEntry } from 'astro:content';
+import { GALLERY_ALTS } from './gallery-alts';
 import { imageSize, isAnimated, type ImageSize } from '../utils/image-size';
 
 // `inText`: la foto ya aparece junto al texto del proyecto (hero o bloques). Cuenta en el visor, pero no se repite en el grid.
@@ -62,7 +63,7 @@ export async function getGallery(project: CollectionEntry<'portfolio'>): Promise
   const sorted = [...extras.values()].sort((a, b) =>
     posix.basename(a).localeCompare(posix.basename(b), undefined, { numeric: true, sensitivity: 'base' }),
   );
-  const all = [...listed, ...sorted.map((src) => ({ src, alt: undefined, inText: false }))];
+  const all = [...listed, ...sorted.map((src) => ({ src, alt: GALLERY_ALTS[posix.basename(src).replace(/\.[^.]+$/, '')], inText: false }))];
 
   return Promise.all(all.map(async (image) => ({ ...image, ...(await imageSize(image.src)) })));
 }

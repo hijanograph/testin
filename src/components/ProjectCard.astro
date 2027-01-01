@@ -20,9 +20,9 @@ const areas = getAreas(project).map((a) => a.slug).join(' ');
 <article class="project-card" data-areas={areas}>
   {detailed && <span class="t-label t-muted">{pad2(number)}</span>}
 
-  <a href={href} class="project-card__img-link" aria-label={title}>
+  <a href={href} class="project-card__img-link" tabindex="-1" aria-hidden="true">
     {coverImg
-      ? <Media src={coverImg} alt={coverAlt ?? title} class="project-card__img" loading="lazy" />
+      ? <Media src={coverImg} alt={coverAlt ?? title} class="project-card__img" sizes="(min-width: 1072px) 25vw, 100vw" loading="lazy" />
       : <div class="img-placeholder project-card__img"></div>}
     {wip && <span class="project-card__wip badge t-label">En proceso</span>}
   </a>

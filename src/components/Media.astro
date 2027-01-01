@@ -1,35 +1,56 @@
 ---
 import { withBase } from '../site';
-import { imageSize, isAnimated, posterFor } from '../utils/image-size';
+import { imageSize, isAnimated, posterFor, srcsetFor } from '../utils/image-size';
 
-// Imagen o animación, ambas en AVIF. Para que una animación se quede fija con "reducir movimiento",
-// integrations/posters.mjs genera `nombre.poster.avif` con su fotograma central.
+// Imagen, animación AVIF o vídeo MP4. Las animaciones y los vídeos llevan `data-motion`:
+// scripts/media-motion.ts les pone el botón de pausar o reproducir.
+// integrations/posters.mjs genera `nombre.poster.avif` (portada) y las versiones reducidas para móvil.
 interface Props {
   src: string;
   alt?: string;
   class?: string;
   width?: number;
   height?: number;
+  sizes?: string;
   loading?: 'lazy' | 'eager';
   fetchpriority?: 'high' | 'low' | 'auto';
 }
 
-const { src, alt = '', class: className, width, height, loading, fetchpriority } = Astro.props;
+const { src, alt = '', class: className, width, height, sizes = '100vw', loading, fetchpriority } = Astro.props;
+const video = /\.mp4$/i.test(src);
 const animated = await isAnimated(src);
-const poster = await posterFor(src);
-const size = animated && !(width && height) ? await imageSize(src) : undefined;
+const poster = video || animated ? await posterFor(src) : undefined;
+const size = (video || animated) && !(width && height) ? await imageSize(src) : undefined;
+const srcset = video || animated ? undefined : await srcsetFor(src);
 ---
 
-<picture style="display: contents">
-  {poster && <source media="(prefers-reduced-motion: reduce)" srcset={withBase(poster)} type="image/avif" />}
-  <img
+{video ? (
+  <video
     class={className}
     src={withBase(src)}
+    poster={poster && withBase(poster)}
+    width={width ?? size?.width}
+    height={height ?? size?.height}
+    aria-label={alt}
+    data-motion="video"
+    muted
+    loop
+    playsinline
+    preload="none"
+  />
+) : (
+  <img
+    class={className}
+    src={withBase(poster ?? src)}
+    srcset={srcset}
+    sizes={srcset && sizes}
     alt={alt}
     width={width ?? size?.width}
     height={height ?? size?.height}
     loading={loading}
     fetchpriority={fetchpriority}
     decoding={fetchpriority === 'high' ? 'sync' : 'async'}
+    data-motion={animated && poster ? 'image' : undefined}
+    data-animation={animated && poster ? withBase(src) : undefined}
   />
-</picture>
+)}

@@ -9,6 +9,7 @@ export function initProjectBrowser() {
   const grid = browser.querySelector<HTMLElement>('.project-grid')!;
   const cards = [...browser.querySelectorAll<HTMLElement>('.project-card')];
   const buttons = [...filter.querySelectorAll<HTMLButtonElement>('.project-filter__btn')];
+  const status = browser.querySelector<HTMLElement>('[data-filter-status]')!;
   const hideExcluded = browser.dataset.mode === 'hide';
   const lockOnHash = browser.dataset.lock === 'true';
   const reducedMotion = prefersReducedMotion();
@@ -125,6 +126,9 @@ export function initProjectBrowser() {
 
     const area = button.dataset.area!;
     selectArea(area);
+    const count = cards.filter((card) => area === 'all' || card.dataset.areas?.split(' ').includes(area)).length;
+    const noun = count === 1 ? 'proyecto' : 'proyectos';
+    status.textContent = area === 'all' ? `${count} ${noun}` : `${count} ${noun} de ${button.textContent!.trim()}`;
     if (!lockOnHash) {
       history.replaceState(history.state, '', area === 'all' ? location.pathname + location.search : `#${area}`);
     }

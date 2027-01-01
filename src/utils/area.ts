@@ -5,6 +5,7 @@ export const PROFILE_AREAS = ['branding', 'editorial', 'motion-graphics', 'ux-ui
 export const AREA_LABELS: Record<string, string> = {
   branding: 'Branding',
   editorial: 'Editorial',
+  packaging: 'Packaging',
   'motion-graphics': 'Motion graphics',
   'ux-ui': 'UX/UI',
   ilustracion: 'Ilustración',
@@ -13,7 +14,6 @@ export const AREA_LABELS: Record<string, string> = {
 const ALIASES: Record<string, string> = {
   marca: 'branding',
   identidad: 'branding',
-  packaging: 'editorial',
   motion: 'motion-graphics',
   motiongraphics: 'motion-graphics',
   ux: 'ux-ui',
@@ -30,7 +30,7 @@ export function knownAreas() {
   return [...new Set([...PROFILE_AREAS, ...found])].filter(Boolean);
 }
 
-// Área general de un alias (packaging → editorial): sus textos sirven si la categoría no tiene propios.
+// Área general de un alias (motion → motion-graphics): sus textos sirven si la categoría no tiene propios.
 export const parentArea = (area: string) => ALIASES[area] ?? '';
 
 // Devuelve el área que pide la URL (sin distinguir mayúsculas ni tildes), o '' si no es ninguna de `known`.

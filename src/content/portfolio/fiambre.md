@@ -9,16 +9,16 @@ area: "Branding - Editorial - Motion Graphics - UX/UI"
 rol: "Diseñador visual (dirección creativa, diseño gráfico y motion graphics)"
 software: "Illustrator - InDesign - After Effects - Figma"
 order: 2
-heroImg: "images/projects/fiambre/fiambre-hero.avif"
-heroAlt: "Branding e identidad visual de Editorial Fiambre"
+heroImg: "images/projects/fiambre/fiambre-hero.mp4"
+heroAlt: "Animación del logotipo de Editorial Fiambre"
 coverImg: "images/index/fiambre-cover.avif"
-coverAlt: "Branding de Editorial Fiambre"
+coverAlt: "Logotipo de Fiambre sobre una foto en negativo de tres mujeres sentadas"
 wip: false
 intro: "Proyecto académico: diseño de un ecosistema visual para Fiambre Editorial, pensado para integrarse en redes sociales, en su plataforma de streaming Fiambre TV y en proyectos subsidiarios como su podcast: Chacina by Fiambre."
 
 blocks:
   - image: "images/projects/fiambre/fiambre-01.avif"
-    alt: "Identidad visual de Editorial Fiambre"
+    alt: "Papelería de Fiambre: carta, sobres y tarjetas en blanco y negro"
     side: "right"
     sections:
       - title: "El proyecto"
@@ -32,7 +32,7 @@ blocks:
           - "Era muy importante crear una comunicación reconocible dentro del folclore español, sin perder el ambiente de terror. Por eso busqué fusionar un medio cotidiano con mensajes que impactaran, dejando espacio para que el humor tampoco desentonara."
 
   - image: "images/projects/fiambre/fiambre-02.avif"
-    alt: "Sistema gráfico y aplicaciones de la identidad visual de Fiambre"
+    alt: "Manual de marca de Fiambre, un desplegable que muestra las versiones del logotipo"
     side: "left"
     sections:
       - title: "Solución y alcance"

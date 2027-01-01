@@ -23,11 +23,13 @@ export function initLightbox() {
   const slides: Slide[] = JSON.parse(dialog.dataset.slides || '[]');
   const total = slides.length;
   // con "reducir movimiento", las animaciones se ven como su portada fija
-  const source = (i: number) => (prefersReducedMotion() && slides[i].still) || slides[i].src;
+  // las animaciones se abren quietas y se reproducen con su botón
+  const source = (i: number) => slides[i].still || slides[i].src;
   if (!total) return;
 
   const stage = dialog.querySelector<HTMLElement>('[data-lightbox-stage]')!;
   const counter = dialog.querySelector<HTMLElement>('[data-lightbox-current]')!;
+  const motion = dialog.querySelector<HTMLButtonElement>('[data-lightbox-motion]')!;
   const toneTargets = [...dialog.querySelectorAll<HTMLElement>('[data-lightbox-tone]')];
 
   dialog.querySelector<HTMLElement>('[data-lightbox-total]')!.textContent = String(total);
@@ -207,6 +209,8 @@ export function initLightbox() {
     preload(index - 1);
     preload(index + 1);
     resetZoom();
+    motion.hidden = !slides[index].still;
+    motion.textContent = 'Reproducir';
 
     const id = ++run;
     layers().filter((layer) => layer.dataset.leaving).forEach((layer) => layer.remove());
@@ -321,6 +325,15 @@ export function initLightbox() {
   dialog.querySelector('[data-lightbox-prev]')!.addEventListener('click', () => go(index - 1, -1), { signal });
   dialog.querySelector('[data-lightbox-next]')!.addEventListener('click', () => go(index + 1, 1), { signal });
   dialog.querySelector('[data-lightbox-close]')!.addEventListener('click', close, { signal });
+  motion.addEventListener(
+    'click',
+    () => {
+      const play = motion.textContent === 'Reproducir';
+      current().src = play ? slides[index].src : slides[index].still!;
+      motion.textContent = play ? 'Pausar' : 'Reproducir';
+    },
+    { signal },
+  );
 
   // Esc: que el cierre pase también por el fade
   dialog.addEventListener(

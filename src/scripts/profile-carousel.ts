@@ -109,6 +109,9 @@ export function initProfileCarousel() {
   };
 
   const updateTone = () => {
+    // solo la imagen que se está viendo recibe el foco y la lee el lector de pantalla
+    const current = visible()[index()];
+    slides.forEach((slide) => (slide.inert = slide !== current));
     visible().forEach((slide) => {
       const name = slide.querySelector<HTMLElement>('.profile-carousel__name');
       const img = slide.querySelector('img');
@@ -130,7 +133,9 @@ export function initProfileCarousel() {
   root.dataset.ready = 'true';
 
   const onHashChange = () => {
-    if (!isPageAnchor(location.hash)) apply();
+    if (isPageAnchor(location.hash)) return;
+    apply();
+    updateTone();
   };
   window.addEventListener('hashchange', onHashChange);
   document.addEventListener(

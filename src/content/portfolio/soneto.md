@@ -18,7 +18,7 @@ heroAlt: "Estuche y botella de Soneto Gran Reserva, el vino de Bodegas Arbocala"
 coverImg: "images/projects/arbocala/soneto-hero.avif"
 coverAlt: "Soneto Gran Reserva, packaging para Bodegas Arbocala"
 wip: false
-wipImg: "images/projects/andaluce/andaluce-wip.avif"
+wipImg: "images/projects/andaluce/andaluce-wip.mp4"
 intro: "La identidad de Bodegas Arbocala llevada a la botella de su producto estrella, Soneto Gran Reserva."
 
 blocks:

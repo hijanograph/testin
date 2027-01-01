@@ -19,6 +19,7 @@ const intro = (puesto: string, perfil: string) => ({
 export const introPorArea: Record<string, typeof introPorDefecto> = {
   branding: intro('diseñador de marca', 'diseñador de branding e identidad visual'),
   editorial: intro('diseñador editorial', 'diseñador editorial y de packaging'),
+  packaging: intro('diseñador de packaging', 'diseñador de packaging'),
   'motion-graphics': intro('motion designer', 'diseñador de motion graphics'),
   'ux-ui': intro('diseñador UX/UI', 'diseñador UX/UI y web'),
   ilustracion: intro('ilustrador', 'ilustrador y diseñador visual'),

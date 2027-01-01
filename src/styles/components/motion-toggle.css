@@ -1,0 +1,31 @@
+/* Botón de pausar/reproducir animaciones, texto solo para lector de pantalla */
+:where(.has-motion) {
+  position: relative;
+}
+
+.motion-toggle {
+  position: absolute;
+  z-index: 3;
+  min-height: 32px;
+  padding: var(--s-0) var(--s-2);
+  background: var(--cream);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.motion-toggle.lightbox__motion {
+  position: static;
+}
+
+.motion-toggle[hidden] {
+  display: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

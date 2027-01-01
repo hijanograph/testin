@@ -76,6 +76,11 @@ export const introPorArea: Record<string, typeof introPorDefecto> = {
     lead: 'Soy Rafael Hijano, diseñador editorial y de packaging freelance en Málaga.',
     body: 'Diseño y maqueto catálogos, publicaciones, packaging y papelería corporativa, cuidando los detalles de producción y coordinándome con la imprenta. Cuéntame qué necesitas imprimir y te respondo con una propuesta.',
   },
+  packaging: {
+    title: 'Packaging que hace reconocible tu producto',
+    lead: 'Soy Rafael Hijano, diseñador de packaging freelance en Málaga.',
+    body: 'Diseño envases, estuches y etiquetas coherentes con tu marca, cuidando los detalles de producción y coordinándome con la imprenta. Cuéntame qué producto tienes y te respondo con una propuesta.',
+  },
   'motion-graphics': {
     title: 'Motion graphics para que tu marca también se mueva',
     lead: 'Soy Rafael Hijano, diseñador de motion graphics freelance en Málaga.',

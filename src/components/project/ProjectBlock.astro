@@ -15,7 +15,7 @@ const { block, side, size } = Astro.props;
 ---
 
 <section class="project-block" data-side={side}>
-  <Media class="project-block__img" src={block.image} alt={block.alt} width={size?.width} height={size?.height} loading="lazy" />
+  <Media class="project-block__img" src={block.image} alt={block.alt} width={size?.width} height={size?.height} sizes="(min-width: 1072px) 50vw, 100vw" loading="lazy" />
   <div class="project-block__text">
     {block.sections.map((section) => (
       <div class="project-block__section">

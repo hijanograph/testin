@@ -11,15 +11,15 @@ software: "Illustrator - InDesign - After Effects - Figma"
 order: 1
 heroImg: "images/projects/arbocala/arbocala-hero.avif"
 heroFit: "natural"
-heroAlt: "Branding e identidad visual de Bodegas Arbocala"
+heroAlt: "Estuche y botella de Soneto Gran Reserva, de Bodegas Arbocala"
 coverImg: "images/index/arbocala-cover.avif"
-coverAlt: "Branding de Bodegas Arbocala"
+coverAlt: "Dos piezas de Bodegas Arbocala, en rojo y en crema, con su logotipo"
 wip: false
 intro: "Proyecto académico: un ecosistema visual completo para una bodega con raíces profundas: identidad de marca, papelería, merchandising, espacios comerciales, packaging de su vino estrella y una tienda online coherente con todo ello."
 
 blocks:
   - image: "images/projects/arbocala/arbocala-01.avif"
-    alt: "Bodegas Arbocala - proceso creativo y branding"
+    alt: "Manual de marca de Arbocala abierto por las versiones del logotipo"
     side: "right"
     sections:
       - title: "El proyecto"
@@ -31,7 +31,7 @@ blocks:
           - "La marca tenía unas raíces históricas muy profundas, tanto por su trayectoria como por su origen, su ubicación e incluso su nombre."
 
   - image: "images/projects/arbocala/arbocala-02.avif"
-    alt: "Identidad visual, packaging y propuesta para Bodegas Arbocala"
+    alt: "Piezas de Bodegas Arbocala en rojo y crema con el logotipo y los datos de contacto"
     side: "left"
     sections:
       - title: "Solución y alcance"

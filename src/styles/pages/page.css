@@ -208,7 +208,7 @@
 
       & .cv__date {
         display: block;
-        color: var(--ink-muted);
+        color: var(--ink-soft);
         font-style: normal;
         margin-top: var(--s-5);
         font-size: var(--fs-1);
