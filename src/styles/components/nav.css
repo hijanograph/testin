@@ -177,6 +177,7 @@
       background: var(--cream) 70%;
       background: color-mix(in srgb, var(--cream) 60%, transparent);
       visibility: visible;
+      transition: background-color var(--transition-move), visibility 0s;
     }
 
     .nav-overlay__list li {

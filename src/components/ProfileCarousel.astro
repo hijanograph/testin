@@ -12,17 +12,21 @@ const { slides } = Astro.props;
 ---
 
 {slides.length > 0 && (
-  <div class="profile-carousel" aria-roledescription="carousel" aria-label="Proyectos">
+  <div class="profile-carousel" role="region" aria-roledescription="carousel" aria-label="Proyectos">
     <ul class="profile-carousel__track">
       {slides.map(({ src, alt, title, href, areas }, i) => (
         <li class="profile-carousel__slide" data-areas={areas} data-project={href}>
           <a class="profile-carousel__link" href={href} aria-label={title}>
             <Media src={src} alt={alt} class="profile-carousel__img" fetchpriority={i === 0 ? 'high' : undefined} loading={i === 0 ? 'eager' : 'lazy'} />
-            <span class="profile-carousel__name t-nav" aria-hidden="true">{title}</span>
+            <span class="profile-carousel__name t-nav" aria-hidden="true">
+              {title}
+              <span class="profile-carousel__count"></span>
+            </span>
           </a>
         </li>
       ))}
     </ul>
+    <p class="sr-only" role="status" data-carousel-status></p>
 
     <button type="button" class="profile-carousel__nav profile-carousel__nav--prev" data-carousel-prev aria-label="Proyecto anterior" hidden>
       <span class="profile-carousel__arrow" aria-hidden="true">←</span>

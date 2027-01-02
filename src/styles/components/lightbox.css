@@ -212,3 +212,12 @@ html:has(.lightbox[open]) {
     visibility: hidden;
   }
 }
+
+/* Foco de teclado: las flechas y la X siguen el tono de la foto; el botón de animación lleva doble anillo */
+.lightbox :is(.lightbox__close, .lightbox__nav):focus-visible {
+  outline-color: currentColor;
+}
+
+.lightbox .lightbox__motion:focus-visible {
+  box-shadow: 0 0 0 3px var(--cream);
+}

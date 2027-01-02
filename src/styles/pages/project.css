@@ -268,7 +268,7 @@
   }
 
   @media (hover: hover) {
-    .project-gallery__item:is(:hover, :focus-visible) {
+    .project-gallery__item:is(:hover, :focus-visible, :has(+ .motion-toggle:hover)) {
       z-index: 2;
       filter: drop-shadow(0 12px 20px color-mix(in srgb, var(--ink) 16%, transparent));
       transition-delay: 0s;
@@ -281,16 +281,16 @@
 
     /* en las columnas de los bordes la foto crece hacia dentro, para que no se salga de la pantalla */
     @media (max-width: 767px) {
-      .project-gallery__item:nth-child(2n + 1):is(:hover, :focus-visible) .project-gallery__img { left: 0; transform-origin: left; }
-      .project-gallery__item:nth-child(2n):is(:hover, :focus-visible) .project-gallery__img { left: calc((1 - var(--w, 1)) * 100%); transform-origin: right; }
+      .project-gallery__item:nth-child(2n + 1):is(:hover, :focus-visible, :has(+ .motion-toggle:hover)) .project-gallery__img { left: 0; transform-origin: left; }
+      .project-gallery__item:nth-child(2n):is(:hover, :focus-visible, :has(+ .motion-toggle:hover)) .project-gallery__img { left: calc((1 - var(--w, 1)) * 100%); transform-origin: right; }
     }
 
     @media (min-width: 768px) {
-      .project-gallery__item:nth-child(3n + 1):is(:hover, :focus-visible) .project-gallery__img { left: 0; transform-origin: left; }
+      .project-gallery__item:nth-child(3n + 1):is(:hover, :focus-visible, :has(+ .motion-toggle:hover)) .project-gallery__img { left: 0; transform-origin: left; }
     }
 
     @media (min-width: 768px) and (max-width: 1071px) {
-      .project-gallery__item:nth-child(3n):is(:hover, :focus-visible) .project-gallery__img { left: calc((1 - var(--w, 1)) * 100%); transform-origin: right; }
+      .project-gallery__item:nth-child(3n):is(:hover, :focus-visible, :has(+ .motion-toggle:hover)) .project-gallery__img { left: calc((1 - var(--w, 1)) * 100%); transform-origin: right; }
     }
   }
 }

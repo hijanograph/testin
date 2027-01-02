@@ -9,7 +9,7 @@ area: "Branding - Editorial - Motion Graphics - UX/UI"
 rol: "Diseñador visual (dirección creativa, diseño gráfico y motion graphics)"
 software: "Illustrator - InDesign - After Effects - Figma"
 order: 2
-heroImg: "images/projects/fiambre/fiambre-hero.mp4"
+heroImg: "images/projects/fiambre/fiambre-hero.avif"
 heroAlt: "Animación del logotipo de Editorial Fiambre"
 coverImg: "images/index/fiambre-cover.avif"
 coverAlt: "Logotipo de Fiambre sobre una foto en negativo de tres mujeres sentadas"

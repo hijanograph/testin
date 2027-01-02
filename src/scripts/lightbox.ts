@@ -22,9 +22,8 @@ export function initLightbox() {
 
   const slides: Slide[] = JSON.parse(dialog.dataset.slides || '[]');
   const total = slides.length;
-  // con "reducir movimiento", las animaciones se ven como su portada fija
-  // las animaciones se abren quietas y se reproducen con su botón
-  const source = (i: number) => slides[i].still || slides[i].src;
+  // las animaciones se reproducen solas; con «reducir movimiento» se abren como su portada fija
+  const source = (i: number) => (prefersReducedMotion() && slides[i].still) || slides[i].src;
   if (!total) return;
 
   const stage = dialog.querySelector<HTMLElement>('[data-lightbox-stage]')!;
@@ -129,6 +128,9 @@ export function initLightbox() {
     const height = h * scale;
     const left = area.left + area.width / 2 + tx - width / 2;
     const top = area.top + area.height / 2 + ty - height / 2;
+    const bar = dialog!.querySelector<HTMLElement>('.lightbox__bar')!.offsetHeight;
+    motion.style.left = `${Math.max(left, 0) + 8}px`;
+    motion.style.top = `${Math.max(top, bar) + 8}px`;
 
     const arrows = new Set<HTMLElement>();
     const sums = new Map<HTMLElement, number>();
@@ -199,6 +201,13 @@ export function initLightbox() {
     stage.classList.remove('is-zoomed', 'is-smooth');
   };
 
+  /* ---------- pausa de las animaciones ---------- */
+
+  const setPlaying = (playing: boolean) => {
+    motion.dataset.playing = String(playing);
+    motion.setAttribute('aria-label', `${playing ? 'Pausar' : 'Reproducir'} animación: ${slides[index].alt}`);
+  };
+
   /* ---------- cambio de foto ---------- */
 
   // Pasa a la foto `i`. Con `dir` (1 siguiente, -1 anterior) la foto actual sale con fade y desplazamiento y la
@@ -210,7 +219,7 @@ export function initLightbox() {
     preload(index + 1);
     resetZoom();
     motion.hidden = !slides[index].still;
-    motion.textContent = 'Reproducir';
+    setPlaying(!prefersReducedMotion());
 
     const id = ++run;
     layers().filter((layer) => layer.dataset.leaving).forEach((layer) => layer.remove());
@@ -328,9 +337,9 @@ export function initLightbox() {
   motion.addEventListener(
     'click',
     () => {
-      const play = motion.textContent === 'Reproducir';
+      const play = motion.dataset.playing !== 'true';
       current().src = play ? slides[index].src : slides[index].still!;
-      motion.textContent = play ? 'Pausar' : 'Reproducir';
+      setPlaying(play);
     },
     { signal },
   );
@@ -408,6 +417,7 @@ export function initLightbox() {
   stage.addEventListener(
     'pointermove',
     (event) => {
+      motion.classList.toggle('is-visible', onPhoto(event.clientX, event.clientY));
       const pointer = pointers.get(event.pointerId);
       if (!pointer) return;
       const dx = event.clientX - pointer.x;

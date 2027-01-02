@@ -11,12 +11,12 @@ import { getFeaturedWithSubprojects } from '../data/projects';
 import { getProfileSlides } from '../data/profile-slides';
 import { getCvSummary } from '../data/cv-columns';
 import { esencial, introPorDefecto, introPorArea, cierre } from '../data/mecontratas';
-import { cvUrl, downloads, portfolioViewUrl, professionalSocials, withBase } from '../site';
+import { cvUrl, cvDownload, portfolioView, portfolioViewUrl, professionalSocials, withBase } from '../site';
 
 const projects = await getFeaturedWithSubprojects();
 const slides = await getProfileSlides();
 const { experience, education } = await getCvSummary();
-const links = [...downloads, ...professionalSocials];
+const links = [cvDownload, portfolioView, ...professionalSocials];
 
 // Una fila de "Lo esencial" por apartado, con el formato de "Cómo trabajo", todas en viñetas.
 // Las habilidades van dentro de la formación en la que se aprendieron.
@@ -46,7 +46,7 @@ const rows = [
           <button type="button" class="cta" data-scroll-to="contacto">Contactar</button>
           <button type="button" class="cta" data-scroll-to="esencial">Ver trayectoria</button>
           <Cta href={cvUrl} external>Descargar CV</Cta>
-          <Cta href={portfolioViewUrl} external>Ver portfolio en PDF</Cta>
+          <Cta href={portfolioViewUrl} external>Ver portfolio</Cta>
         </div>
       </div>
     </div>

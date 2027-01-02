@@ -1,4 +1,4 @@
-/* Botón de pausar/reproducir animaciones, texto solo para lector de pantalla */
+/* Botón de pausa de las animaciones, texto solo para lector de pantalla */
 :where(.has-motion) {
   position: relative;
 }
@@ -6,15 +6,54 @@
 .motion-toggle {
   position: absolute;
   z-index: 3;
-  min-height: 32px;
-  padding: var(--s-0) var(--s-2);
-  background: var(--cream);
-  color: var(--ink);
-  border: 1px solid var(--ink);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  /* mismos colores que la etiqueta «En proceso» */
+  background: var(--ink);
+  color: var(--cream);
+  font-size: var(--fs-2);
+  font-weight: var(--fw-medium);
+}
+
+/* Iconos con la medida de la tipografía: altura de mayúscula y el grosor del asta de la «I» (0,14 de esa altura) */
+.motion-toggle__icon {
+  width: 0.56cap;
+  height: 1cap;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.motion-toggle[data-playing="true"] .motion-toggle__icon {
+  width: 0.5cap;
+  border-inline: 0.14cap solid currentColor;
+  background: none;
+  clip-path: none;
+}
+
+/* Solo con ratón encima (de la animación o del propio botón) o con foco de teclado; en táctil no hay hover */
+@media (hover: hover) {
+  .motion-toggle {
+    opacity: 0;
+    transition: opacity var(--transition-color);
+  }
+
+  :hover + .motion-toggle:not(.lightbox__motion),
+  :focus-visible + .motion-toggle,
+  .motion-toggle:is(:hover, :focus-visible, .is-visible) {
+    opacity: 1;
+  }
+}
+
+.motion-toggle:focus-visible {
+  box-shadow: 0 0 0 3px var(--cream);
 }
 
 .motion-toggle.lightbox__motion {
-  position: static;
+  z-index: 1;
 }
 
 .motion-toggle[hidden] {

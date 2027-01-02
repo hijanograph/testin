@@ -3,7 +3,7 @@ import { withBase } from '../site';
 import { imageSize, isAnimated, posterFor, srcsetFor } from '../utils/image-size';
 
 // Imagen, animación AVIF o vídeo MP4. Las animaciones y los vídeos llevan `data-motion`:
-// scripts/media-motion.ts les pone el botón de pausar o reproducir.
+// scripts/media-motion.ts las reproduce en bucle y les pone el botón de pausa.
 // integrations/posters.mjs genera `nombre.poster.avif` (portada) y las versiones reducidas para móvil.
 interface Props {
   src: string;

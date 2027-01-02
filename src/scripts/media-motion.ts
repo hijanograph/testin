@@ -1,5 +1,6 @@
-// Botón de pausar o reproducir para vídeos y animaciones (`data-motion`).
-// Los vídeos arrancan solos salvo con "reducir movimiento"; las animaciones AVIF empiezan quietas.
+// Vídeos sin sonido y animaciones (`data-motion`): se reproducen solos, en bucle, al entrar en pantalla.
+// El botón de pausa aparece arriba a la izquierda al pasar el ratón o al llegar con el teclado (en táctil,
+// siempre). Con «reducir movimiento» empiezan quietos.
 import { prefersReducedMotion } from './motion';
 
 const GAP = 8;
@@ -15,11 +16,12 @@ function setup(media: HTMLElement) {
 
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = 'motion-toggle t-label';
+  button.className = 'motion-toggle';
+  button.innerHTML = '<span class="motion-toggle__icon" aria-hidden="true"></span>';
   const name = media.getAttribute('aria-label') || media.getAttribute('alt') || '';
   const label = (playing: boolean) => {
-    button.textContent = playing ? 'Pausar' : 'Reproducir';
-    button.setAttribute('aria-label', `${button.textContent} animación: ${name}`);
+    button.dataset.playing = String(playing);
+    button.setAttribute('aria-label', `${playing ? 'Pausar' : 'Reproducir'} animación: ${name}`);
   };
 
   frame.classList.add('has-motion');
@@ -29,8 +31,11 @@ function setup(media: HTMLElement) {
     // el marco visible: la foto puede ser mayor que su casilla (galería)
     const box = host.getBoundingClientRect();
     const around = frame.getBoundingClientRect();
+    // si la animación empieza debajo del menú (heros a sangre), el botón baja para quedar a la vista
+    const nav = document.querySelector<HTMLElement>('.nav')?.offsetHeight ?? 0;
+    const top = Math.max(GAP, nav - (box.top + scrollY));
     button.style.left = `${box.left - around.left + GAP}px`;
-    button.style.top = `${box.bottom - around.top - button.offsetHeight - GAP}px`;
+    button.style.top = `${box.top - around.top + top}px`;
   };
   const resize = new ResizeObserver(position);
   resize.observe(host);
@@ -58,15 +63,30 @@ function setup(media: HTMLElement) {
     }).observe(media);
   } else if (media instanceof HTMLImageElement) {
     const still = media.getAttribute('src')!;
+    let wanted = !prefersReducedMotion();
+    let visible = false;
     let playing = false;
+    // la animación se descarga al entrar en pantalla; en pausa se muestra su portada
+    const sync = () => {
+      const play = wanted && (visible || playing);
+      if (play === playing) return;
+      playing = play;
+      media.src = play ? media.dataset.animation! : still;
+      label(play);
+    };
     button.addEventListener('click', () => {
-      playing = !playing;
-      media.src = playing ? media.dataset.animation! : still;
-      label(playing);
+      wanted = !playing;
+      visible = true;
+      sync();
     });
+    label(false);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(media);
   }
 
-  label(false);
+  if (!button.dataset.playing) label(false);
   position();
 }
 

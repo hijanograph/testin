@@ -5,16 +5,14 @@ import { name, email, socials, profileImage, withBase } from '../site';
 
 export type JsonLdNode = Record<string, unknown>;
 
-// Las redes sociales solo leen bien PNG/JPG: los AVIF se sustituyen por su JPG hermano (mismo nombre) si existe.
-const isShareable = (path: string) => /\.(png|jpe?g)$/i.test(path);
+const exists = (path: string) => existsSync(join(process.cwd(), 'public', path));
 
-function shareable(image: string): string | undefined {
-  if (isShareable(image)) return image;
-  const jpg = image.replace(/\.[^.]+$/, '.jpg');
-  return existsSync(join(process.cwd(), 'public', jpg)) ? jpg : undefined;
+// De una animación se comparte su portada fija (`nombre.poster.avif`); si la imagen no existe, la de perfil.
+export function shareImagePath(image: string): string {
+  const poster = image.replace(/\.(avif|mp4)$/i, '.poster.avif');
+  if (exists(poster)) return poster;
+  return exists(image) ? image : profileImage;
 }
-
-export const shareImagePath = (image: string) => shareable(image) ?? profileImage;
 
 export function siteGraph(site: URL, extra: JsonLdNode[] = []): JsonLdNode[] {
   const siteUrl = site.href;
@@ -68,7 +66,7 @@ export function projectSchema(project: CollectionEntry<'portfolio'>, site: URL |
       inLanguage: 'es-ES',
       creator: { '@id': `${siteUrl}#persona` },
       ...(year ? { dateCreated: year } : {}),
-      ...(image && shareable(image) ? { image: new URL(withBase(shareable(image)!), site).href } : {}),
+      ...(image ? { image: new URL(withBase(shareImagePath(image)), site).href } : {}),
     },
     {
       '@type': 'BreadcrumbList',

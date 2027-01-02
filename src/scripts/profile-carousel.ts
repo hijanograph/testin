@@ -59,6 +59,24 @@ export function initProfileCarousel() {
   const reducedMotion = prefersReducedMotion();
   const behavior = (): ScrollBehavior => (reducedMotion ? 'auto' : 'smooth');
 
+  const status = root.querySelector<HTMLElement>('[data-carousel-status]')!;
+
+  // Contador «2 / 8». La posición se lleva aparte porque el orden se vuelve a mezclar al llegar a un extremo.
+  let position = 0;
+  let seen: HTMLElement | undefined;
+  const count = () => {
+    const list = visible();
+    const slide = list[index()];
+    if (!slide) return;
+    const moved = !!seen && slide !== seen;
+    if (moved) position = (((position + index() - list.indexOf(seen!)) % list.length) + list.length) % list.length;
+    seen = slide;
+
+    const counter = slide.querySelector<HTMLElement>('.profile-carousel__count')!;
+    counter.textContent = list.length > 1 ? `${position + 1} / ${list.length}` : '';
+    if (moved) status.textContent = `${slide.querySelector('a')!.getAttribute('aria-label')}, ${position + 1} de ${list.length}`;
+  };
+
   // en el orden en que están ahora en pantalla (se mezclan al vuelo)
   const visible = () => [...track.querySelectorAll<HTMLElement>('.profile-carousel__slide')].filter((slide) => !slide.hidden);
   const index = () => Math.round(track.scrollLeft / track.clientWidth) || 0;
@@ -106,10 +124,13 @@ export function initProfileCarousel() {
     place(randomOrder(visible()));
     scrollTo(0, false);
     preload();
+    position = 0;
+    seen = undefined;
   };
 
   const updateTone = () => {
     // solo la imagen que se está viendo recibe el foco y la lee el lector de pantalla
+    count();
     const current = visible()[index()];
     slides.forEach((slide) => (slide.inert = slide !== current));
     visible().forEach((slide) => {

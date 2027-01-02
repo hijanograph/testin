@@ -12,11 +12,11 @@ import { getFeaturedWithSubprojects } from '../data/projects';
 import { pad2 } from '../utils/format';
 import { getProfileSlides } from '../data/profile-slides';
 import { servicios, proceso, introPorDefecto, introPorArea, cierre } from '../data/servicios';
-import { mailto, portfolioDownload, portfolioViewUrl, professionalSocials, withBase } from '../site';
+import { mailto, portfolioView, portfolioViewUrl, professionalSocials, withBase } from '../site';
 
 const projects = await getFeaturedWithSubprojects();
 const slides = await getProfileSlides();
-const samples = [portfolioDownload, ...professionalSocials];
+const samples = [portfolioView, ...professionalSocials];
 const subject = 'Solicitud de servicios';
 const body = 'Qué necesito:\n\nPara cuándo:\n';
 ---
@@ -40,7 +40,7 @@ const body = 'Qué necesito:\n\nPara cuándo:\n';
           <Cta href={mailto(subject, body)}>Cuéntame tu proyecto por correo</Cta>
           <CopyEmail />
           <button type="button" class="cta" data-scroll-to="servicios">Ver servicios</button>
-          <Cta href={portfolioViewUrl} external>Ver portfolio en PDF</Cta>
+          <Cta href={portfolioViewUrl} external>Ver portfolio</Cta>
         </div>
       </div>
     </div>
